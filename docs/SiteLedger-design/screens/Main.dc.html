@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Company position</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 12px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 12px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tbl tr:hover td{background:#F8F9FA}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important;background:#FFFFFF}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.sel{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#15181C}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a class="on" href="Main.dc.html" aria-current="page">Dashboard</a>
+<a href="ProjectDashboard.dc.html">Projects</a>
+<a href="Budget.dc.html">Budgets</a>
+<a href="Requests.dc.html">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">11</span></a>
+<a href="AdvanceDetail.dc.html">Advances</a>
+<a href="AdvanceDetail.dc.html">Expenses</a>
+<a href="Main.dc.html">Suppliers</a>
+<a href="Main.dc.html">Reports</a>
+<a href="Main.dc.html">Audit</a>
+<a href="Main.dc.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px">
+<label style="display:flex;align-items:center;gap:6px;background:#22272D;border:1px solid #3A4047;padding:0 10px;height:32px;color:#9CA3AB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg><span class="sr">Search by reference</span><input type="search" placeholder="Find FR-, ADV-, PAY- …" style="border:0;outline:0;background:transparent;color:#FFFFFF;font:inherit;font-size:13px;width:150px"></label>
+<span style="color:#FFFFFF;font-size:13px;white-space:nowrap">M. Kizza <span style="color:#9CA3AB">· Director</span></span>
+</div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label class="cap" style="display:flex;align-items:center;gap:8px">Projects<select class="sel" style="text-transform:none;letter-spacing:0;font-family:'Archivo',sans-serif;font-weight:400"><option>All active (6)</option></select></label>
+<label class="cap" style="display:flex;align-items:center;gap:8px">Period<select class="sel" style="text-transform:none;letter-spacing:0;font-family:'Archivo',sans-serif;font-weight:400"><option>FY 2026 · 1 Jan – 31 Dec</option></select></label>
+<span style="font-size:13px;color:#535A62">Position as at 05 Dec 2026, 17:00 EAT</span>
+<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" type="button">Export PDF</button>
+<button class="btn" type="button">Export Excel</button>
+<a class="btn btn-pri" href="MobileNewRequest.dc.html">New request</a>
+</div>
+</div>
+
+<main style="padding:24px 24px 48px;display:flex;flex-direction:column;gap:24px;max-width:1440px;width:100%">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
+<h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Company position</h1>
+<span style="font-size:13px;color:#535A62">All amounts in Uganda shillings (UGX)</span>
+</div>
+
+<section aria-label="Budget position" class="panel" style="border-top:3px solid #15181C">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB"><div class="cap">Approved budgets</div><div style="font-size:24px;font-weight:600;margin-top:6px">13,560,000,000</div><div style="font-size:13px;color:#535A62;margin-top:2px">6 active projects</div></div>
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB"><div class="cap">Actual expenditure</div><div style="font-size:24px;font-weight:600;margin-top:6px">8,886,900,000</div><div style="font-size:13px;color:#535A62;margin-top:2px">65.5% of budget · accepted costs only</div></div>
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB"><div class="cap">Committed, not spent</div><div style="font-size:24px;font-weight:600;margin-top:6px">1,166,100,000</div><div style="font-size:13px;color:#535A62;margin-top:2px">8.6% · approved requests &amp; orders</div></div>
+<div style="padding:14px 16px"><div class="cap">Remaining</div><div style="font-size:24px;font-weight:600;margin-top:6px">3,507,000,000</div><div style="font-size:13px;color:#535A62;margin-top:2px">25.9% of budget</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid #D9DCE0;background:#FAFAFB">
+<a href="AdvanceDetail.dc.html" style="padding:10px 16px;border-right:1px solid #E6E8EB;color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:13px">Outstanding advances <span style="color:#A3231A">(7 overdue)</span></span><span class="n" style="font-weight:600">186,450,000</span></a>
+<a href="Main.dc.html" style="padding:10px 16px;border-right:1px solid #E6E8EB;color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:13px">Owed to suppliers <span style="color:#A3231A">(3 overdue)</span></span><span class="n" style="font-weight:600">527,300,000</span></a>
+<a href="Requests.dc.html" style="padding:10px 16px;border-right:1px solid #E6E8EB;color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:13px">Awaiting approval (11)</span><span class="n" style="font-weight:600">64,800,000</span></a>
+<a href="Budget.dc.html" style="padding:10px 16px;color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:13px">Projects at ≥ 90% of budget</span><span class="n" style="font-weight:600;color:#A3231A">2 of 6</span></a>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="bp">
+<div class="ph"><h2 id="bp">Budget position by project</h2><span style="font-size:12.5px;color:#535A62">Used = (actual + committed) ÷ revised budget. Advances become cost only when their accountability is accepted.</span></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:1000px">
+<thead><tr><th>Ref</th><th>Project</th><th>Project manager</th><th class="n">Revised budget</th><th class="n">Actual</th><th class="n">Committed</th><th class="n">Remaining</th><th class="n">Used</th><th style="width:140px"><span class="sr">Used chart</span></th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>PRJ-0009</td><td><a href="ProjectDashboard.dc.html">Mbarara Regional Clinic Extension</a></td><td>David Tumwine</td><td class="n">1,850,000,000</td><td class="n">1,794,500,000</td><td class="n">96,000,000</td><td class="n" style="color:#A3231A;font-weight:600">(40,500,000)</td><td class="n" style="color:#A3231A;font-weight:600">102.2%</td><td><div style="height:10px;background:#E6E8EB;position:relative;margin-top:5px"><div style="position:absolute;inset:0 0 0 0;background:#A3231A"></div></div></td><td><span class="st st-red">Over budget</span></td></tr>
+<tr><td>PRJ-0010</td><td><a href="ProjectDashboard.dc.html">Jinja Riverside Offices</a></td><td>Grace Namubiru</td><td class="n">3,350,000,000</td><td class="n">2,814,000,000</td><td class="n">301,200,000</td><td class="n">234,800,000</td><td class="n" style="color:#8A5300;font-weight:600">93.0%</td><td><div style="height:10px;background:#E6E8EB;display:flex;margin-top:5px"><div style="width:84%;background:#15181C"></div><div style="width:9%;background:#8C939B"></div></div></td><td><span class="st st-amb">Above 90%</span></td></tr>
+<tr><td>PRJ-0012</td><td><a href="ProjectDashboard.dc.html">Kira Heights Apartments — Block B</a></td><td>Grace Namubiru</td><td class="n">4,200,000,000</td><td class="n">2,646,000,000</td><td class="n">412,500,000</td><td class="n">1,141,500,000</td><td class="n">72.8%</td><td><div style="height:10px;background:#E6E8EB;display:flex;margin-top:5px"><div style="width:63%;background:#15181C"></div><div style="width:9.8%;background:#8C939B"></div></div></td><td><span class="st st-grn">Within budget</span></td></tr>
+<tr><td>PRJ-0013</td><td><a href="ProjectDashboard.dc.html">Namasuba Warehouse, Entebbe Road</a></td><td>Ivan Ssemwogerere</td><td class="n">2,600,000,000</td><td class="n">1,118,000,000</td><td class="n">284,000,000</td><td class="n">1,198,000,000</td><td class="n">53.9%</td><td><div style="height:10px;background:#E6E8EB;display:flex;margin-top:5px"><div style="width:43%;background:#15181C"></div><div style="width:10.9%;background:#8C939B"></div></div></td><td><span class="st st-grn">Within budget</span></td></tr>
+<tr><td>PRJ-0014</td><td><a href="ProjectDashboard.dc.html">Gulu Secondary School Classrooms</a></td><td>Denis Opio</td><td class="n">920,000,000</td><td class="n">312,800,000</td><td class="n">54,000,000</td><td class="n">553,200,000</td><td class="n">39.9%</td><td><div style="height:10px;background:#E6E8EB;display:flex;margin-top:5px"><div style="width:34%;background:#15181C"></div><div style="width:5.9%;background:#8C939B"></div></div></td><td><span class="st st-grn">Within budget</span></td></tr>
+<tr><td>PRJ-0015</td><td><a href="ProjectDashboard.dc.html">Mukono Water Tank Bases</a></td><td>Brenda Nakato</td><td class="n">640,000,000</td><td class="n">201,600,000</td><td class="n">18,400,000</td><td class="n">420,000,000</td><td class="n">34.4%</td><td><div style="height:10px;background:#E6E8EB;display:flex;margin-top:5px"><div style="width:31.5%;background:#15181C"></div><div style="width:2.9%;background:#8C939B"></div></div></td><td><span class="st st-grn">Within budget</span></td></tr>
+<tr class="tot"><td></td><td>Total</td><td></td><td class="n">13,560,000,000</td><td class="n">8,886,900,000</td><td class="n">1,166,100,000</td><td class="n">3,507,000,000</td><td class="n">74.1%</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:flex;gap:18px;padding:10px 16px;font-size:12px;color:#535A62;flex-wrap:wrap">
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:8px;background:#15181C"></span>Actual</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:8px;background:#8C939B"></span>Committed</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:8px;background:#A3231A"></span>Over revised budget</span>
+<span>Sorted by % used, highest first. Negative amounts are shown in brackets.</span>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="wl">
+<div class="ph"><h2 id="wl">For your action <span style="font-weight:400;color:#535A62;font-size:13px">· 6 items</span></h2><a href="Requests.dc.html" style="font-size:13px">Open approval queue</a></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:900px">
+<thead><tr><th>Type</th><th>Reference</th><th>Description</th><th>Project</th><th class="n">Amount</th><th class="n">Waiting</th><th></th></tr></thead>
+<tbody>
+<tr><td><span class="st st-amb">Approve</span></td><td><a href="RequestDetail.dc.html">FR-2026-0421</a></td><td>Curtain wall supply — 40% deposit</td><td>Jinja Riverside</td><td class="n">38,500,000</td><td class="n">2 days</td><td class="n"><a href="RequestDetail.dc.html">Review</a></td></tr>
+<tr><td><span class="st st-amb">Approve</span></td><td><a href="RequestDetail.dc.html">FR-2026-0419</a></td><td>Steel portal frames, bay 3–6</td><td>Namasuba Warehouse</td><td class="n">12,600,000</td><td class="n">1 day</td><td class="n"><a href="RequestDetail.dc.html">Review</a></td></tr>
+<tr><td><span class="st st-amb">Approve</span></td><td><a href="RequestDetail.dc.html">FR-2026-0409</a></td><td>Roofing crew labour, Block 2</td><td>Gulu Classrooms</td><td class="n">6,800,000</td><td class="n">3 days</td><td class="n"><a href="RequestDetail.dc.html">Review</a></td></tr>
+<tr><td><span class="st st-red">Budget</span></td><td><a href="Budget.dc.html">PRJ-0009</a></td><td>Actual + committed exceeds revised budget; no revision submitted</td><td>Mbarara Clinic</td><td class="n" style="color:#A3231A">(40,500,000)</td><td class="n">—</td><td class="n"><a href="Budget.dc.html">View budget</a></td></tr>
+<tr><td><span class="st st-red">Advance</span></td><td><a href="AdvanceDetail.dc.html">ADV-2026-0207</a></td><td>Accountability overdue — Peter Mugisha</td><td>Mbarara Clinic</td><td class="n">8,750,000</td><td class="n">19 days</td><td class="n"><a href="AdvanceDetail.dc.html">Follow up</a></td></tr>
+<tr><td><span class="st st-gry">Supplier</span></td><td><a href="Main.dc.html">INV-LS-2402</a></td><td>Lubega Steel &amp; Hardware — invoice past due date</td><td>Namasuba Warehouse</td><td class="n">6,290,000</td><td class="n">15 days</td><td class="n"><a href="Main.dc.html">Statement</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<section class="panel" style="flex:1 1 520px;min-width:0" aria-labelledby="mt">
+<div class="ph"><h2 id="mt">Monthly expenditure</h2><span style="font-size:12.5px;color:#535A62">UGX millions · accepted costs, all projects</span></div>
+<div style="padding:16px 16px 12px">
+<div role="img" aria-label="Monthly expenditure: June 1,012; July 1,186; August 1,095; September 1,342; October 1,268; November 1,416; December to date 184 million shillings" style="display:flex;gap:10px">
+<div style="display:flex;flex-direction:column;justify-content:space-between;height:200px;font-size:11px;color:#535A62;text-align:right;width:36px;padding-bottom:0"><span>1,500</span><span>1,000</span><span>500</span><span>0</span></div>
+<div style="flex:1;height:200px;position:relative;border-left:1px solid #15181C;border-bottom:1px solid #15181C;background:linear-gradient(#E6E8EB,#E6E8EB) 0 0/100% 1px no-repeat,linear-gradient(#E6E8EB,#E6E8EB) 0 33.33%/100% 1px no-repeat,linear-gradient(#E6E8EB,#E6E8EB) 0 66.66%/100% 1px no-repeat;display:flex;align-items:flex-end;gap:18px;padding:0 14px">
+<div style="flex:1;height:67.5%;background:#15181C"></div>
+<div style="flex:1;height:79.1%;background:#15181C"></div>
+<div style="flex:1;height:73%;background:#15181C"></div>
+<div style="flex:1;height:89.5%;background:#15181C"></div>
+<div style="flex:1;height:84.6%;background:#15181C"></div>
+<div style="flex:1;height:94.4%;background:#15181C"></div>
+<div style="flex:1;height:12.3%;background:#FFFFFF;border:1px dashed #15181C;border-bottom:0"></div>
+</div>
+</div>
+<div style="display:flex;gap:18px;padding:6px 14px 0 60px;font-size:12px;color:#535A62">
+<span style="flex:1;text-align:center">Jun<br><b style="color:#15181C;font-weight:600">1,012</b></span><span style="flex:1;text-align:center">Jul<br><b style="color:#15181C;font-weight:600">1,186</b></span><span style="flex:1;text-align:center">Aug<br><b style="color:#15181C;font-weight:600">1,095</b></span><span style="flex:1;text-align:center">Sep<br><b style="color:#15181C;font-weight:600">1,342</b></span><span style="flex:1;text-align:center">Oct<br><b style="color:#15181C;font-weight:600">1,268</b></span><span style="flex:1;text-align:center">Nov<br><b style="color:#15181C;font-weight:600">1,416</b></span><span style="flex:1;text-align:center">Dec*<br><b style="color:#15181C;font-weight:600">184</b></span>
+</div>
+<div style="font-size:12px;color:#535A62;margin-top:10px">* December to date (1–5 Dec).</div>
+</div>
+</section>
+
+<section class="panel" style="flex:1 1 520px;min-width:0" aria-labelledby="ra">
+<div class="ph"><h2 id="ra">Today's financial activity</h2><a href="Main.dc.html" style="font-size:13px">Audit trail</a></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:480px">
+<thead><tr><th>Time</th><th>By</th><th>Action</th><th class="n">Amount</th></tr></thead>
+<tbody>
+<tr><td>16:48</td><td>R. Kato</td><td>Payment <b style="font-weight:600">PAY-2026-1187</b> recorded for FR-2026-0414 (MTN MoMo)</td><td class="n">2,250,000</td></tr>
+<tr><td>16:12</td><td>G. Namubiru</td><td>Approved step 1 of 2 — <a href="RequestDetail.dc.html">FR-2026-0418</a></td><td class="n">3,450,000</td></tr>
+<tr><td>15:30</td><td>R. Kato</td><td>Accepted 3 expense lines — <a href="AdvanceDetail.dc.html">ADV-2026-0231</a></td><td class="n">800,000</td></tr>
+<tr><td>14:05</td><td>J. Okello</td><td>Submitted <a href="RequestDetail.dc.html">FR-2026-0418</a>, labour wk 49</td><td class="n">3,450,000</td></tr>
+<tr><td>11:20</td><td>G. Namubiru</td><td>Drafted budget revision Rev 2, Kira Heights</td><td class="n">+65,000,000</td></tr>
+<tr><td>09:02</td><td>S. Atim</td><td>Returned expense line for missing receipt — ADV-2026-0228</td><td class="n">120,000</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

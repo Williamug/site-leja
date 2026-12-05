@@ -1,0 +1,69 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('audit_logs', function (Blueprint $table) {
+            $table->id();
+
+            // User snapshot — stored so the log remains readable even after
+            // the user record is modified or deleted. No foreign key constraint
+            // is intentional: audit history must survive user deletion.
+            $table->unsignedBigInteger('user_id')->nullable()->index();
+            $table->string('user_name')->nullable();
+            $table->string('user_level')->nullable();
+            // 'user' for human actors; any string for system causers (e.g. 'job',
+            // 'command', 'system'). Null when there was no actor at all.
+            $table->string('causer_type', 50)->nullable();
+
+            // 'web' or 'mobile' (API requests that expect JSON).
+            $table->string('platform', 20);
+
+            // What happened and in which area of the application.
+            $table->string('action', 50)->index();
+            $table->string('module', 80)->index();
+            $table->text('description');
+
+            // Optional key-value metadata attached to the log entry at call time
+            // (e.g. batch IDs, import sources, workflow step names).
+            $table->json('tags')->nullable();
+
+            // Before/after snapshots for change tracking.
+            $table->json('old_values')->nullable();
+            $table->json('new_values')->nullable();
+
+            // Request context for security auditing.
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->string('url', 2048)->nullable();
+            $table->string('http_method', 10)->nullable();
+            $table->string('route_name', 255)->nullable()->index();
+            $table->string('auth_guard', 50)->nullable();
+
+            // Polymorphic link to the Eloquent model that was acted on.
+            // Enables $model->auditLogs() and AuditLog::forSubject($model) queries.
+            $table->string('subject_type', 255)->nullable();
+            $table->unsignedBigInteger('subject_id')->nullable();
+            $table->index(['subject_type', 'subject_id']);
+
+            // Groups all log entries written during the same HTTP request or
+            // console command invocation. Useful for request-level tracing.
+            $table->string('request_id', 36)->nullable()->index();
+
+            // Audit logs are append-only — created_at is indexed for pruning
+            // and date-range queries. updated_at is kept for ORM compatibility.
+            $table->timestamp('created_at')->useCurrent()->index();
+            $table->timestamp('updated_at')->nullable();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('audit_logs');
+    }
+};

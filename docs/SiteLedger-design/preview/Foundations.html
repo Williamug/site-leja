@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — Design system</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 12px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 12px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}.st-ink{color:#15181C}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}
+.btn-ok{background:#2B6A3A;border-color:#2B6A3A;color:#FFFFFF}
+.btn-red{color:#A3231A;border-color:#C98F89}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.inp{min-height:40px;border:1px solid #9CA3AB;border-radius:2px;padding:8px 10px;font:inherit;background:#FFFFFF;color:#15181C;width:100%}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.chip{height:56px;border:1px solid #D9DCE0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#F3F4F5;padding:1px 4px}
+</style>
+
+</head>
+<body>
+
+
+<div style="width:1440px;padding:48px;display:flex;flex-direction:column;gap:24px">
+
+<div class="panel" style="border-top:3px solid #15181C;display:flex;flex-wrap:wrap">
+<div style="flex:1 1 520px;padding:24px 28px;border-right:1px solid #E6E8EB">
+<div class="cap">SiteLedger · Design system v1.0 · 05 Dec 2026</div>
+<h1 style="margin:8px 0 0;font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1">Foundations</h1>
+<p style="margin:12px 0 0;font-size:15px;color:#535A62;max-width:560px">The software should look like a set of management accounts, not a marketing dashboard. It uses square ruled panels, full figures, and colour only where it carries meaning. Build every screen from the tokens and parts on this board.</p>
+</div>
+<ol style="flex:1 1 560px;margin:0;padding:24px 28px 24px 48px;display:flex;flex-direction:column;gap:10px;font-size:14px">
+<li><b style="font-weight:600">Figures are facts.</b> Show full UGX amounts with thousands separators, right-aligned and in tabular figures. Put negatives in brackets and red. Never abbreviate an amount in a table.</li>
+<li><b style="font-weight:600">Approval ≠ payment.</b> Every request shows an approval status and a payment status side by side, and never merges them into one label.</li>
+<li><b style="font-weight:600">Issued ≠ spent.</b> An advance always shows Issued, Accepted, Returned and Outstanding. It becomes cost only when expense lines are accepted.</li>
+<li><b style="font-weight:600">Every record has a reference.</b> Show it on every row, header and notification, and make it searchable from the top bar.</li>
+<li><b style="font-weight:600">Colour is for status.</b> Use ink and grey for structure. Red, amber, green and blue only mark state, and always come with a text label.</li>
+</ol>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+<section class="panel" aria-labelledby="c1">
+<div class="ph"><h2 id="c1">Colour</h2><span class="cap">Text contrast ≥ 4.5 : 1 on #FFFFFF</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:16px">
+<div class="cap">Structure</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+<div class="sw"><div class="chip" style="background:#15181C"></div><b style="font-weight:600">ink</b><span>#15181C</span><span style="color:#535A62">Text, primary button, header, strong rules</span></div>
+<div class="sw"><div class="chip" style="background:#535A62"></div><b style="font-weight:600">ink-2</b><span>#535A62</span><span style="color:#535A62">Secondary text, labels</span></div>
+<div class="sw"><div class="chip" style="background:#8C939B"></div><b style="font-weight:600">ink-3</b><span>#8C939B</span><span style="color:#535A62">Graphics only (committed bars). Not text</span></div>
+<div class="sw"><div class="chip" style="background:#D9DCE0"></div><b style="font-weight:600">rule</b><span>#D9DCE0</span><span style="color:#535A62">Panel borders</span></div>
+<div class="sw"><div class="chip" style="background:#E6E8EB"></div><b style="font-weight:600">rule-2</b><span>#E6E8EB</span><span style="color:#535A62">Row lines, bar tracks</span></div>
+<div class="sw"><div class="chip" style="background:#F3F4F5"></div><b style="font-weight:600">canvas</b><span>#F3F4F5</span><span style="color:#535A62">Page background. Surface #FFFFFF</span></div>
+</div>
+<div class="cap">Accent &amp; status</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+<div class="sw"><div class="chip" style="background:#F2B705"></div><b style="font-weight:600">signal</b><span>#F2B705</span><span style="color:#535A62">Active nav, counts on ink. Never text on white</span></div>
+<div class="sw"><div class="chip" style="background:#1F4E8C"></div><b style="font-weight:600">blue</b><span>#1F4E8C</span><span style="color:#535A62">Links, in-workflow status · bg #EAF0F8</span></div>
+<div class="sw"><div class="chip" style="background:#2B6A3A"></div><b style="font-weight:600">green</b><span>#2B6A3A</span><span style="color:#535A62">Approved, accepted, within budget · bg #EDF5EF</span></div>
+<div class="sw"><div class="chip" style="background:#8A5300"></div><b style="font-weight:600">amber</b><span>#8A5300</span><span style="color:#535A62">Needs action, returned, near limit · bg #FDF5E1</span></div>
+<div class="sw"><div class="chip" style="background:#A3231A"></div><b style="font-weight:600">red</b><span>#A3231A</span><span style="color:#535A62">Rejected, overdue, over budget, negatives · bg #FBEDEC</span></div>
+<div class="sw"><div class="chip" style="background:#22272D"></div><b style="font-weight:600">ink-header-2</b><span>#22272D</span><span style="color:#535A62">Inputs on the header. Rule #3A4047</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c2">
+<div class="ph"><h2 id="c2">Type</h2><span class="cap">Archivo · Archivo Narrow · tabular figures on</span></div>
+<div style="padding:8px 16px 16px">
+<table class="tbl">
+<thead><tr><th>Token</th><th>Specimen</th><th>Spec</th></tr></thead>
+<tbody>
+<tr><td>display</td><td style="font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.15">Company position</td><td style="color:#535A62;font-size:12.5px">28 / 700 / −1.5% · page title, one per page</td></tr>
+<tr><td>figure-lg</td><td style="font-size:24px;font-weight:600">13,560,000,000</td><td style="color:#535A62;font-size:12.5px">24 / 600 · statement strip only</td></tr>
+<tr><td>title</td><td style="font-size:15px;font-weight:700">Budget position by project</td><td style="color:#535A62;font-size:12.5px">15 / 700 · panel heading</td></tr>
+<tr><td>body</td><td>Labour — casual workers, week 49</td><td style="color:#535A62;font-size:12.5px">14 / 400 / 1.45 · default, table cells</td></tr>
+<tr><td>small</td><td style="font-size:13px;color:#535A62">Kira Heights · B1 Main block</td><td style="color:#535A62;font-size:12.5px">13 / 400 · ink-2 · secondary lines</td></tr>
+<tr><td>caption</td><td><span class="cap">Revised budget</span></td><td style="color:#535A62;font-size:12.5px">Narrow 12 / 600 / +6% / caps · labels, table headers</td></tr>
+<tr><td>wordmark</td><td><span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em">SITELEDGER</span></td><td style="color:#535A62;font-size:12.5px">Narrow 17 / 700 / +8% · header only</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c3" style="grid-column:1 / -1">
+<div class="ph"><h2 id="c3">Status vocabulary</h2><span class="cap">Square marker + label. Filled = state reached, hollow = not yet</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB;display:flex;flex-direction:column;gap:8px">
+<div class="cap">Financial request · approval</div>
+<span class="st st-gry st-hol">Draft</span>
+<span class="st st-blu">Submitted</span>
+<span class="st st-blu">Under review · Step 1 of 2 (PM)</span>
+<span class="st st-amb">Returned for clarification</span>
+<span class="st st-grn">Approved</span>
+<span class="st st-grn">Partially approved · 3,400,000</span>
+<span class="st st-red">Rejected</span>
+<span class="st st-gry"><s>Cancelled</s></span>
+</div>
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB;display:flex;flex-direction:column;gap:8px">
+<div class="cap">Payment (separate column)</div>
+<span class="st st-gry st-hol">Unpaid</span>
+<span class="st st-ink">Partly paid · 1,000,000 of 2,700,000</span>
+<span class="st st-ink">Paid · PAY-2026-1187</span>
+<div class="cap" style="margin-top:12px">Budget</div>
+<span class="st st-grn">Within budget</span>
+<span class="st st-amb">Above 90%</span>
+<span class="st st-red">Over budget</span>
+</div>
+<div style="padding:14px 16px;border-right:1px solid #E6E8EB;display:flex;flex-direction:column;gap:8px">
+<div class="cap">Advance</div>
+<span class="st st-blu">Open · due 9 Dec</span>
+<span class="st st-amb">Partly accounted</span>
+<span class="st st-blu">Accountability in review</span>
+<span class="st st-amb">Balance to settle</span>
+<span class="st st-red">Overdue 4 days</span>
+<span class="st st-gry">Closed</span>
+</div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<div class="cap">Expense line (accountability)</div>
+<span class="st st-blu st-hol">Pending review</span>
+<span class="st st-grn">Accepted</span>
+<span class="st st-amb">Returned for correction</span>
+<span class="st st-red">Rejected</span>
+<p style="margin:8px 0 0;font-size:12.5px;color:#535A62">Rule: a reviewer must give a reason for Returned or Rejected. The reason is shown under the line and kept in history.</p>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c4">
+<div class="ph"><h2 id="c4">Buttons &amp; fields</h2><span class="cap">Radius 2 · height 36 / 40 · touch 44 on mobile</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button class="btn btn-pri" type="button">Submit request</button>
+<button class="btn" type="button">Save draft</button>
+<button class="btn btn-ok" type="button">Approve 3,450,000</button>
+<button class="btn btn-red" type="button">Reject</button>
+<button class="btn btn-sm" type="button">Export</button>
+<a href="#" style="font-size:13.5px">Text link</a>
+</div>
+<p style="margin:0;font-size:12.5px;color:#535A62">One primary (ink) button per view. Approve is green and states the amount. Reject and Return open a required-reason dialog. Hover: border becomes ink. Focus: 2px #1F4E8C outline, 1px offset.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f1" style="font-size:13px;font-weight:600">Description</label><input id="f1" class="inp" value="Labour — casual workers, week 49"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f2" style="font-size:13px;font-weight:600">Amount</label><div style="display:flex;border:1px solid #9CA3AB;border-radius:2px;background:#fff"><span style="padding:9px 10px;border-right:1px solid #D9DCE0;color:#535A62;font-size:13px">UGX</span><input id="f2" value="3,450,000" style="border:0;outline:0;flex:1;min-width:0;text-align:right;padding:8px 10px;font:inherit;font-weight:600;font-variant-numeric:tabular-nums"></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f3" style="font-size:13px;font-weight:600">Expense category</label><select id="f3" class="inp"><option>Labour</option></select></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="f4" style="font-size:13px;font-weight:600">Required by</label><input id="f4" class="inp" value="08/12/2026"><span style="font-size:12.5px;color:#A3231A">Date cannot be before the request date.</span></div>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c5">
+<div class="ph"><h2 id="c5">Numbers, dates &amp; references</h2><span class="cap">Formatting is server-side</span></div>
+<div style="padding:8px 16px 16px">
+<table class="tbl">
+<thead><tr><th>Thing</th><th>Shown as</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Amount</td><td class="n" style="font-weight:600">3,450,000</td><td style="font-size:12.5px;color:#535A62">UGX, no decimals shown, stored DECIMAL(15,2). Currency in column header or prefix, not repeated per cell</td></tr>
+<tr><td>Negative</td><td class="n" style="color:#A3231A;font-weight:600">(40,500,000)</td><td style="font-size:12.5px;color:#535A62">Brackets + red. Never a minus sign in tables</td></tr>
+<tr><td>Change</td><td class="n">+65,000,000</td><td style="font-size:12.5px;color:#535A62">Explicit sign for revisions and variances</td></tr>
+<tr><td>Percent</td><td class="n">72.8%</td><td style="font-size:12.5px;color:#535A62">1 decimal place</td></tr>
+<tr><td>Date</td><td>05 Dec 2026 · 16:48</td><td style="font-size:12.5px;color:#535A62">Africa/Kampala; format configurable per company</td></tr>
+<tr><td>References</td><td style="font-size:13px">PRJ-0012 · FR-2026-0418 · ADV-2026-0231 · PAY-2026-1187 · EXP-2026-3310 · REV-0012-02</td><td style="font-size:12.5px;color:#535A62">Prefix-year-sequence per company. Immutable</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c6" style="grid-column:1 / -1">
+<div class="ph"><h2 id="c6">Ledger table</h2><span class="cap">The default way to show money</span></div>
+<div style="display:flex;flex-wrap:wrap">
+<div style="flex:3 1 700px;padding:0 0 12px">
+<table class="tbl">
+<thead><tr><th>Ref</th><th>Description</th><th class="n">Budget</th><th class="n">Actual</th><th class="n">Committed</th><th class="n">Remaining</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>CAT-02</td><td>Steel &amp; reinforcement</td><td class="n">820,000,000</td><td class="n">641,300,000</td><td class="n">96,500,000</td><td class="n">82,200,000</td><td><span class="st st-amb">Above 90%</span></td></tr>
+<tr><td>CAT-03</td><td>Labour</td><td class="n">760,000,000</td><td class="n">498,600,000</td><td class="n">0</td><td class="n">261,400,000</td><td><span class="st st-grn">Within budget</span></td></tr>
+<tr style="background:#FBEDEC"><td>CAT-11</td><td>Example overrun row</td><td class="n">40,000,000</td><td class="n">43,100,000</td><td class="n">0</td><td class="n" style="color:#A3231A;font-weight:600">(3,100,000)</td><td><span class="st st-red">Over budget</span></td></tr>
+<tr class="tot"><td></td><td>Total</td><td class="n">1,620,000,000</td><td class="n">1,183,000,000</td><td class="n">96,500,000</td><td class="n">340,500,000</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<ul style="flex:1 1 320px;margin:0;padding:14px 20px 14px 36px;border-left:1px solid #E6E8EB;font-size:13px;display:flex;flex-direction:column;gap:6px">
+<li>Header: narrow caps, 1px ink rule under it.</li>
+<li>Rows: 1px rule-2 lines, no zebra stripes; hover #F8F9FA.</li>
+<li>Number columns are right-aligned, and so are their headers.</li>
+<li>Totals: bold, 1px ink rule above, double rule below.</li>
+<li>Only exceptions get a red or amber row tint.</li>
+<li>Wide tables scroll inside their panel; the reference column stays first.</li>
+<li>Paginate at 50 rows; filters go in the bar above the panel.</li>
+</ul>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="c7">
+<div class="ph"><h2 id="c7">Approval chain</h2><span class="cap">Sequential, from company rules</span></div>
+<ol style="list-style:none;margin:0;padding:16px">
+<li style="display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding-bottom:14px;position:relative"><span style="width:14px;height:14px;background:#2B6A3A;margin-top:3px"></span><div><b style="font-weight:600">Project Manager</b> — Grace Namubiru<div style="font-size:13px;color:#535A62">"Attendance sheet checked against site diary."</div></div><span class="st st-grn">Approved · 04 Dec 16:12</span></li>
+<li style="display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding-bottom:14px"><span style="width:14px;height:14px;border:2px solid #1F4E8C;margin-top:3px"></span><div><b style="font-weight:600">Finance Manager</b> — Robert Kato</div><span class="st st-blu">Waiting · 1 day</span></li>
+<li style="display:grid;grid-template-columns:24px 1fr auto;gap:12px"><span style="width:14px;height:14px;border:2px solid #9CA3AB;margin-top:3px"></span><div style="color:#535A62"><b style="font-weight:600">Payment</b> — Finance records disbursement</div><span class="st st-gry st-hol">Unpaid</span></li>
+</ol>
+<p style="margin:0;padding:0 16px 16px;font-size:12.5px;color:#535A62">The requester can never be an approver on their own request. That step is skipped and shown as "Not eligible: requester".</p>
+</section>
+
+<section class="panel" aria-labelledby="c8">
+<div class="ph"><h2 id="c8">Money breakdown</h2><span class="cap">For advances, budgets and suppliers</span></div>
+<dl style="margin:0;padding:8px 16px 16px;font-size:14px">
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB"><dt>Issued</dt><dd class="n" style="margin:0">1,000,000</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB"><dt>less Accepted expenses</dt><dd class="n" style="margin:0">(800,000)</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #15181C"><dt>less Cash returned</dt><dd class="n" style="margin:0">0</dd></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:3px double #15181C;font-weight:700"><dt>Outstanding</dt><dd class="n" style="margin:0">200,000</dd></div>
+</dl>
+<p style="margin:0;padding:0 16px 16px;font-size:12.5px;color:#535A62">Read it top to bottom like a reconciliation. The result line is bold with a double rule. Every line comes from a query of the transactions; no totals are stored.</p>
+</section>
+
+<section class="panel" aria-labelledby="c9" style="grid-column:1 / -1">
+<div class="ph"><h2 id="c9">Layout &amp; spacing</h2><span class="cap">4 px base</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:0">
+<div style="flex:1 1 420px;padding:16px;border-right:1px solid #E6E8EB;display:flex;gap:14px;align-items:flex-end">
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:4px;height:4px;background:#15181C;margin:0 auto 6px"></div>4</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:8px;height:8px;background:#15181C;margin:0 auto 6px"></div>8</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:12px;height:12px;background:#15181C;margin:0 auto 6px"></div>12</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:16px;height:16px;background:#15181C;margin:0 auto 6px"></div>16</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:24px;height:24px;background:#15181C;margin:0 auto 6px"></div>24</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:32px;height:32px;background:#15181C;margin:0 auto 6px"></div>32</div>
+<div style="text-align:center;font-size:12px;color:#535A62"><div style="width:48px;height:48px;background:#15181C;margin:0 auto 6px"></div>48</div>
+</div>
+<ul style="flex:2 1 700px;margin:0;padding:14px 20px 14px 36px;font-size:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px">
+<li>Desktop: 48px ink header, a white filter bar, then content with 24px padding, max 1440px wide.</li>
+<li>Gaps: 24 between panels, 16 inside panels, 12 between table cells.</li>
+<li>Borders: 1px #D9DCE0 panels; a 3px ink top rule marks statement panels.</li>
+<li>Radius is 2px everywhere. No shadows except menus and dialogs (0 4 16 rgba(0,0,0,.12)).</li>
+<li>Below 768px the menu becomes a drawer, filters stack and tables scroll sideways.</li>
+<li>Mobile (site staff): bottom tab bar, 44px targets, one task per screen, camera for receipts.</li>
+<li>Icons: 1.75 stroke line icons at 16 and 20px, only next to text labels.</li>
+<li>Empty states: one sentence saying what will appear, plus the action that creates it.</li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+
+</body>
+</html>

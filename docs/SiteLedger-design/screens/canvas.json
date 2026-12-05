@@ -1,0 +1,130 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdvanceDetail.dc.html": {
+      "expand": "fill",
+      "h": 1480,
+      "is_interactive": true,
+      "title": "Advance & accountability review",
+      "w": 1440,
+      "x": 3040,
+      "y": 2100
+    },
+    "Budget.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "is_interactive": true,
+      "title": "Project budget & revisions",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Foundations.dc.html": {
+      "h": 2000,
+      "title": "Design system — Foundations",
+      "w": 1440,
+      "x": 1520,
+      "y": 4000
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "is_interactive": true,
+      "title": "Company dashboard (Director)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MobileNewRequest.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mobile — new financial request",
+      "w": 390,
+      "x": 470,
+      "y": 4000
+    },
+    "MobileSiteHome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mobile — site manager home",
+      "w": 390,
+      "x": 0,
+      "y": 4000
+    },
+    "ProjectDashboard.dc.html": {
+      "expand": "fill",
+      "h": 1640,
+      "is_interactive": true,
+      "title": "Project dashboard — Kira Heights Block B",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "RequestDetail.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Financial request — approve, then pay",
+      "w": 1440,
+      "x": 1520,
+      "y": 2100
+    },
+    "Requests.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "is_interactive": true,
+      "title": "Financial requests — list & approval queue",
+      "w": 1440,
+      "x": 0,
+      "y": 2100
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-05T14:05:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "r1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "1 · Oversight — dashboards & budget",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
+    "r2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "2 · Requests, approvals & accountability",
+      "w": 240,
+      "x": 0,
+      "y": 1820
+    },
+    "r3": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "3 · Site mobile & design system",
+      "w": 240,
+      "x": 0,
+      "y": 3720
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "ProjectDashboard.dc.html",
+    "Budget.dc.html",
+    "Requests.dc.html",
+    "RequestDetail.dc.html",
+    "AdvanceDetail.dc.html",
+    "MobileSiteHome.dc.html",
+    "MobileNewRequest.dc.html",
+    "Foundations.dc.html"
+  ],
+  "pages": [],
+  "title": "SiteLedger — UI/UX Design"
+}

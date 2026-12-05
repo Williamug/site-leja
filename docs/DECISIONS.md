@@ -1,0 +1,123 @@
+# SiteLedger — Product & Technical Decisions
+
+Decisions that settle open questions in the PRD. The PRD remains the source of truth for everything not covered here.
+
+Decided: 05 Dec 2026
+
+## D0. Technology stack
+
+Laravel 12 (PHP) + Vue 3 + Inertia + Tailwind CSS + shadcn-vue + MySQL/MariaDB, as specified in PRD §10 and `SiteLedger-design/HANDOFF.md`.
+
+An earlier scaffold used Laravel for Rust. It was dropped because SiteLedger is a commercial product: a mature framework with an established package ecosystem (permissions, PDF/Excel export, notifications, file storage) matters more than raw performance here.
+
+## D1. Money storage
+
+All monetary amounts are stored as `DECIMAL(18,2)`. This comfortably covers multi-billion UGX budgets.
+
+- Never use PHP `float` for money. Use Laravel's `decimal:2` cast (which returns strings), with bcmath or `brick/money` for arithmetic.
+- Totals are calculated on the backend from transaction records, never in Vue.
+
+## D2. Financial request payee type
+
+Every financial request states who receives the money:
+
+| Payee type | What happens when it is paid | When it becomes project cost |
+|---|---|---|
+| **Staff (advance)** | An advance is opened against the employee | Only when expense lines are accepted in accountability review |
+| **Supplier / payee (direct)** | Payment is recorded to the supplier or payee with an invoice or receipt | When the payment is recorded |
+
+## D3. Committed expenditure
+
+Once a request is approved, its approved amount counts against the budget until it becomes accepted cost or the cash is returned.
+
+| State | Counts as |
+|---|---|
+| Approved, not yet paid | Committed |
+| Paid as an advance, not yet accounted for | Committed (reported separately as "with staff") |
+| Expense lines accepted / direct payment recorded | Actual |
+| Unused cash returned | Released (no longer counted) |
+
+The budget health check uses `(actual + committed) ÷ revised budget`. In Phase 2, purchase orders that are not yet invoiced are also counted as committed.
+
+## D4. Approval rules
+
+Each company configures amount bands that build a sequential approval chain. Defaults:
+
+| Requested amount (UGX) | Approval chain |
+|---|---|
+| Below 500,000 | Project Manager |
+| 500,000 – 5,000,000 | Project Manager → Finance Manager |
+| Above 5,000,000 | Project Manager → Finance Manager → Director |
+
+- If the requester holds a role in the chain, that step is skipped and the request goes to the next approver. Nobody approves their own request.
+- An approver may **reduce** the amount, with a mandatory reason. The result is "Partially approved". An approver may never increase the amount.
+- Returning or rejecting a request requires a reason.
+
+## D5. Budget revisions and site allocations
+
+- The Project Manager proposes a budget revision. The Director approves it.
+- Every revision keeps its author, reason, approver and date. Budgets are never overwritten.
+- Site allocations are optional.
+- The sum of site allocations cannot exceed the project's revised budget. Any unallocated remainder stays at project level.
+
+## D6. Written-off advance balances
+
+When management authorises an unaccounted advance balance instead of recovering it:
+
+- The written-off amount **is** project cost.
+- It is recorded under a dedicated "Written-off advances" category, never merged into another category.
+- It requires Director approval and a reason.
+
+## D7. Tenancy and onboarding
+
+- For the MVP, a platform administrator creates each customer company. There is no self-service signup.
+- Each user belongs to exactly one company.
+- Self-service signup and users who belong to several companies are deferred.
+
+## D8. Accountability deadline
+
+- An advance must be accounted for within **7 days** of being issued by default.
+- Each company can change this default.
+- Finance can set a different due date on any individual advance.
+- Overdue advances trigger notifications and appear as "Overdue n days".
+
+## D0a. Laravel version
+
+The project runs Laravel 13 (installed by the starter kit). PRD §10 allows "the latest approved compatible version"; Laravel 13 is approved.
+
+## D9. Roles, permissions and project access
+
+- No permissions package. Permissions follow the leja-suite pattern: abilities declared in code (`PermissionCatalogue`), held via `roles` / `permission_role`, resolved by `PermissionRegistry` and cached by `AccessCache`.
+- Each user holds one role in their company.
+- Users holding `projects.view-all` see every project; everyone else sees only the projects (or sites) they are assigned to.
+- There are no per-user money limits. The company's amount bands (D4) are the only limits.
+
+## D10. Payments
+
+One payment per request, for the full approved amount. Partial payments (`partly_paid`) are deferred. A recorded payment can only be corrected by a reversal.
+
+## D11. Advance over-spend
+
+Accepted expenses can never exceed the amount issued. Money an employee spent beyond the advance is claimed through a new financial request.
+
+## D12. Approval chain actors
+
+- The Project Manager step is taken by the project's assigned Project Manager.
+- The Finance Manager and Director steps are taken by any company user holding that approval permission.
+- The chain is copied onto the request at submission, so later rule changes do not affect requests already in flight.
+
+## D13. Phase 1 scope boundaries
+
+- Expenses are only created by workflows (accepted accountability lines, direct payments, approved write-offs). There is no manual expense entry.
+- Supplier balances (invoices − payments) arrive with supplier invoices in Phase 2. Phase 1 supplier profiles show payments and expenses.
+- Basic reports are on screen with Excel export via `maatwebsite/excel` (v4, approved dependency). PDF export comes later.
+
+## D14. Audit trail
+
+The audit trail uses `williamug/audited`, tenant-stamped with `company_id`, and never pruned (`prune_after_months = null`).
+
+Audit log entries can never be edited or deleted, by anyone or any path:
+
+- The `AuditLog` model throws on update and delete.
+- Database triggers reject every `UPDATE` and `DELETE` on `audit_logs`, including raw SQL and database clients.
+- In production the application's database user holds only `SELECT, INSERT` on `audit_logs`. Migrations run under a separate deploy user.

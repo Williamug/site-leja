@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger mobile — Site home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}.st-ink{color:#15181C}
+.sub{font-size:13px;color:#535A62}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;color:#535A62;text-decoration:none;font-size:11.5px;font-weight:500}
+.tab.on{color:#15181C;font-weight:700;box-shadow:inset 0 3px 0 #F2B705}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #E6E8EB;text-decoration:none;color:inherit;min-height:44px}
+</style>
+
+</head>
+<body>
+
+
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F3F4F5;overflow:hidden">
+
+<header style="background:#15181C;color:#FFFFFF;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+<div><div style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;color:#F2B705">SITELEDGER</div><div style="font-weight:700;font-size:17px;margin-top:2px">B1 · Main block</div><div style="font-size:12.5px;color:#9CA3AB">Kira Heights Apartments — Block B</div></div>
+<button type="button" aria-label="Account: Joseph Okello" style="width:40px;height:40px;border:1px solid #3A4047;background:#22272D;color:#FFFFFF;font:inherit;font-weight:700;font-size:13px;border-radius:2px">JO</button>
+</header>
+
+<div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:14px 12px 16px">
+
+<section style="background:#FFFFFF;border:1px solid #D9DCE0;border-top:3px solid #15181C" aria-labelledby="mh">
+<div style="padding:12px 16px 10px"><h2 id="mh" class="cap" style="margin:0">Company money you hold</h2><div class="n" style="text-align:left;font-size:28px;font-weight:700;margin-top:4px">12,600,000</div><div class="sub">UGX · 3 advances not yet accounted for</div></div>
+<a href="AdvanceDetail.html" class="li" style="background:#FDF5E1"><div><b style="font-weight:600">ADV-2026-0233</b><div><span class="st st-amb">Due Tue 08 Dec</span></div></div><div class="n" style="font-weight:600">7,400,000</div></a>
+<a href="AdvanceDetail.html" class="li"><div><b style="font-weight:600">ADV-2026-0244</b><div><span class="st st-blu">Due Wed 09 Dec</span></div></div><div class="n" style="font-weight:600">5,000,000</div></a>
+<a href="AdvanceDetail.html" class="li" style="border-bottom:0"><div><b style="font-weight:600">ADV-2026-0231</b><div><span class="st st-amb">Return 200,000</span></div></div><div class="n" style="font-weight:600">200,000</div></a>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<a href="MobileNewRequest.html" style="min-height:64px;background:#15181C;color:#FFFFFF;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:2px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Request money</a>
+<a href="AdvanceDetail.html" style="min-height:64px;background:#FFFFFF;color:#15181C;border:1px solid #15181C;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:2px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Add receipts</a>
+</div>
+
+<section style="background:#FFFFFF;border:1px solid #D9DCE0" aria-labelledby="mr">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;border-bottom:1px solid #D9DCE0"><h2 id="mr" style="margin:0;font-size:15px;font-weight:700">My requests</h2><a href="Requests.html" style="font-size:13px">See all</a></div>
+<a href="RequestDetail.html" class="li"><div><b style="font-weight:600">Casual labour, wk 49</b><div class="sub">FR-2026-0418 · 05 Dec</div><div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap"><span class="st st-blu">Step 2 of 2</span><span class="st st-gry st-hol">Unpaid</span></div></div><div class="n" style="font-weight:600">3,450,000</div></a>
+<a href="RequestDetail.html" class="li"><div><b style="font-weight:600">Steel fixers, 3rd floor</b><div class="sub">FR-2026-0416 · 03 Dec</div><div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap"><span class="st st-grn">Approved</span><span class="st st-gry st-hol">Unpaid</span></div></div><div class="n" style="font-weight:600">2,700,000</div></a>
+<a href="RequestDetail.html" class="li" style="border-bottom:0"><div><b style="font-weight:600">Cement, 120 bags</b><div class="sub">FR-2026-0405 · 26 Nov</div><div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap"><span class="st st-grn">Part approved</span><span class="st st-ink">Paid</span></div></div><div style="text-align:right"><div class="n" style="font-weight:600">3,400,000</div><div class="sub"><s>4,080,000</s></div></div></a>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #D9DCE0;padding:12px 16px" aria-labelledby="sb">
+<h2 id="sb" style="margin:0;font-size:15px;font-weight:700">Site budget</h2>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>Spent of 3,480,000,000</span><b class="n" style="font-weight:600">68.1%</b></div>
+<div style="display:flex;height:10px;background:#E6E8EB;margin-top:6px"><div style="width:68.1%;background:#15181C"></div><div style="width:10.2%;background:#8C939B"></div></div>
+<div class="sub" style="margin-top:6px">78.4% including approved, unpaid commitments</div>
+</section>
+</div>
+
+<nav aria-label="Main" style="display:flex;background:#FFFFFF;border-top:1px solid #D9DCE0">
+<a class="tab on" href="MobileSiteHome.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"></path><path d="M10 20v-5h4v5"></path></svg>Home</a>
+<a class="tab" href="Requests.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg>Requests</a>
+<a class="tab" href="AdvanceDetail.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3z"></path><path d="M3 7V5a2 2 0 0 1 2-2h11v4M16 13.5h2"></path></svg>Advances</a>
+<a class="tab" href="ProjectDashboard.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-5 7 5v13"></path><path d="M9 21v-6h6v6"></path></svg>Site</a>
+</nav>
+</div>
+
+</body>
+</html>

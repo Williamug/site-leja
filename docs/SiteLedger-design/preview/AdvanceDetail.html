@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — ADV-2026-0231</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 12px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:10px 12px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}.st-ink{color:#15181C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:2px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.inp{min-height:40px;border:1px solid #9CA3AB;border-radius:2px;padding:8px 10px;font:inherit;background:#FFFFFF;color:#15181C;width:100%}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font-size:13px;font-weight:600}
+.sub{font-size:12.5px;color:#535A62}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #E6E8EB}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #D9DCE0;cursor:pointer}
+.opt input{margin-top:3px;width:16px;height:16px}
+.rcpt{width:40px;height:48px;border:1px solid #9CA3AB;background:repeating-linear-gradient(0deg,#FFFFFF 0 6px,#E6E8EB 6px 7px);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.html">Dashboard</a>
+<a href="ProjectDashboard.html">Projects</a>
+<a href="Budget.html">Budgets</a>
+<a href="Requests.html">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">2</span></a>
+<a class="on" href="AdvanceDetail.html" aria-current="page">Advances</a>
+<a href="AdvanceDetail.html">Expenses</a>
+<a href="Main.html">Suppliers</a>
+<a href="Main.html">Reports</a>
+<a href="Main.html">Audit</a>
+<a href="Main.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px">
+<span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Kato <span style="color:#9CA3AB">· Finance Manager</span></span>
+</div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px">
+<div class="sub" style="font-size:13px"><a href="AdvanceDetail.html" style="color:#535A62">Advances</a> / ADV-2026-0231</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-top:4px">
+<div>
+<h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Advance to Joseph Okello</h1>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:13px;color:#535A62">
+<span class="st st-amb">Balance to settle</span>
+
+
+<span>Kira Heights — Block B · B1 Main block</span><span>Issued 21 Nov 2026</span><span>Accountability due 28 Nov 2026</span>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Print statement</button></div>
+</div>
+</div>
+
+<main style="padding:24px 24px 48px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="panel" aria-label="Reconciliation" style="border-top:3px solid #15181C">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Issued</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px">1,000,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Submitted</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px">800,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Accepted</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px;color:#2B6A3A">800,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Cash returned</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px">0</div></div>
+<div style="padding:12px 16px;background:#FDF5E1"><div class="cap">Outstanding</div><div class="n" style="text-align:left;font-size:20px;font-weight:700;margin-top:4px">200,000</div></div>
+</div>
+<div style="padding:10px 16px;border-top:1px solid #E6E8EB;font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><span class="cap">Project cost recognised</span><b style="font-weight:700">800,000</b><span class="sub">— the accepted expenses only. The 1,000,000 issued is a cash movement, not a cost.</span></div>
+</section>
+
+<section class="panel" aria-labelledby="ln">
+<div class="ph"><h2 id="ln">Expense lines · 3</h2><span class="sub">Submitted by J. Okello on 26 Nov 2026</span></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:780px">
+<thead><tr><th>Date</th><th>Line</th><th>Paid to</th><th>Evidence</th><th class="n">Amount</th><th>Review</th></tr></thead>
+<tbody>
+<tr>
+<td>22 Nov</td>
+<td><b style="font-weight:600">Cement, 10 bags × 40,000</b><div class="sub">Cement &amp; construction materials</div></td>
+<td>Kira Hardware Centre<div class="sub">Receipt no. 004512</div></td>
+<td><div style="display:flex;gap:8px;align-items:center"><span class="rcpt" aria-hidden="true"></span><a href="#" style="font-size:13px">receipt-004512.jpg</a></div></td>
+<td class="n" style="font-weight:600">400,000</td>
+<td><span class="st st-grn">Accepted</span><div class="sub">R. Kato · 05 Dec 15:30</div></td>
+</tr>
+<tr>
+<td>22 Nov</td>
+<td><b style="font-weight:600">Pick-up hire, 3 trips to site</b><div class="sub">Transportation</div></td>
+<td>Mustafa Ssali (driver)<div class="sub">Handwritten receipt, signed</div></td>
+<td><div style="display:flex;gap:8px;align-items:center"><span class="rcpt" aria-hidden="true"></span><a href="#" style="font-size:13px">transport-22nov.jpg</a></div></td>
+<td class="n" style="font-weight:600">150,000</td>
+<td><span class="st st-grn">Accepted</span><div class="sub">R. Kato · 05 Dec 15:30</div></td>
+</tr>
+<tr>
+<td>23 Nov</td>
+<td><b style="font-weight:600">Offloading &amp; mixing, 10 workers × 25,000</b><div class="sub">Labour</div></td>
+<td>Casual workers (10)<div class="sub">Pay list with signatures</div></td>
+<td><div style="display:flex;gap:8px;align-items:center"><span class="rcpt" aria-hidden="true"></span><a href="#" style="font-size:13px">paylist-23nov-v2.pdf</a></div></td>
+<td class="n" style="font-weight:600">250,000</td>
+<td><span class="st st-grn">Accepted</span><div class="sub">R. Kato · 05 Dec 15:30</div><div style="margin-top:6px;padding:6px 8px;background:#FDF5E1;font-size:12.5px;color:#5C3A00">Returned once on 28 Nov: "Pay list not signed by workers." Corrected and resubmitted 02 Dec.</div></td>
+</tr>
+<tr class="tot"><td></td><td colspan="3">Total accepted</td><td class="n">800,000</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+
+<section class="panel" aria-labelledby="se">
+<div class="ph"><h2 id="se">Settle the outstanding 200,000</h2><span class="sub">Choose one</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<fieldset style="border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<legend class="sr">Settlement option</legend>
+<label class="opt" style="border-color:#15181C;box-shadow:inset 0 0 0 1px #15181C"><input type="radio" name="o" checked=""><span><b style="font-weight:600">Cash returned</b><span class="sub" style="display:block">Record money given back to the company</span></span></label>
+<label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">More expenses to come</b><span class="sub" style="display:block">Keep open and set a new due date</span></span></label>
+<label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">Authorise balance</b><span class="sub" style="display:block">Write off with Director approval and a reason</span></span></label>
+<label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">Require settlement</b><span class="sub" style="display:block">Notify the employee that he must repay</span></span></label>
+</fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<div class="fl"><label for="ra">Amount returned</label><div style="display:flex;border:1px solid #9CA3AB;border-radius:2px;background:#fff"><span style="padding:9px 10px;border-right:1px solid #D9DCE0;color:#535A62;font-size:13px">UGX</span><input id="ra" value="200,000" style="border:0;outline:0;flex:1;min-width:0;text-align:right;padding:8px 10px;font:inherit;font-weight:600;font-variant-numeric:tabular-nums"></div></div>
+<div class="fl"><label for="rm">Received by</label><select id="rm" class="inp"><option>MTN Mobile Money</option><option>Cash at head office</option><option>Bank deposit</option></select></div>
+<div class="fl"><label for="rr">Reference</label><input id="rr" class="inp" value="MP261205.1702.C48211"></div>
+<div class="fl"><label for="rd">Date received</label><input id="rd" class="inp" value="05/12/2026"></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button">Record return of 200,000</button><span class="sub" style="align-self:center">Creates receipt RCV-2026-0088 and brings the outstanding balance to 0.</span></div>
+</div>
+</section>
+
+
+
+
+
+</div>
+
+<aside style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<section class="panel" aria-labelledby="src">
+<div class="ph"><h2 id="src">Source</h2></div>
+<dl style="margin:0;padding:4px 16px 8px">
+<div class="row"><dt class="sub">Request</dt><dd style="margin:0"><a href="RequestDetail.html">FR-2026-0398</a></dd></div>
+<div class="row"><dt class="sub">Approved by</dt><dd style="margin:0">G. Namubiru, R. Kato</dd></div>
+<div class="row"><dt class="sub">Payment</dt><dd style="margin:0">PAY-2026-1129</dd></div>
+<div class="row"><dt class="sub">Paid via</dt><dd style="margin:0">MTN MoMo · 21 Nov 10:42</dd></div>
+<div class="row"><dt class="sub">Holder</dt><dd style="margin:0">Joseph Okello, Site Manager</dd></div>
+<div class="row" style="border-bottom:0"><dt class="sub">Other open advances</dt><dd style="margin:0"><a href="ProjectDashboard.html">2 · 12,400,000 outstanding</a></dd></div>
+</dl>
+</section>
+
+<section class="panel" aria-labelledby="hi">
+<div class="ph"><h2 id="hi">History</h2></div>
+<ol style="list-style:none;margin:0;padding:6px 16px 12px;font-size:13px">
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">21 Nov · 10:42 · R. Kato</span>Paid 1,000,000. Advance opened.</li>
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">26 Nov · 18:10 · J. Okello</span>Submitted 3 lines, 800,000</li>
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">28 Nov · 09:15 · S. Atim</span>Returned labour line: "Pay list not signed by workers."</li>
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">02 Dec · 07:50 · J. Okello</span>Resubmitted labour line with signed pay list (v2)</li>
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">05 Dec · 15:30 · R. Kato</span>Accepted 3 lines, 800,000. Recognised as project cost.</li>
+
+
+</ol>
+</section>
+</aside>
+</main>
+</div>
+
+</body>
+</html>

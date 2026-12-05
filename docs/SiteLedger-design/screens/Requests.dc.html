@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Financial requests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 10px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tbl tr:hover td{background:#F8F9FA}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important;background:#FFFFFF}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}.st-ink{color:#15181C}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.sel{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#15181C}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.tabs{display:flex;gap:22px;overflow-x:auto}
+.tabs a{padding:10px 0;color:#535A62;text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:#15181C}
+.tabs a.on{color:#15181C;border-bottom-color:#15181C;font-weight:600}
+.ct{display:inline-block;margin-left:6px;font-size:12px;color:#535A62;font-weight:500}
+.sub{font-size:12.5px;color:#535A62}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.dc.html">Dashboard</a>
+<a href="ProjectDashboard.dc.html">Projects</a>
+<a href="Budget.dc.html">Budgets</a>
+<a class="on" href="Requests.dc.html" aria-current="page">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">2</span></a>
+<a href="AdvanceDetail.dc.html">Advances</a>
+<a href="AdvanceDetail.dc.html">Expenses</a>
+<a href="Main.dc.html">Suppliers</a>
+<a href="Main.dc.html">Reports</a>
+<a href="Main.dc.html">Audit</a>
+<a href="Main.dc.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px">
+<label style="display:flex;align-items:center;gap:6px;background:#22272D;border:1px solid #3A4047;padding:0 10px;height:32px;color:#9CA3AB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg><span class="sr">Search by reference</span><input type="search" placeholder="Find FR-, ADV-, PAY- …" style="border:0;outline:0;background:transparent;color:#FFFFFF;font:inherit;font-size:13px;width:150px"></label>
+<span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Kato <span style="color:#9CA3AB">· Finance Manager</span></span>
+</div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px 0">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end">
+<div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Financial requests</h1><div class="sub" style="margin-top:2px">Money requested by site and project staff. Approval and payment are tracked separately.</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Export Excel</button><a class="btn btn-pri" href="MobileNewRequest.dc.html">New request</a></div>
+</div>
+<nav class="tabs" aria-label="Views" style="margin-top:14px">
+<a href="Requests.dc.html">Waiting for me<span class="ct" style="color:#15181C;font-weight:700">2</span></a>
+<a href="Requests.dc.html">Approved, to pay<span class="ct">2</span></a>
+<a href="Requests.dc.html">Returned &amp; rejected<span class="ct">3</span></a>
+<a class="on" href="Requests.dc.html" aria-current="page">All requests<span class="ct">13</span></a>
+<a href="Requests.dc.html">My drafts<span class="ct">0</span></a>
+</nav>
+</div>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label class="sr" for="f-p">Project</label><select id="f-p" class="sel"><option>All projects</option></select>
+<label class="sr" for="f-s">Site</label><select id="f-s" class="sel"><option>All sites</option></select>
+<label class="sr" for="f-c">Category</label><select id="f-c" class="sel"><option>All categories</option></select>
+<label class="sr" for="f-r">Requester</label><select id="f-r" class="sel"><option>Anyone</option></select>
+<label class="sr" for="f-d">Date</label><select id="f-d" class="sel"><option>26 Nov – 05 Dec 2026</option></select>
+<label style="display:flex;align-items:center;gap:6px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;min-height:36px;color:#535A62;flex:1 1 220px;max-width:320px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg><span class="sr">Search requests</span><input type="search" placeholder="Reference or description" style="border:0;outline:0;font:inherit;font-size:13.5px;flex:1;min-width:0;background:transparent;color:#15181C"></label>
+<button class="btn btn-sm" type="button" style="border-color:transparent;color:#1F4E8C">Clear filters</button>
+</div>
+
+<main style="padding:20px 24px 48px;display:flex;flex-direction:column;gap:16px;max-width:1440px;width:100%">
+
+<section class="panel" aria-label="Totals for this view" style="border-top:3px solid #15181C;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Awaiting approval · 6</div><div class="n" style="text-align:left;font-size:19px;font-weight:600;margin-top:4px">64,610,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Approved, unpaid · 2</div><div class="n" style="text-align:left;font-size:19px;font-weight:600;margin-top:4px">3,660,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Paid · 2</div><div class="n" style="text-align:left;font-size:19px;font-weight:600;margin-top:4px">5,650,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Returned · 2</div><div class="n" style="text-align:left;font-size:19px;font-weight:600;margin-top:4px">1,380,000</div></div>
+<div style="padding:12px 16px"><div class="cap">Rejected · 1</div><div class="n" style="text-align:left;font-size:19px;font-weight:600;margin-top:4px">1,500,000</div></div>
+</section>
+
+<section class="panel" aria-label="Requests">
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:1240px">
+<thead><tr><th style="width:32px"><input type="checkbox" aria-label="Select all"></th><th>Ref</th><th>Date</th><th>Project · Site</th><th>Description</th><th>Requested by</th><th class="n">Amount</th><th>Approval</th><th>Payment</th><th>Needed by</th><th><span class="sr">Action</span></th></tr></thead>
+<tbody>
+<tr style="background:#FDF5E1"><td><input type="checkbox" aria-label="Select FR-2026-0418"></td><td><a href="RequestDetail.dc.html" style="font-weight:600">FR-2026-0418</a></td><td>05 Dec</td><td>Kira Heights<div class="sub">B1 Main block</div></td><td>Casual labour, week 49<div class="sub">Labour</div></td><td>Joseph Okello</td><td class="n" style="font-weight:600">3,450,000</td><td><span class="st st-amb">Your approval · step 2 of 2</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>08 Dec</td><td class="n"><a class="btn btn-sm btn-pri" href="RequestDetail.dc.html">Review</a></td></tr>
+<tr style="background:#FDF5E1"><td><input type="checkbox" aria-label="Select FR-2026-0417"></td><td><a href="RequestDetail.dc.html" style="font-weight:600">FR-2026-0417</a></td><td>04 Dec</td><td>Jinja Riverside<div class="sub">Main site</div></td><td>Generator &amp; excavator diesel<div class="sub">Fuel</div></td><td>Sarah Atim</td><td class="n" style="font-weight:600">1,280,000</td><td><span class="st st-amb">Your approval · step 2 of 2</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>07 Dec</td><td class="n"><a class="btn btn-sm btn-pri" href="RequestDetail.dc.html">Review</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0421"></td><td><a href="RequestDetail.dc.html">FR-2026-0421</a></td><td>03 Dec</td><td>Jinja Riverside<div class="sub">Main site</div></td><td>Curtain wall supply, 40% deposit<div class="sub">Subcontractors</div></td><td>Sarah Atim</td><td class="n">38,500,000</td><td><span class="st st-blu">Step 3 of 3 · Director</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>15 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0420"></td><td><a href="RequestDetail.dc.html">FR-2026-0420</a></td><td>05 Dec</td><td>Kira Heights<div class="sub">B2 External works</div></td><td>Kerbstones &amp; laying, car park<div class="sub">Cement &amp; materials</div></td><td>Agnes Akello</td><td class="n">1,980,000</td><td><span class="st st-blu">Step 1 of 2 · PM</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>10 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0419"></td><td><a href="RequestDetail.dc.html">FR-2026-0419</a></td><td>04 Dec</td><td>Namasuba Warehouse<div class="sub">Main site</div></td><td>Steel portal frames, bays 3–6<div class="sub">Steel &amp; reinforcement</div></td><td>Paul Waiswa</td><td class="n">12,600,000</td><td><span class="st st-blu">Step 3 of 3 · Director</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>12 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0409"></td><td><a href="RequestDetail.dc.html">FR-2026-0409</a></td><td>28 Nov</td><td>Gulu Classrooms<div class="sub">Block 2</div></td><td>Roofing crew labour<div class="sub">Labour</div></td><td>Samuel Okot</td><td class="n">6,800,000</td><td><span class="st st-blu">Step 3 of 3 · Director</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>06 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0416"></td><td><a href="RequestDetail.dc.html">FR-2026-0416</a></td><td>03 Dec</td><td>Kira Heights<div class="sub">B1 Main block</div></td><td>Steel fixers, 3rd floor slab<div class="sub">Labour</div></td><td>Joseph Okello</td><td class="n">2,700,000</td><td><span class="st st-grn">Approved</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>06 Dec</td><td class="n"><a class="btn btn-sm" href="RequestDetail.dc.html">Record payment</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0415"></td><td><a href="RequestDetail.dc.html">FR-2026-0415</a></td><td>02 Dec</td><td>Mbarara Clinic<div class="sub">Annex</div></td><td>Sand delivery, 6 trips<div class="sub">Transportation</div></td><td>Peter Mugisha</td><td class="n">960,000</td><td><span class="st st-grn">Approved</span></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>04 Dec</td><td class="n"><a class="btn btn-sm" href="RequestDetail.dc.html">Record payment</a></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0414"></td><td><a href="RequestDetail.dc.html">FR-2026-0414</a></td><td>01 Dec</td><td>Kira Heights<div class="sub">B2 External works</div></td><td>Compactor hire, 5 days<div class="sub">Equipment hire</div></td><td>Agnes Akello</td><td class="n">2,250,000</td><td><span class="st st-grn">Approved</span></td><td><span class="st st-ink">Paid</span><div class="sub">PAY-2026-1187</div></td><td>02 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0405"></td><td><a href="RequestDetail.dc.html">FR-2026-0405</a></td><td>26 Nov</td><td>Kira Heights<div class="sub">B1 Main block</div></td><td>Cement, 120 bags (urgent pour)<div class="sub">Cement &amp; materials</div></td><td>Joseph Okello</td><td class="n">4,080,000</td><td><span class="st st-grn">Part approved</span><div class="sub">3,400,000 of 4,080,000</div></td><td><span class="st st-ink">Paid</span><div class="sub">PAY-2026-1162</div></td><td>27 Nov</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0413"></td><td><a href="RequestDetail.dc.html">FR-2026-0413</a></td><td>01 Dec</td><td>Kira Heights<div class="sub">B2 External works</div></td><td>Survey pegs &amp; profiles<div class="sub">Miscellaneous</div></td><td>Agnes Akello</td><td class="n">640,000</td><td><span class="st st-amb">Returned for clarification</span><div class="sub">"Attach surveyor's quote"</div></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>05 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0412"></td><td><a href="RequestDetail.dc.html">FR-2026-0412</a></td><td>30 Nov</td><td>Namasuba Warehouse<div class="sub">Main site</div></td><td>Binding wire &amp; cutting discs<div class="sub">Steel &amp; reinforcement</div></td><td>Paul Waiswa</td><td class="n">740,000</td><td><span class="st st-amb">Returned for clarification</span><div class="sub">"Split by item and quantity"</div></td><td><span class="st st-gry st-hol">Unpaid</span></td><td>03 Dec</td><td></td></tr>
+<tr><td><input type="checkbox" aria-label="Select FR-2026-0407"></td><td><a href="RequestDetail.dc.html">FR-2026-0407</a></td><td>27 Nov</td><td>Mukono Water Tanks<div class="sub">Tank 2</div></td><td>Security guards, November<div class="sub">Site administration</div></td><td>John Bosco Lule</td><td class="n">1,500,000</td><td><span class="st st-red">Rejected</span><div class="sub">"Already covered by security contract"</div></td><td><span class="st st-gry">—</span></td><td>30 Nov</td><td></td></tr>
+<tr class="tot"><td></td><td colspan="5">Total requested · 13 requests</td><td class="n">77,480,000</td><td colspan="4"></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid #D9DCE0;flex-wrap:wrap">
+<span class="sub">Showing 1–13 of 13 · sorted: waiting for me first, then by needed-by date</span>
+<div style="display:flex;gap:6px"><button class="btn btn-sm" type="button" disabled style="color:#8C939B">Previous</button><button class="btn btn-sm" type="button" disabled style="color:#8C939B">Next</button></div>
+</div>
+</section>
+<p class="sub" style="margin:0">Rows tinted amber are waiting for your decision. You will never see your own requests in "Waiting for me".</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

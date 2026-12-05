@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — FR-2026-0418</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 12px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 12px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-red{color:#A3231A}.st-amb{color:#8A5300}.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}.st-ink{color:#15181C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:2px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-ok{background:#2B6A3A;border-color:#2B6A3A;color:#FFFFFF}.btn-ok:hover{background:#1F5029;color:#fff;border-color:#1F5029}
+.btn-red{color:#A3231A;border-color:#C98F89}.btn-red:hover{color:#A3231A;border-color:#A3231A}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.inp{min-height:40px;border:1px solid #9CA3AB;border-radius:2px;padding:8px 10px;font:inherit;background:#FFFFFF;color:#15181C;width:100%}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font-size:13px;font-weight:600}
+.sub{font-size:12.5px;color:#535A62}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.kv>div{padding:10px 16px;border-bottom:1px solid #E6E8EB}
+.kv dt{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.kv dd{margin:2px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.html">Dashboard</a>
+<a href="ProjectDashboard.html">Projects</a>
+<a href="Budget.html">Budgets</a>
+<a class="on" href="Requests.html" aria-current="page">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">2</span></a>
+<a href="AdvanceDetail.html">Advances</a>
+<a href="AdvanceDetail.html">Expenses</a>
+<a href="Main.html">Suppliers</a>
+<a href="Main.html">Reports</a>
+<a href="Main.html">Audit</a>
+<a href="Main.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px">
+<span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Kato <span style="color:#9CA3AB">· Finance Manager</span></span>
+</div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px">
+<div class="sub" style="font-size:13px"><a href="Requests.html" style="color:#535A62">Financial requests</a> / FR-2026-0418</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-top:4px">
+<div>
+<h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Casual labour, week 49</h1>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;align-items:center">
+<span style="display:inline-flex;gap:8px;align-items:center"><span class="cap">Approval</span>
+<span class="st st-amb">Step 2 of 2 · waiting for you</span>
+
+
+</span>
+<span style="display:inline-flex;gap:8px;align-items:center"><span class="cap">Payment</span><span class="st st-gry st-hol">Unpaid</span></span>
+</div>
+</div>
+<div style="text-align:right"><div class="cap">Requested amount · UGX</div><div class="n" style="font-size:30px;font-weight:700;letter-spacing:-.01em">3,450,000</div></div>
+</div>
+</div>
+
+<main style="padding:24px 24px 48px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="panel" aria-labelledby="d1">
+<div class="ph"><h2 id="d1">Request details</h2><span class="sub">Submitted 05 Dec 2026, 14:05</span></div>
+<dl class="kv" style="margin:0">
+<div><dt>Project</dt><dd><a href="ProjectDashboard.html">Kira Heights Apartments — Block B</a> · PRJ-0012</dd></div>
+<div><dt>Site</dt><dd>B1 · Main block</dd></div>
+<div><dt>Expense category</dt><dd>Labour</dd></div>
+<div><dt>Requested by</dt><dd>Joseph Okello, Site Manager</dd></div>
+<div><dt>Needed by</dt><dd>08 Dec 2026 <span class="sub">(3 days)</span></dd></div>
+<div><dt>Paid as</dt><dd>Advance to requester — to be accounted for</dd></div>
+</dl>
+<div style="padding:12px 16px 16px">
+<div class="cap">Purpose</div>
+<p style="margin:4px 0 0;max-width:760px">Wages for 21 casual workers on blockwork and 3rd-floor slab preparation, 30 Nov – 04 Dec. Rates per the company labour rate card. Workers are paid on site on Saturday.</p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="d2">
+<div class="ph"><h2 id="d2">Breakdown</h2><span class="sub">Entered by requester</span></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:620px">
+<thead><tr><th>Item</th><th class="n">Workers</th><th class="n">Days</th><th class="n">Rate / day</th><th class="n">Amount</th></tr></thead>
+<tbody>
+<tr><td>Masons</td><td class="n">6</td><td class="n">5</td><td class="n">45,000</td><td class="n">1,350,000</td></tr>
+<tr><td>Porters / helpers</td><td class="n">15</td><td class="n">5</td><td class="n">28,000</td><td class="n">2,100,000</td></tr>
+<tr class="tot"><td>Total</td><td class="n">21</td><td class="n"></td><td class="n"></td><td class="n">3,450,000</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="d3">
+<div class="ph"><h2 id="d3">Budget check · Labour, Kira Heights</h2><span class="st st-grn">Within budget</span></div>
+<dl style="margin:0;padding:4px 16px 12px">
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB"><dt>Revised budget (Rev 1)</dt><dd class="n" style="margin:0">760,000,000</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB"><dt>less Actual expenditure</dt><dd class="n" style="margin:0">(498,600,000)</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB"><dt>less Committed (other approved requests)</dt><dd class="n" style="margin:0">0</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #15181C"><dt>less This request</dt><dd class="n" style="margin:0">(3,450,000)</dd></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:3px double #15181C;font-weight:700"><dt>Remaining after approval</dt><dd class="n" style="margin:0">257,950,000</dd></div>
+</dl>
+<p class="sub" style="margin:0;padding:0 16px 14px">After approval the category will be 66.1% used. The alert is set at 85%.</p>
+</section>
+
+<section class="panel" aria-labelledby="d4">
+<div class="ph"><h2 id="d4">Supporting documents · 2</h2><button class="btn" type="button" style="min-height:30px;font-size:13px;padding:0 10px">Add document</button></div>
+<ul style="list-style:none;margin:0;padding:0">
+<li style="display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #E6E8EB;align-items:center"><div style="display:flex;gap:12px;align-items:center"><span style="width:34px;height:42px;border:1px solid #9CA3AB;display:flex;align-items:flex-end;justify-content:center;font-size:10px;font-weight:700;padding-bottom:4px">PDF</span><div><a href="#">Attendance register, wk 49 — B1.pdf</a><div class="sub">2 pages · 184 KB · uploaded by J. Okello, 05 Dec 14:03</div></div></div><a href="#" style="font-size:13px">Download</a></li>
+<li style="display:flex;justify-content:space-between;gap:12px;padding:10px 16px;align-items:center"><div style="display:flex;gap:12px;align-items:center"><span style="width:34px;height:42px;border:1px solid #9CA3AB;display:flex;align-items:flex-end;justify-content:center;font-size:10px;font-weight:700;padding-bottom:4px">JPG</span><div><a href="#">Site diary, 04 Dec.jpg</a><div class="sub">1.2 MB · uploaded by J. Okello, 05 Dec 14:04</div></div></div><a href="#" style="font-size:13px">Download</a></li>
+</ul>
+</section>
+
+<section class="panel" aria-labelledby="d5">
+<div class="ph"><h2 id="d5">History</h2><a href="Main.html" style="font-size:13px">Audit trail</a></div>
+<table class="tbl">
+<thead><tr><th style="width:140px">When</th><th style="width:180px">Who</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>05 Dec · 14:05</td><td>Joseph Okello</td><td>Submitted request for 3,450,000</td></tr>
+<tr><td>05 Dec · 14:05</td><td style="color:#535A62">System</td><td>Routed by rule "500,001 – 5,000,000": Project Manager, then Finance Manager</td></tr>
+<tr><td>05 Dec · 16:12</td><td>Grace Namubiru</td><td>Approved step 1 — <span style="color:#535A62">"Attendance sheet checked against site diary."</span></td></tr>
+
+
+</tbody>
+</table>
+</section>
+</div>
+
+<aside style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="panel" aria-labelledby="a1" style="border-top:3px solid #15181C">
+<div class="ph"><h2 id="a1">Approval chain</h2><span class="sub">Rule: 500,001 – 5,000,000</span></div>
+<ol style="list-style:none;margin:0;padding:14px 16px;display:flex;flex-direction:column;gap:14px">
+<li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><span style="width:14px;height:14px;background:#15181C;margin-top:3px"></span><div><b style="font-weight:600">Requester</b> · Joseph Okello<div class="sub">Submitted 05 Dec 14:05</div></div></li>
+<li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><span style="width:14px;height:14px;background:#2B6A3A;margin-top:3px"></span><div><b style="font-weight:600">1 · Project Manager</b> · Grace Namubiru<div><span class="st st-grn">Approved 05 Dec 16:12</span></div></div></li>
+<li style="display:grid;grid-template-columns:22px 1fr;gap:10px">
+
+<span style="width:14px;height:14px;border:2px solid #8A5300;margin-top:3px"></span>
+<div><b style="font-weight:600">2 · Finance Manager</b> · Robert Kato (you)<div>
+<span class="st st-amb">Waiting for your decision</span>
+
+
+</div></div></li>
+<li style="display:grid;grid-template-columns:22px 1fr;gap:10px"><span style="width:14px;height:14px;border:2px solid #9CA3AB;margin-top:3px"></span><div style="color:#535A62"><b style="font-weight:600;color:#15181C">Payment</b> · recorded by Finance<div><span class="st st-gry st-hol">Unpaid</span></div></div></li>
+</ol>
+</section>
+
+
+<section class="panel" aria-labelledby="a2">
+<div class="ph"><h2 id="a2">Your decision</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div class="fl"><label for="amt">Approved amount</label><div style="display:flex;border:1px solid #9CA3AB;border-radius:2px;background:#fff"><span style="padding:9px 10px;border-right:1px solid #D9DCE0;color:#535A62;font-size:13px">UGX</span><input id="amt" value="3,450,000" style="border:0;outline:0;flex:1;min-width:0;text-align:right;padding:8px 10px;font:inherit;font-weight:600;font-variant-numeric:tabular-nums"></div><span class="sub">Enter a lower amount to part-approve.</span></div>
+<div class="fl"><label for="cmt">Comment <span style="font-weight:400;color:#535A62">— required to return or reject</span></label><textarea id="cmt" class="inp" rows="3" placeholder="Visible to the requester and kept in history"></textarea></div>
+<button class="btn btn-ok" type="button">Approve 3,450,000</button>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button class="btn" type="button">Return for clarification</button>
+<button class="btn btn-red" type="button">Reject</button>
+</div>
+<p class="sub" style="margin:0;padding-top:10px;border-top:1px solid #E6E8EB">Approving does not pay. Once the request is approved, payment is recorded as a separate step with its own reference.</p>
+</div>
+</section>
+
+
+
+
+
+
+</aside>
+</main>
+</div>
+
+</body>
+</html>
