@@ -6,7 +6,6 @@ import EmptyState from '@/components/EmptyState.vue';
 import FilterBar from '@/components/FilterBar.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
-import Money from '@/components/Money.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import PageContent from '@/components/PageContent.vue';
 import PageHeader from '@/components/PageHeader.vue';
@@ -38,13 +37,27 @@ function applyFilters(): void {
     );
 }
 
+/**
+ * The design's "Budget position by project" table. Budget figures fill in
+ * with the Budgets module.
+ */
+const budgetColumns = [
+    'revised_budget',
+    'actual',
+    'committed',
+    'remaining',
+    'used',
+] as const;
+
 const columns: LedgerColumn[] = [
     { key: 'reference', label: 'Ref' },
     { key: 'name', label: 'Project' },
-    { key: 'client_name', label: 'Client' },
     { key: 'project_manager', label: 'Project manager' },
-    { key: 'sites_count', label: 'Sites', numeric: true },
-    { key: 'contract_value', label: 'Contract value', numeric: true },
+    { key: 'revised_budget', label: 'Revised budget', numeric: true },
+    { key: 'actual', label: 'Actual', numeric: true },
+    { key: 'committed', label: 'Committed', numeric: true },
+    { key: 'remaining', label: 'Remaining', numeric: true },
+    { key: 'used', label: 'Used', numeric: true },
     { key: 'status', label: 'Status' },
 ];
 </script>
@@ -89,6 +102,9 @@ const columns: LedgerColumn[] = [
 
     <PageContent>
         <Panel>
+            <template #aside>
+                Used = (actual + committed) ÷ revised budget
+            </template>
             <EmptyState
                 v-if="
                     projects.total === 0 && !filters.status && !filters.search
@@ -108,31 +124,46 @@ const columns: LedgerColumn[] = [
                     :columns="columns"
                     :rows="projects.data"
                     :row-key="(row) => row.id"
-                    min-width="880px"
+                    min-width="1000px"
                     empty-text="No projects match these filters."
                 >
-                    <template #cell-reference="{ row }">
+                    <template #cell-name="{ row }">
                         <Link
                             :href="ProjectController.show.url(row.id)"
-                            class="font-medium text-status-blue hover:underline"
-                            >{{ row.reference }}</Link
+                            class="text-status-blue hover:text-link-hover hover:underline"
+                            >{{ row.name }}</Link
                         >
+                        <span
+                            v-if="row.client_name"
+                            class="block text-small text-ink-2"
+                            >{{ row.client_name }}</span
+                        >
+                    </template>
+                    <template
+                        v-for="key in budgetColumns"
+                        :key="key"
+                        #[`cell-${key}`]
+                    >
+                        <span class="text-ink-2">—</span>
                     </template>
                     <template #cell-project_manager="{ row }">
                         {{ row.project_manager ?? '—' }}
                     </template>
-                    <template #cell-client_name="{ row }">
-                        {{ row.client_name ?? '—' }}
-                    </template>
-                    <template #cell-contract_value="{ row }">
-                        <Money :value="row.contract_value" />
-                    </template>
                     <template #cell-status="{ row }">
-                        <StatusLabel :tone="row.status.tone">{{
-                            row.status.label
-                        }}</StatusLabel>
+                        <StatusLabel
+                            :tone="row.status.tone"
+                            :hollow="row.status.hollow"
+                            :struck="row.status.struck"
+                            >{{ row.status.label }}</StatusLabel
+                        >
                     </template>
                 </LedgerTable>
+                <p
+                    class="border-t border-rule-2 px-4 py-2.5 text-[12.5px] text-ink-2"
+                >
+                    Budget figures appear once each project has an approved
+                    budget.
+                </p>
                 <Pagination :page="projects" />
             </template>
         </Panel>

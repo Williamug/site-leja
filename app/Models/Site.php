@@ -22,6 +22,7 @@ use Williamug\Audited\Traits\Auditable;
  * @property int $company_id
  * @property int $project_id
  * @property string $reference
+ * @property string|null $code
  * @property string $name
  * @property string|null $location
  * @property int|null $site_manager_id
@@ -29,7 +30,7 @@ use Williamug\Audited\Traits\Auditable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'location', 'site_manager_id', 'status'])]
+#[Fillable(['code', 'name', 'location', 'site_manager_id', 'status'])]
 class Site extends Model
 {
     /** @use HasFactory<SiteFactory> */
@@ -100,6 +101,14 @@ class Site extends Model
     public function isVisibleTo(User $user): bool
     {
         return static::query()->visibleTo($user)->whereKey($this->getKey())->exists();
+    }
+
+    /**
+     * How the site is named everywhere: "B1 · Main block".
+     */
+    public function label(): string
+    {
+        return $this->code === null ? $this->name : "{$this->code} · {$this->name}";
     }
 
     public function acceptsSpending(): bool

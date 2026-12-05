@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers\Projects;
 
+use App\Enums\ContractType;
 use App\Enums\ProjectStatus;
-use App\Enums\SiteStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Projects\StoreProjectRequest;
 use App\Http\Requests\Projects\UpdateProjectRequest;
 use App\Models\Project;
-use App\Models\ProjectAssignment;
 use App\Models\Site;
-use App\Models\User;
 use App\Services\Projects\ProjectService;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,7 +37,6 @@ class ProjectController extends Controller
         $projects = Project::query()
             ->visibleTo($user)
             ->with('projectManager:id,name')
-            ->withCount('sites')
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('status', $status))
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->where(
                 fn (Builder $query) => $query
@@ -56,9 +53,8 @@ class ProjectController extends Controller
                 'name' => $project->name,
                 'client_name' => $project->client_name,
                 'project_manager' => $project->projectManager?->name,
-                'sites_count' => $project->sites_count,
                 'contract_value' => $project->contract_value === null ? null : Money::of($project->contract_value)->toDisplay(),
-                'status' => $this->status($project->status),
+                'status' => $project->status->display(),
             ]);
 
         return Inertia::render('projects/Index', [
@@ -69,13 +65,14 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(): Response
     {
         Gate::authorize('create', Project::class);
 
         return Inertia::render('projects/Create', [
-            'people' => $this->people(),
+            'people' => PeopleOptions::all(),
             'statuses' => ProjectStatus::options(),
+            'contractTypes' => ContractType::options(),
         ]);
     }
 
@@ -88,13 +85,16 @@ class ProjectController extends Controller
         return to_route('projects.show', $project);
     }
 
+    /**
+     * The project Overview (design: ProjectDashboard). Budget, cost, request,
+     * advance and stock figures fill in as their modules are built; the site
+     * switcher narrows the page to one site.
+     */
     public function show(Request $request, Project $project): Response
     {
         Gate::authorize('view', $project);
 
         $user = $request->user();
-        $dateFormat = $user->company->date_format;
-        $project->load(['projectManager:id,name', 'creator:id,name']);
 
         $sites = Site::query()
             ->whereBelongsTo($project)
@@ -103,58 +103,25 @@ class ProjectController extends Controller
             ->orderBy('reference')
             ->get();
 
-        $assignments = $project->assignments()
-            ->with(['user:id,name,role_id', 'user.role:id,name', 'site:id,reference,name'])
-            ->get()
-            ->sortBy(fn (ProjectAssignment $assignment) => $assignment->user->name)
-            ->values();
-
-        $canAssign = $user->can('assign', $project);
-        $canAddSite = $user->can('addSite', $project);
+        $selectedSite = $sites->firstWhere('id', $request->integer('site'));
 
         return Inertia::render('projects/Show', [
-            'project' => [
-                'id' => $project->id,
-                'reference' => $project->reference,
-                'name' => $project->name,
-                'client_name' => $project->client_name,
-                'description' => $project->description,
-                'location' => $project->location,
-                'contract_value' => $project->contract_value === null ? null : Money::of($project->contract_value)->toDisplay(),
-                'start_date' => $project->start_date?->format($dateFormat),
-                'expected_completion_date' => $project->expected_completion_date?->format($dateFormat),
-                'project_manager' => $project->projectManager?->name,
-                'created_by' => $project->creator->name,
-                'created_at' => $project->created_at?->format($dateFormat),
-                'status' => $this->status($project->status),
-            ],
-            'sites' => $sites->map(fn (Site $site): array => [
-                'id' => $site->id,
-                'reference' => $site->reference,
-                'name' => $site->name,
-                'location' => $site->location,
-                'site_manager_id' => $site->site_manager_id,
-                'site_manager' => $site->siteManager?->name,
-                'status' => ['value' => $site->status->value, 'label' => $site->status->label(), 'tone' => $site->status->tone()],
-                'can_edit' => $user->can('update', $site),
-            ]),
-            'assignments' => $assignments->map(fn (ProjectAssignment $assignment): array => [
-                'id' => $assignment->id,
-                'user' => $assignment->user->name,
-                'role' => $assignment->user->role?->name,
-                'scope' => $assignment->site ? "{$assignment->site->reference} · {$assignment->site->name}" : 'Whole project',
-            ]),
-            'people' => $canAssign || $canAddSite || $sites->contains(fn (Site $site) => $user->can('update', $site)) ? $this->people() : [],
-            'siteStatuses' => SiteStatus::options(),
-            'can' => [
-                'edit' => $user->can('update', $project),
-                'assign' => $canAssign,
-                'addSite' => $canAddSite,
-            ],
+            'project' => ProjectHeader::for($project, $user),
+            'siteOptions' => $sites->map(fn (Site $site): array => ['value' => $site->id, 'label' => $site->label()]),
+            'selectedSiteId' => $selectedSite?->id,
+            'sites' => $sites
+                ->when($selectedSite, fn ($all) => $all->where('id', $selectedSite->id))
+                ->values()
+                ->map(fn (Site $site): array => [
+                    'id' => $site->id,
+                    'label' => $site->label(),
+                    'site_manager' => $site->siteManager?->name,
+                    'status' => $site->status->display(),
+                ]),
         ]);
     }
 
-    public function edit(Project $project): Response
+    public function edit(Request $request, Project $project): Response
     {
         Gate::authorize('update', $project);
 
@@ -171,9 +138,20 @@ class ProjectController extends Controller
                 'expected_completion_date' => $project->expected_completion_date?->toDateString(),
                 'project_manager_id' => $project->project_manager_id,
                 'status' => $project->status->value,
+                'contract_number' => $project->contract_number,
+                'consultant_name' => $project->consultant_name,
+                'contract_type' => $project->contract_type?->value,
+                'contract_value_includes_vat' => $project->contract_value_includes_vat,
+                'retention_percent' => $project->retention_percent,
+                'defects_liability_months' => $project->defects_liability_months,
+                'advance_payment_amount' => $project->advance_payment_amount === null ? '' : Money::of($project->advance_payment_amount)->toDecimal(0),
+                'advance_recovery_percent' => $project->advance_recovery_percent,
+                'revised_completion_date' => $project->revised_completion_date?->toDateString(),
+                'actual_completion_date' => $project->actual_completion_date?->toDateString(),
             ],
-            'people' => $this->people(),
+            'people' => PeopleOptions::all(),
             'statuses' => ProjectStatus::options(),
+            'contractTypes' => ContractType::options(),
         ]);
     }
 
@@ -183,31 +161,6 @@ class ProjectController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$project->reference} updated."]);
 
-        return to_route('projects.show', $project);
-    }
-
-    /**
-     * Active people in the company, for manager and assignment pickers.
-     *
-     * @return array<int, array{id: int, name: string, role: string|null}>
-     */
-    private function people(): array
-    {
-        return User::query()
-            ->inCompany()
-            ->where('is_active', true)
-            ->with('role:id,name')
-            ->orderBy('name')
-            ->get(['id', 'name', 'role_id'])
-            ->map(fn (User $person): array => ['id' => $person->id, 'name' => $person->name, 'role' => $person->role?->name])
-            ->all();
-    }
-
-    /**
-     * @return array{value: string, label: string, tone: string}
-     */
-    private function status(ProjectStatus $status): array
-    {
-        return ['value' => $status->value, 'label' => $status->label(), 'tone' => $status->tone()];
+        return to_route('projects.contract', $project);
     }
 }

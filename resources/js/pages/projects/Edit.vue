@@ -11,6 +11,7 @@ defineProps<{
     project: ProjectFormValues & { id: number; reference: string };
     people: Person[];
     statuses: Option[];
+    contractTypes: Option[];
 }>();
 </script>
 
@@ -36,6 +37,7 @@ defineProps<{
                 :values="project"
                 :people="people"
                 :statuses="statuses"
+                :contract-types="contractTypes"
                 :action="ProjectController.update.form(project.id)"
                 :cancel-href="ProjectController.show.url(project.id)"
                 submit-label="Save changes"

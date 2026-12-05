@@ -61,24 +61,39 @@ const {
             <p v-if="$slots.default" class="mt-1 text-small text-ink-2">
                 <slot />
             </p>
+            <slot name="meta" />
             <nav
                 v-if="tabs.length"
                 aria-label="Sections"
                 class="mt-3 flex gap-5.5 overflow-x-auto"
             >
-                <Link
-                    v-for="tab in tabs"
-                    :key="tab.href"
-                    :href="tab.href"
-                    :aria-current="tab.current ? 'page' : undefined"
-                    class="border-b-2 py-2.5 font-medium whitespace-nowrap"
-                    :class="
-                        tab.current
-                            ? 'border-ink font-semibold text-ink'
-                            : 'border-transparent text-ink-2 hover:text-ink'
-                    "
-                    >{{ tab.title }}</Link
-                >
+                <template v-for="tab in tabs" :key="tab.title">
+                    <span
+                        v-if="tab.disabled"
+                        aria-disabled="true"
+                        :title="tab.hint"
+                        class="cursor-not-allowed border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap text-ink-2/50"
+                        >{{ tab.title }}</span
+                    >
+                    <Link
+                        v-else
+                        :href="tab.href"
+                        :title="tab.hint"
+                        :aria-current="tab.current ? 'page' : undefined"
+                        class="border-b-2 py-2.5 font-medium whitespace-nowrap"
+                        :class="
+                            tab.current
+                                ? 'border-ink font-semibold text-ink'
+                                : 'border-transparent text-ink-2 hover:text-ink'
+                        "
+                        >{{ tab.title
+                        }}<span
+                            v-if="tab.badge"
+                            class="ml-1.5 text-small font-semibold text-status-amber"
+                            >· {{ tab.badge }}</span
+                        ></Link
+                    >
+                </template>
             </nav>
         </div>
     </div>

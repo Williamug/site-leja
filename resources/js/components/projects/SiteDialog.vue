@@ -20,6 +20,7 @@ import type { Option, Person } from '@/types';
 export type EditableSite = {
     id: number;
     reference: string;
+    code: string | null;
     name: string;
     location: string | null;
     site_manager_id: number | null;
@@ -84,6 +85,21 @@ const managerOptions = people.map((person) => ({
                 @success="open = false"
             >
                 <div class="grid gap-1.5">
+                    <Label for="site_code">Short code</Label>
+                    <Input
+                        id="site_code"
+                        name="code"
+                        class="w-32 uppercase"
+                        placeholder="B1"
+                        :default-value="site?.code ?? ''"
+                        required
+                    />
+                    <p class="text-[12.5px] text-ink-2">
+                        What people call it on site. Shown as "B1 · Main block".
+                    </p>
+                    <InputError :message="errors.code" />
+                </div>
+                <div class="grid gap-1.5">
                     <Label for="site_name">Site name</Label>
                     <Input
                         id="site_name"
@@ -110,6 +126,7 @@ const managerOptions = people.map((person) => ({
                         v-model="siteManagerId"
                         :options="managerOptions"
                         placeholder="Not yet assigned"
+                        search-placeholder="Search people…"
                     />
                     <InputError :message="errors.site_manager_id" />
                 </div>

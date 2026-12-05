@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\ContractType;
 use App\Enums\ProjectStatus;
 use App\Models\Concerns\BelongsToCompany;
+use Carbon\CarbonInterface;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -21,11 +23,21 @@ use Williamug\Audited\Traits\Auditable;
  * @property string $reference
  * @property string $name
  * @property string|null $client_name
+ * @property string|null $contract_number
+ * @property string|null $consultant_name
+ * @property ContractType|null $contract_type
  * @property string|null $description
  * @property string|null $location
  * @property numeric-string|null $contract_value
+ * @property bool $contract_value_includes_vat
+ * @property numeric-string|null $retention_percent
+ * @property int|null $defects_liability_months
+ * @property numeric-string|null $advance_payment_amount
+ * @property numeric-string|null $advance_recovery_percent
  * @property Carbon|null $start_date
  * @property Carbon|null $expected_completion_date
+ * @property Carbon|null $revised_completion_date
+ * @property Carbon|null $actual_completion_date
  * @property int|null $project_manager_id
  * @property ProjectStatus $status
  * @property int $created_by
@@ -35,6 +47,9 @@ use Williamug\Audited\Traits\Auditable;
 #[Fillable([
     'name', 'client_name', 'description', 'location', 'contract_value',
     'start_date', 'expected_completion_date', 'project_manager_id', 'status',
+    'contract_number', 'consultant_name', 'contract_type', 'contract_value_includes_vat',
+    'retention_percent', 'defects_liability_months', 'advance_payment_amount',
+    'advance_recovery_percent', 'revised_completion_date', 'actual_completion_date',
 ])]
 class Project extends Model
 {
@@ -48,6 +63,7 @@ class Project extends Model
      */
     protected $attributes = [
         'status' => 'draft',
+        'contract_value_includes_vat' => true,
     ];
 
     /**
@@ -60,6 +76,14 @@ class Project extends Model
             'start_date' => 'date',
             'expected_completion_date' => 'date',
             'status' => ProjectStatus::class,
+            'contract_type' => ContractType::class,
+            'contract_value_includes_vat' => 'boolean',
+            'retention_percent' => 'decimal:2',
+            'defects_liability_months' => 'integer',
+            'advance_payment_amount' => 'decimal:2',
+            'advance_recovery_percent' => 'decimal:2',
+            'revised_completion_date' => 'date',
+            'actual_completion_date' => 'date',
         ];
     }
 
@@ -93,6 +117,36 @@ class Project extends Model
     public function assignments(): HasMany
     {
         return $this->hasMany(ProjectAssignment::class);
+    }
+
+    /**
+     * @return HasMany<ProjectGuarantee, $this>
+     */
+    public function guarantees(): HasMany
+    {
+        return $this->hasMany(ProjectGuarantee::class);
+    }
+
+    /**
+     * The completion date the project is now working to: the revised date
+     * once an extension of time is granted, otherwise the contract date.
+     */
+    public function targetCompletionDate(): ?CarbonInterface
+    {
+        return $this->revised_completion_date ?? $this->expected_completion_date;
+    }
+
+    /**
+     * When the defects liability period ends: the stated number of months
+     * after practical completion. Unknown until the project is complete.
+     */
+    public function defectsLiabilityEndsOn(): ?CarbonInterface
+    {
+        if ($this->actual_completion_date === null || $this->defects_liability_months === null) {
+            return null;
+        }
+
+        return $this->actual_completion_date->addMonthsNoOverflow($this->defects_liability_months);
     }
 
     /**

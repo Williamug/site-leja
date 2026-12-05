@@ -125,8 +125,31 @@ Audit log entries can never be edited or deleted, by anyone or any path:
 ## D15. Interface foundations
 
 - **Light and dark themes.** Users choose Light, Dark or System under Your account → Appearance. The design bundle defines light only, so the dark palette is derived from it in `resources/css/app.css` (`.dark` block): same token roles, ink becomes the light text colour, status colours lifted to keep text contrast at least 4.5:1, header kept as the darkest band, signal yellow unchanged. Components use tokens only, never raw colours, so they work in both themes.
-- **App shell:** the HANDOFF layout, a 48px ink header with module menu, then a white page header, filter bar and content (max 1440px). This replaces the starter kit's sidebar.
+- **App shell:** the HANDOFF layout, a 48px ink header with module menu, then a white page header, filter bar and content. Every page is a centred column: 1440px for tables and dashboards, 768px for forms and settings. This replaces the starter kit's sidebar.
+- **Pages follow `docs/SiteLedger-design/screens/*.dc.html`.** Where a designed panel, action or tab depends on a module not built yet, it is shown in its place, disabled or with an empty state that says what will appear. Additions beyond the design (D16) go on their own tabs, not into designed pages.
+- **Project pages:** Overview follows `ProjectDashboard`. Sites (sites and assigned people) and Contract (D16 terms and guarantees) are tabs.
+- **Dropdowns are searchable:** every picker is `SearchableSelect` (a button with a search box at the top of its list), never a native select.
 - **Tokens:** defined in `resources/css/app.css` with Tailwind v4 `@theme` (from `docs/SiteLedger-design/tokens`). shadcn-vue's variables point at the same palette, and Tailwind's default spacing scale is kept.
 - **Amounts are formatted on the server** by `App\Support\Money::format()` and sent as `{amount, formatted, negative}`. The `Money` component displays them; Vue never calculates with them.
 - **Design reference:** `/design` renders the components with the HANDOFF sample data. It is registered in the local environment only.
 - There is no public landing page. `/` goes to the dashboard (guests are asked to sign in).
+
+## D16. Contract, income, variations and progress (scope extension)
+
+**Decision (05 Dec 2026):** the project manager's view needs more than cost control. Four areas are added to Phase 1, beyond the PRD:
+
+| | Area | Status |
+|---|---|---|
+| A | **Contract terms and guarantees** on the project: contract number, type, consultant, VAT basis, retention %, defects liability period, client advance and its recovery %, revised and actual completion dates; bank guarantees and bonds with expiry warnings | Built |
+| B | **Client certificates and receipts:** what the client has certified, deducted (retention, advance recovery, other) and paid, including withholding tax | Designed (`DATABASE.md` §3a), awaiting build |
+| C | **Variations:** approved variations change the contract value and may extend time, with history | Designed (§3b), awaiting build |
+| D | **Progress:** a dated % complete per project or site, compared with budget used and time elapsed | Designed (§3c), awaiting build |
+
+**Boundaries kept with PRD §12:**
+- B records certificates and money received. It does not raise invoices, compute VAT returns or post to a ledger.
+- D is a single % complete with a note. It is not a schedule: no tasks, dependencies or Gantt charts.
+
+**Rules:**
+- **Guarantees are never deleted.** A returned or expired guarantee gets a release date. Guarantees still held and expiring within 30 days are flagged (`ProjectGuarantee::needingAttention()`). Notifications and the dashboard worklist will use the same scope.
+- **The end of the defects liability period is derived** from the handover date plus the period. It is not stored.
+- **The contract value is the original contract sum.** Once variations exist (C), the current value is the original plus approved variations, worked out like budget positions. The original stays editable until the first variation is approved, then locks.

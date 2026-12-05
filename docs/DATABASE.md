@@ -101,7 +101,7 @@ Index: (`company_id`, `status`).
 The approved budget is **not** a column here. It comes from the latest approved revision (§4).
 
 ### `sites`
-`id`, `company_id`, `project_id`, `reference` (`PRJ-0012-S02`, unique per company, numbered within the project), `name`, `location`, `site_manager_id` FK users null, `status` (active, on_hold, closed), timestamps.
+`id`, `company_id`, `project_id`, `reference` (`PRJ-0012-S02`, unique per company, numbered within the project), `code` (the short name used on site, e.g. `B1`; unique per project, shown as "B1 · Main block"), `name`, `location`, `site_manager_id` FK users null, `status` (active, on_hold, closed), timestamps.
 There is no `is_active`: a closed site keeps its history and takes no new requests, so `status` already says it.
 Index: (`company_id`, `project_id`).
 A site's project manager comes from its project, so it isn't stored twice.
@@ -110,6 +110,72 @@ A site's project manager comes from its project, so it isn't stored twice.
 `id`, `company_id`, `code` (e.g. `MAT`), `name`, `is_system` bool, `is_active`, `sort_order`, timestamps. Unique (`company_id`, `code`) and (`company_id`, `name`).
 Managed under Company settings by holders of `settings.manage`. Categories are switched off, never deleted (the model refuses deletes).
 Seeded per company with the PRD §5.4 list plus the system category **Written-off advances** (`WOA`, `is_system`), which can't be renamed, deactivated or chosen by users (D6). One shared list serves budgets, requests and expense lines, so every figure rolls up along the same axis.
+
+---
+
+### `projects`: contract terms (D16 A)
+Added: `contract_number`, `consultant_name`, `contract_type` (lump_sum, measured, design_build, cost_plus), `contract_value_includes_vat` bool, `retention_percent` decimal(5,2), `defects_liability_months`, `advance_payment_amount` decimal(18,2), `advance_recovery_percent` decimal(5,2), `revised_completion_date`, `actual_completion_date`.
+Derived, not stored: target completion (revised, otherwise expected) and the end of the defects liability period (handover plus the period).
+
+### `project_guarantees` (D16 A)
+`id`, `company_id`, `project_id`, `type` (performance_bond, advance_payment_guarantee, retention_bond, bid_security, other), `reference`, `issuer`, `amount` decimal(18,2), `issued_on`, `expires_on`, `released_on` null, timestamps.
+Index (`company_id`, `expires_on`) for the expiry worklist. Never deleted: a returned guarantee gets `released_on`.
+
+---
+
+## 3a. Client certificates and receipts (D16 B) · *designed, not built*
+
+### `client_certificates`
+| column | type | notes |
+|---|---|---|
+| id, company_id, project_id | | |
+| reference | string | `PRJ-0001-IPC03`, numbered within the project |
+| kind | string | interim, final, retention_release |
+| client_reference | string null | the certificate number the consultant issued |
+| period_end | date | work measured up to this date |
+| gross_to_date | decimal(18,2) | cumulative value of work certified, as stated on the certificate |
+| gross_this_certificate | decimal(18,2) | as stated; checked against the previous certificate's `gross_to_date` |
+| retention_deducted | decimal(18,2) | negative on a retention release |
+| advance_recovered | decimal(18,2) | |
+| other_deductions | decimal(18,2) | e.g. liquidated damages, with `other_deductions_note` |
+| vat_amount | decimal(18,2) | as stated |
+| net_certified | decimal(18,2) | gross − retention − advance − other + VAT; validated on entry |
+| certified_on | date null | |
+| status | string | draft, submitted, certified, cancelled |
+| created_by, timestamps | | |
+
+### `client_receipts`
+`id`, `company_id`, `client_certificate_id`, `amount_received` decimal(18,2), `withholding_tax` decimal(18,2) (government clients deduct 6%), `received_on`, `reference`, `recorded_by`, `reversal_of_id` null, timestamps. Append-only: a mistake is corrected by a reversing row, like payments (§1, principle 4).
+
+**Derived per project:** certified to date, received to date (net of reversals), owed by the client, retention held by the client, advance still to be recovered, and margin (certified against actual cost, §7).
+
+**Permissions (new module `income`):** `view`, `record` (draft and submit certificates), `certify` (mark certified), `receive` (record receipts). Director gets all. Finance Manager gets view, certify and receive. Project Manager gets view and record. Auditor gets view.
+
+## 3b. Variations (D16 C) · *designed, not built*
+
+### `variations`
+`id`, `company_id`, `project_id`, `reference` (`PRJ-0001-VO02`), `title`, `description`, `amount` decimal(18,2) (signed: an omission is negative), `time_extension_days` null, `instructed_by` (client or consultant), `instruction_reference`, `instructed_on`, `status` (draft, submitted, approved, rejected, cancelled), `approved_by` FK users null, `approved_at`, `client_approval_reference`, `created_by`, timestamps.
+
+**Rules:**
+- The current contract value is `projects.contract_value` plus the approved variations. It is derived, not stored.
+- Approving a variation with a time extension proposes a new revised completion date, which the approver confirms.
+- The budgets module offers "revise budget for this variation", so cost and income move together.
+
+**Permissions (new module `variations`):** `view`, `propose`, `approve`. Director gets all. Project Manager gets view and propose. Finance Manager and Auditor get view.
+
+## 3c. Progress (D16 D) · *designed, not built*
+
+### `progress_updates`
+`id`, `company_id`, `project_id`, `site_id` null (null means the whole project), `as_of` date, `percent_complete` decimal(5,2), `note` text, `reported_by`, timestamps. Unique (`project_id`, `site_id`, `as_of`). Updates are never edited: a correction is a later update.
+
+**Shown together on the project page:**
+- % complete (latest update)
+- % of revised budget used (§7)
+- % of contract time elapsed (start date to target completion)
+
+"Spent 70%, built 50%" is the warning sign.
+
+**Permission:** `progress.report`, given to Project Manager (whole project and any site) and Site Manager (their sites only). Viewing uses `projects.view`.
 
 ---
 

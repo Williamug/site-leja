@@ -19,7 +19,7 @@ import type { Person } from '@/types';
 const { projectId, people, sites } = defineProps<{
     projectId: number;
     people: Person[];
-    sites: { id: number; reference: string; name: string }[];
+    sites: { id: number; code: string | null; name: string }[];
 }>();
 
 const open = defineModel<boolean>('open', { default: false });
@@ -40,7 +40,7 @@ const personOptions = people.map((person) => ({
 }));
 const siteOptions = sites.map((site) => ({
     value: site.id,
-    label: `${site.reference} · ${site.name}`,
+    label: site.code ? `${site.code} · ${site.name}` : site.name,
 }));
 </script>
 
@@ -68,6 +68,7 @@ const siteOptions = sites.map((site) => ({
                         v-model="userId"
                         :options="personOptions"
                         placeholder="Choose a person"
+                        search-placeholder="Search people…"
                         :invalid="!!errors.user_id"
                     />
                     <InputError :message="errors.user_id" />
@@ -80,6 +81,7 @@ const siteOptions = sites.map((site) => ({
                         v-model="siteId"
                         :options="siteOptions"
                         placeholder="Whole project"
+                        search-placeholder="Search sites…"
                     />
                     <InputError :message="errors.site_id" />
                 </div>

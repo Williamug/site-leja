@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\DesignSystemController;
 use App\Http\Controllers\Projects\ProjectAssignmentController;
+use App\Http\Controllers\Projects\ProjectContractController;
 use App\Http\Controllers\Projects\ProjectController;
+use App\Http\Controllers\Projects\ProjectGuaranteeController;
 use App\Http\Controllers\Projects\ProjectSiteController;
 use App\Http\Controllers\Settings\CostCategoryController;
 use Illuminate\Support\Facades\Route;
@@ -16,9 +18,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('projects', ProjectController::class)->except('destroy');
 
     Route::scopeBindings()->group(function () {
+        Route::get('projects/{project}/sites', [ProjectSiteController::class, 'index'])->name('projects.sites.index');
+        Route::get('projects/{project}/contract', ProjectContractController::class)->name('projects.contract');
         Route::post('projects/{project}/sites', [ProjectSiteController::class, 'store'])->name('projects.sites.store');
         Route::put('projects/{project}/sites/{site}', [ProjectSiteController::class, 'update'])->name('projects.sites.update');
         Route::post('projects/{project}/assignments', [ProjectAssignmentController::class, 'store'])->name('projects.assignments.store');
+        Route::post('projects/{project}/guarantees', [ProjectGuaranteeController::class, 'store'])->name('projects.guarantees.store');
+        Route::put('projects/{project}/guarantees/{guarantee}', [ProjectGuaranteeController::class, 'update'])->name('projects.guarantees.update');
         Route::delete('projects/{project}/assignments/{assignment}', [ProjectAssignmentController::class, 'destroy'])->name('projects.assignments.destroy');
     });
 

@@ -26,10 +26,26 @@ enum SiteStatus: string
     public function tone(): string
     {
         return match ($this) {
-            self::Active => 'blue',
+            self::Active => 'green',
             self::OnHold => 'amber',
             self::Closed => 'gray',
         };
+    }
+
+    /**
+     * Everything a StatusLabel needs.
+     *
+     * @return array{value: string, label: string, tone: string, hollow: bool, struck: bool}
+     */
+    public function display(): array
+    {
+        return [
+            'value' => $this->value,
+            'label' => $this->label(),
+            'tone' => $this->tone(),
+            'hollow' => false,
+            'struck' => false,
+        ];
     }
 
     /**

@@ -14,7 +14,7 @@ test('assigning a person gives them access to the project', function () {
 
     $this->actingAs($manager)
         ->post(route('projects.assignments.store', $project), ['user_id' => $person->id])
-        ->assertRedirect(route('projects.show', $project));
+        ->assertRedirect(route('projects.sites.index', $project));
 
     $assignment = ProjectAssignment::query()->sole();
 
@@ -71,7 +71,7 @@ test('removing an assignment takes the access away', function () {
 
     $this->actingAs($manager)
         ->delete(route('projects.assignments.destroy', [$project, $assignment]))
-        ->assertRedirect(route('projects.show', $project));
+        ->assertRedirect(route('projects.sites.index', $project));
 
     expect($project->isVisibleTo($person))->toBeFalse();
 });

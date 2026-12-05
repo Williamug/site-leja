@@ -7,7 +7,11 @@ import Panel from '@/components/Panel.vue';
 import ProjectForm from '@/components/projects/ProjectForm.vue';
 import type { Option, Person } from '@/types';
 
-defineProps<{ people: Person[]; statuses: Option[] }>();
+defineProps<{
+    people: Person[];
+    statuses: Option[];
+    contractTypes: Option[];
+}>();
 </script>
 
 <template>
@@ -38,9 +42,20 @@ defineProps<{ people: Person[]; statuses: Option[] }>();
                     expected_completion_date: null,
                     project_manager_id: null,
                     status: 'draft',
+                    contract_number: null,
+                    consultant_name: null,
+                    contract_type: null,
+                    contract_value_includes_vat: true,
+                    retention_percent: null,
+                    defects_liability_months: null,
+                    advance_payment_amount: '',
+                    advance_recovery_percent: null,
+                    revised_completion_date: null,
+                    actual_completion_date: null,
                 }"
                 :people="people"
                 :statuses="statuses"
+                :contract-types="contractTypes"
                 :action="ProjectController.store.form()"
                 :cancel-href="ProjectController.index.url()"
                 submit-label="Create project"

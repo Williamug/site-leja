@@ -1,272 +1,199 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import ProjectAssignmentController from '@/actions/App/Http/Controllers/Projects/ProjectAssignmentController';
 import ProjectController from '@/actions/App/Http/Controllers/Projects/ProjectController';
+import ProjectSiteController from '@/actions/App/Http/Controllers/Projects/ProjectSiteController';
+import ComingSoonButton from '@/components/ComingSoonButton.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
-import Money from '@/components/Money.vue';
 import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import Panel from '@/components/Panel.vue';
-import AssignDialog from '@/components/projects/AssignDialog.vue';
-import type { EditableSite } from '@/components/projects/SiteDialog.vue';
-import SiteDialog from '@/components/projects/SiteDialog.vue';
+import ProjectHeader from '@/components/projects/ProjectHeader.vue';
+import SearchableSelect from '@/components/SearchableSelect.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
 import { Button } from '@/components/ui/button';
-import type { MoneyValue, Option, Person, StatusValue } from '@/types';
+import type { ProjectHeaderData, StatusValue } from '@/types';
 
-type SiteRow = EditableSite & {
+type SiteRow = {
+    id: number;
+    label: string;
     site_manager: string | null;
     status: StatusValue;
-    can_edit: boolean;
-};
-
-type AssignmentRow = {
-    id: number;
-    user: string;
-    role: string | null;
-    scope: string;
 };
 
 const props = defineProps<{
-    project: {
-        id: number;
-        reference: string;
-        name: string;
-        client_name: string | null;
-        description: string | null;
-        location: string | null;
-        contract_value: MoneyValue | null;
-        start_date: string | null;
-        expected_completion_date: string | null;
-        project_manager: string | null;
-        created_by: string;
-        created_at: string | null;
-        status: StatusValue;
-    };
+    project: ProjectHeaderData;
+    siteOptions: { value: number; label: string }[];
+    selectedSiteId: number | null;
     sites: SiteRow[];
-    assignments: AssignmentRow[];
-    people: Person[];
-    siteStatuses: Option[];
-    can: { edit: boolean; assign: boolean; addSite: boolean };
 }>();
 
-const siteDialogOpen = ref(false);
-const editingSite = ref<SiteRow | null>(null);
-const assignDialogOpen = ref(false);
+const site = ref<string | number | null>(props.selectedSiteId);
 
-function openSiteDialog(site: SiteRow | null): void {
-    editingSite.value = site;
-    siteDialogOpen.value = true;
-}
-
-function removeAssignment(assignment: AssignmentRow): void {
-    router.delete(
-        ProjectAssignmentController.destroy.url({
-            project: props.project.id,
-            assignment: assignment.id,
-        }),
-        { preserveScroll: true },
+function switchSite(value: string | number | null): void {
+    router.get(
+        ProjectController.show.url(props.project.id),
+        { site: value ?? undefined },
+        { preserveScroll: true, replace: true },
     );
 }
 
+/** Money columns fill in when the Budgets and Advances modules exist. */
 const siteColumns: LedgerColumn[] = [
-    { key: 'reference', label: 'Ref' },
-    { key: 'name', label: 'Site' },
-    { key: 'location', label: 'Location' },
+    { key: 'label', label: 'Site' },
     { key: 'site_manager', label: 'Site manager' },
-    { key: 'status', label: 'Status' },
-    { key: 'actions', label: '', class: 'w-px' },
-];
-
-const teamColumns: LedgerColumn[] = [
-    { key: 'user', label: 'Person' },
-    { key: 'role', label: 'Role' },
-    { key: 'scope', label: 'Access to' },
-    { key: 'actions', label: '', class: 'w-px' },
+    { key: 'allocation', label: 'Allocation', numeric: true },
+    { key: 'actual', label: 'Actual', numeric: true },
+    { key: 'open_advances', label: 'Open advances', numeric: true },
+    { key: 'used', label: 'Used', numeric: true },
 ];
 </script>
 
 <template>
     <Head :title="`${project.reference} ${project.name}`" />
 
-    <PageHeader
-        :title="project.name"
-        :breadcrumbs="[
-            { title: 'Projects', href: ProjectController.index.url() },
-            {
-                title: project.reference,
-                href: ProjectController.show.url(project.id),
-            },
-        ]"
-        :tabs="[
-            {
-                title: 'Overview',
-                href: ProjectController.show.url(project.id),
-                current: true,
-            },
-        ]"
-    >
-        <template #status>
-            <StatusLabel :tone="project.status.tone">{{
-                project.status.label
-            }}</StatusLabel>
-        </template>
+    <ProjectHeader :project="project" current="overview">
         <template #actions>
-            <Button v-if="can.edit" variant="outline" as-child>
-                <Link :href="ProjectController.edit.url(project.id)"
-                    >Edit project</Link
-                >
-            </Button>
+            <SearchableSelect
+                v-if="siteOptions.length > 1"
+                v-model="site"
+                :options="siteOptions"
+                :placeholder="`All sites (${siteOptions.length})`"
+                search-placeholder="Search sites…"
+                aria-label="Site"
+                class="w-56"
+                @update:model-value="switchSite"
+            />
+            <ComingSoonButton module="Budgets">Revise budget</ComingSoonButton>
+            <ComingSoonButton module="Reports"
+                >Cost summary PDF</ComingSoonButton
+            >
+            <ComingSoonButton module="Requests" variant="default"
+                >New request</ComingSoonButton
+            >
         </template>
-    </PageHeader>
+    </ProjectHeader>
 
     <PageContent>
-        <Panel padded aria-label="Project details">
-            <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
-                <div>
-                    <dt class="caption">Client</dt>
-                    <dd class="mt-1">{{ project.client_name ?? '—' }}</dd>
-                </div>
-                <div>
-                    <dt class="caption">Location</dt>
-                    <dd class="mt-1">{{ project.location ?? '—' }}</dd>
-                </div>
-                <div>
-                    <dt class="caption">Contract value</dt>
-                    <dd class="mt-1">
-                        <Money
-                            v-if="project.contract_value"
-                            :value="project.contract_value"
-                        />
-                        <template v-else>—</template>
-                    </dd>
-                </div>
-                <div>
-                    <dt class="caption">Schedule</dt>
-                    <dd class="mt-1">
-                        {{ project.start_date ?? 'Not set' }} –
-                        {{ project.expected_completion_date ?? 'Not set' }}
-                    </dd>
-                </div>
-                <div>
-                    <dt class="caption">Project manager</dt>
-                    <dd class="mt-1">
-                        {{ project.project_manager ?? 'Not yet assigned' }}
-                    </dd>
-                </div>
-            </dl>
-            <p
-                v-if="project.description"
-                class="mt-4 max-w-3xl border-t border-rule-2 pt-4 text-ink-2"
-            >
-                {{ project.description }}
-            </p>
-            <p class="mt-4 text-small text-ink-2">
-                Created by {{ project.created_by }} on
-                {{ project.created_at }}
-            </p>
-        </Panel>
-
-        <Panel title="Budget">
+        <Panel statement aria-label="Budget summary">
             <EmptyState>
-                The original budget, revisions, actual and committed spend will
-                appear here once a budget is approved.
+                No approved budget yet. The original budget, revised budget,
+                actual, committed and remaining figures appear here once a
+                budget is approved.
             </EmptyState>
         </Panel>
 
-        <Panel title="Sites">
-            <template v-if="can.addSite" #aside>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    @click="openSiteDialog(null)"
-                    >Add site</Button
+        <div class="flex flex-wrap items-start gap-6">
+            <Panel
+                title="Budget vs actual by category"
+                class="min-w-0 flex-[999_1_640px]"
+            >
+                <EmptyState>
+                    Budget, actual, committed and remaining for each cost
+                    category appear here once a budget is approved.
+                </EmptyState>
+            </Panel>
+            <Panel title="Cost vs cash" class="min-w-0 flex-[1_1_340px]">
+                <template #aside>Issued money is not cost</template>
+                <EmptyState>
+                    Actual costs, money owed to suppliers and advances not yet
+                    accounted for are worked out here from payments and
+                    accountabilities.
+                </EmptyState>
+            </Panel>
+        </div>
+
+        <div class="flex flex-wrap items-start gap-6">
+            <Panel title="Sites" class="min-w-0 flex-[1_1_520px]">
+                <template #aside>
+                    <span class="flex items-center gap-3">
+                        <Link
+                            :href="ProjectSiteController.index.url(project.id)"
+                            class="text-status-blue hover:underline"
+                            >All sites</Link
+                        >
+                        <Button
+                            v-if="project.can.addSite"
+                            variant="outline"
+                            size="sm"
+                            as-child
+                        >
+                            <Link
+                                :href="
+                                    ProjectSiteController.index.url(project.id)
+                                "
+                                >Add site</Link
+                            >
+                        </Button>
+                    </span>
+                </template>
+                <LedgerTable
+                    :columns="siteColumns"
+                    :rows="sites"
+                    :row-key="(row) => row.id"
+                    min-width="560px"
+                    empty-text="No sites yet."
                 >
-            </template>
-            <LedgerTable
-                :columns="siteColumns"
-                :rows="sites"
-                :row-key="(row) => row.id"
-                min-width="720px"
-                empty-text="No sites yet. A project can have one site or several work locations."
-            >
-                <template #cell-location="{ row }">
-                    {{ row.location ?? '—' }}
-                </template>
-                <template #cell-site_manager="{ row }">
-                    {{ row.site_manager ?? 'Not yet assigned' }}
-                </template>
-                <template #cell-status="{ row }">
-                    <StatusLabel :tone="row.status.tone">{{
-                        row.status.label
-                    }}</StatusLabel>
-                </template>
-                <template #cell-actions="{ row }">
-                    <Button
-                        v-if="row.can_edit"
-                        variant="link"
-                        size="sm"
-                        @click="openSiteDialog(row)"
-                        >Edit</Button
+                    <template #cell-label="{ row }">
+                        {{ row.label }}
+                        <StatusLabel
+                            v-if="row.status.value !== 'active'"
+                            :tone="row.status.tone"
+                            class="ml-1.5"
+                            >{{ row.status.label }}</StatusLabel
+                        >
+                    </template>
+                    <template #cell-site_manager="{ row }">
+                        {{ row.site_manager ?? '—' }}
+                    </template>
+                    <template
+                        v-for="key in [
+                            'allocation',
+                            'actual',
+                            'open_advances',
+                            'used',
+                        ]"
+                        :key="key"
+                        #[`cell-${key}`]
                     >
-                </template>
-            </LedgerTable>
-        </Panel>
+                        <span class="text-ink-2">—</span>
+                    </template>
+                </LedgerTable>
+                <p
+                    v-if="sites.length"
+                    class="border-t border-rule-2 px-4 py-2.5 text-[12.5px] text-ink-2"
+                >
+                    Allocation, actual and open advances appear with the Budgets
+                    and Advances modules.
+                </p>
+            </Panel>
+            <Panel title="Open requests" class="min-w-0 flex-[1_1_520px]">
+                <EmptyState>
+                    Requests raised against this project that are not yet
+                    approved or paid appear here.
+                </EmptyState>
+            </Panel>
+        </div>
 
-        <Panel title="Assigned people">
-            <template #aside>
-                <span class="flex items-center gap-3">
-                    <span class="hidden sm:inline"
-                        >The project manager and site managers see the project
-                        without an assignment</span
-                    >
-                    <Button
-                        v-if="can.assign"
-                        variant="outline"
-                        size="sm"
-                        @click="assignDialogOpen = true"
-                        >Assign a person</Button
-                    >
-                </span>
-            </template>
-            <LedgerTable
-                :columns="teamColumns"
-                :rows="assignments"
-                :row-key="(row) => row.id"
-                empty-text="Nobody else is assigned yet."
+        <div class="flex flex-wrap items-start gap-6">
+            <Panel
+                title="Advances not yet accounted for"
+                class="min-w-0 flex-[999_1_680px]"
             >
-                <template #cell-role="{ row }">
-                    {{ row.role ?? '—' }}
-                </template>
-                <template #cell-actions="{ row }">
-                    <Button
-                        v-if="can.assign"
-                        variant="link"
-                        size="sm"
-                        class="text-status-red"
-                        @click="removeAssignment(row)"
-                        >Remove</Button
-                    >
-                </template>
-            </LedgerTable>
-        </Panel>
+                <EmptyState>
+                    Money issued to staff on this project and not yet fully
+                    accounted for appears here, showing issued, accepted,
+                    returned and outstanding.
+                </EmptyState>
+            </Panel>
+            <Panel title="Material stock" class="min-w-0 flex-[1_1_300px]">
+                <template #aside><span class="caption">Phase 2</span></template>
+                <EmptyState>
+                    Stock on hand at this project's stores, from the stock
+                    movement ledger.
+                </EmptyState>
+            </Panel>
+        </div>
     </PageContent>
-
-    <SiteDialog
-        v-model:open="siteDialogOpen"
-        :project-id="project.id"
-        :site="editingSite"
-        :people="people"
-        :statuses="siteStatuses"
-    />
-    <AssignDialog
-        v-if="can.assign"
-        v-model:open="assignDialogOpen"
-        :project-id="project.id"
-        :people="people"
-        :sites="sites"
-    />
 </template>

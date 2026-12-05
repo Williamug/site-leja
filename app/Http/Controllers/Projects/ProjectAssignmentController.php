@@ -27,7 +27,7 @@ class ProjectAssignmentController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$person->name} assigned."]);
 
-        return to_route('projects.show', $project);
+        return to_route('projects.sites.index', $project);
     }
 
     public function destroy(Request $request, Project $project, ProjectAssignment $assignment): RedirectResponse
@@ -38,6 +38,6 @@ class ProjectAssignmentController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Assignment removed.']);
 
-        return to_route('projects.show', $project);
+        return to_route('projects.sites.index', $project);
     }
 }

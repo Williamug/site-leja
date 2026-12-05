@@ -34,11 +34,27 @@ enum ProjectStatus: string
     {
         return match ($this) {
             self::Draft => 'gray',
-            self::Planning, self::Active => 'blue',
+            self::Planning => 'blue',
+            self::Active => 'green',
             self::OnHold => 'amber',
-            self::Completed => 'green',
-            self::Cancelled => 'gray',
+            self::Completed, self::Cancelled => 'gray',
         };
+    }
+
+    /**
+     * Everything a StatusLabel needs.
+     *
+     * @return array{value: string, label: string, tone: string, hollow: bool, struck: bool}
+     */
+    public function display(): array
+    {
+        return [
+            'value' => $this->value,
+            'label' => $this->label(),
+            'tone' => $this->tone(),
+            'hollow' => $this === self::Draft,
+            'struck' => $this === self::Cancelled,
+        ];
     }
 
     /**
