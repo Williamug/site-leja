@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import { home } from '@/routes';
+import AppWordmark from '@/components/AppWordmark.vue';
 
 defineProps<{
     title?: string;
@@ -10,34 +8,24 @@ defineProps<{
 </script>
 
 <template>
-    <div
-        class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10"
-    >
-        <div class="w-full max-w-sm">
-            <div class="flex flex-col gap-8">
-                <div class="flex flex-col items-center gap-4">
-                    <Link
-                        :href="home()"
-                        class="flex flex-col items-center gap-2 font-medium"
-                    >
-                        <div
-                            class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
-                        >
-                            <AppLogoIcon
-                                class="size-9 fill-current text-[var(--foreground)] dark:text-white"
-                            />
-                        </div>
-                        <span class="sr-only">{{ title }}</span>
-                    </Link>
-                    <div class="space-y-2 text-center">
-                        <h1 class="text-xl font-medium">{{ title }}</h1>
-                        <p class="text-center text-sm text-muted-foreground">
-                            {{ description }}
-                        </p>
-                    </div>
+    <div class="flex min-h-svh flex-col bg-canvas">
+        <div class="flex h-12 items-center bg-header px-4 text-white md:px-6">
+            <AppWordmark />
+        </div>
+        <div class="flex flex-1 items-start justify-center p-4 pt-12 md:pt-20">
+            <section
+                class="w-full max-w-sm border border-t-[3px] border-rule border-t-ink bg-surface"
+            >
+                <header class="border-b border-rule-2 px-6 pt-5 pb-4">
+                    <h1 class="text-title">{{ title }}</h1>
+                    <p v-if="description" class="mt-1 text-small text-ink-2">
+                        {{ description }}
+                    </p>
+                </header>
+                <div class="px-6 py-5">
+                    <slot />
                 </div>
-                <slot />
-            </div>
+            </section>
         </div>
     </div>
 </template>

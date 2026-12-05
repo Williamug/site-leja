@@ -2,30 +2,15 @@
 import { Head } from '@inertiajs/vue3';
 import AppearanceTabs from '@/components/AppearanceTabs.vue';
 import Heading from '@/components/Heading.vue';
-import { edit } from '@/routes/appearance';
-
-defineOptions({
-    layout: {
-        breadcrumbs: [
-            {
-                title: 'Appearance settings',
-                href: edit(),
-            },
-        ],
-    },
-});
 </script>
 
 <template>
-    <Head title="Appearance settings" />
+    <Head title="Appearance" />
 
-    <h1 class="sr-only">Appearance settings</h1>
-
-    <div class="space-y-6">
+    <div>
         <Heading
-            variant="small"
-            title="Appearance settings"
-            description="Update the appearance settings for your account"
+            title="Appearance"
+            description="Choose how SiteLedger looks on this device. System follows your device's light or dark setting."
         />
         <AppearanceTabs />
     </div>

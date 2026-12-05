@@ -121,3 +121,12 @@ Audit log entries can never be edited or deleted, by anyone or any path:
 - The `AuditLog` model throws on update and delete.
 - Database triggers reject every `UPDATE` and `DELETE` on `audit_logs`, including raw SQL and database clients.
 - In production the application's database user holds only `SELECT, INSERT` on `audit_logs`. Migrations run under a separate deploy user.
+
+## D15. Interface foundations
+
+- **Light and dark themes.** Users choose Light, Dark or System under Your account → Appearance. The design bundle defines light only, so the dark palette is derived from it in `resources/css/app.css` (`.dark` block): same token roles, ink becomes the light text colour, status colours lifted to keep text contrast at least 4.5:1, header kept as the darkest band, signal yellow unchanged. Components use tokens only, never raw colours, so they work in both themes.
+- **App shell:** the HANDOFF layout, a 48px ink header with module menu, then a white page header, filter bar and content (max 1440px). This replaces the starter kit's sidebar.
+- **Tokens:** defined in `resources/css/app.css` with Tailwind v4 `@theme` (from `docs/SiteLedger-design/tokens`). shadcn-vue's variables point at the same palette, and Tailwind's default spacing scale is kept.
+- **Amounts are formatted on the server** by `App\Support\Money::format()` and sent as `{amount, formatted, negative}`. The `Money` component displays them; Vue never calculates with them.
+- **Design reference:** `/design` renders the components with the HANDOFF sample data. It is registered in the local environment only.
+- There is no public landing page. `/` goes to the dashboard (guests are asked to sign in).

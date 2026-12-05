@@ -11,12 +11,14 @@ use Illuminate\Support\Facades\DB;
  * Creates a customer company with everything it needs to start working.
  *
  * Companies are created by a platform administrator; there is no self-service
- * signup (D7). Later modules add their own defaults here (cost categories,
- * approval rules).
+ * signup (D7). Later modules add their own defaults here (approval rules).
  */
 class CompanyProvisioningService
 {
-    public function __construct(private RoleProvisioningService $roles) {}
+    public function __construct(
+        private RoleProvisioningService $roles,
+        private CostCategoryProvisioningService $costCategories,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $attributes
@@ -30,6 +32,7 @@ class CompanyProvisioningService
             // company is put in scope explicitly for everything provisioned
             // into it, including the audit entries those writes produce.
             CompanyContext::runFor($company->id, fn () => $this->roles->provisionSystemRoles($company));
+            $this->costCategories->provision($company);
 
             return $company;
         });

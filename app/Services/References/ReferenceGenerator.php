@@ -18,11 +18,12 @@ use LogicException;
 class ReferenceGenerator
 {
     /**
-     * The next reference in a sequence, e.g. next('FR-2026') => 'FR-2026-0418'.
+     * The next reference in a sequence, e.g. next('FR-2026') => 'FR-2026-0418',
+     * or next('PRJ-0012-S', 2, separator: '') => 'PRJ-0012-S02'.
      *
      * Must run inside the transaction that saves the record carrying it.
      */
-    public function next(string $key, int $padTo = 4, ?int $companyId = null): string
+    public function next(string $key, int $padTo = 4, ?int $companyId = null, string $separator = '-'): string
     {
         $companyId ??= CompanyContext::id();
 
@@ -56,6 +57,6 @@ class ReferenceGenerator
             ->where('key', $key)
             ->update(['last_number' => $number]);
 
-        return $key.'-'.str_pad((string) $number, $padTo, '0', STR_PAD_LEFT);
+        return $key.$separator.str_pad((string) $number, $padTo, '0', STR_PAD_LEFT);
     }
 }

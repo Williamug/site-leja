@@ -1,7 +1,11 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\FortifyServiceProvider;
+use App\Providers\PermissionServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\FortifyServiceProvider::class,
-    App\Providers\PermissionServiceProvider::class,
+    AppServiceProvider::class,
+    FortifyServiceProvider::class,
+    PermissionServiceProvider::class,
 ];

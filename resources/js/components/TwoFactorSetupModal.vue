@@ -29,12 +29,11 @@ type Props = {
     twoFactorEnabled: boolean;
 };
 
-const { resolvedAppearance } = useAppearance();
-
 const props = defineProps<Props>();
 const isOpen = defineModel<boolean>('isOpen');
 
 const { copy, copied } = useClipboard();
+const { resolvedAppearance } = useAppearance();
 const { qrCodeSvg, manualSetupKey, clearSetupData, fetchSetupData, errors } =
     useTwoFactorAuth();
 
@@ -172,13 +171,13 @@ watch(
                                 >
                                     <div
                                         v-html="qrCodeSvg"
-                                        class="flex aspect-square size-full items-center justify-center"
                                         :style="{
                                             filter:
                                                 resolvedAppearance === 'dark'
                                                     ? 'invert(1) brightness(1.5)'
                                                     : undefined,
                                         }"
+                                        class="flex aspect-square size-full items-center justify-center"
                                     />
                                 </div>
                             </div>
@@ -226,7 +225,7 @@ watch(
                                     >
                                         <Check
                                             v-if="copied"
-                                            class="w-4 text-green-500"
+                                            class="w-4 text-status-green"
                                         />
                                         <Copy v-else class="w-4" />
                                     </button>

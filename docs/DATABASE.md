@@ -44,8 +44,8 @@ PRD §10.2 requires the database to be documented before implementation. This co
 Companies are created by a platform administrator only (D7).
 
 ### `users` (alters the starter table)
-Adds: `company_id` FK null (null only for platform admins), `role_id` FK null, `phone`, `job_title`, `is_active` bool default true, `is_platform_admin` bool default false.
-Each user belongs to exactly one company (D7), so this is a column, not leja's `business_user` pivot. If multi-company users arrive later, `company_id` and `role_id` move into a pivot and `CompanyContext` resolves from it, which is the leja shape.
+Adds: `company_id` FK null (null only for platform admins; `restrictOnDelete`), `role_id` FK null, `phone`, `job_title`, `is_active` bool default true, `is_platform_admin` bool default false.
+Each user belongs to exactly one company (D7), so this is a column, not leja's `business_user` pivot. `User` does not use `BelongsToCompany`, because the auth guard loads the user before a company is known and `CompanyContext` reads that user. Company user lists use `User::inCompany()`. If multi-company users arrive later, `company_id` and `role_id` move into a pivot and `CompanyContext` resolves from it, which is the leja shape.
 
 ### `permissions` · `roles` · `permission_role`
 These follow leja exactly, with no `spatie/laravel-permission`:
@@ -54,7 +54,7 @@ These follow leja exactly, with no `spatie/laravel-permission`:
 - `roles`: `company_id`, `name` (unique per company), `description`, `is_system`, `is_active`.
 - `permission_role`: PK (`role_id`, `permission_id`).
 
-At runtime, abilities are defined **from code** (`PermissionCatalogue::names()` → `Gate::define`). The database only records who holds what. That means no query when the app boots, migrations and tests work on an empty database, and a `RoutePermissionCoverageTest` catches routes guarded by an ability nobody declared. `PermissionRegistry` resolves user → role → permissions with one query, cached per company by `AccessCache`, which invalidates by bumping a version number. Deactivated users get no abilities. The only `Gate::before` bypass is for platform admins.
+At runtime, abilities are defined **from code** (`PermissionCatalogue::names()` → `Gate::define`). The database only records who holds what. That means no query when the app boots, migrations and tests work on an empty database, and a `RoutePermissionCoverageTest` catches routes guarded by an ability nobody declared. `PermissionRegistry` resolves user → role → permissions with one query, cached per company by `AccessCache`, which invalidates by bumping a version number. Deactivated users get no abilities. There is no `Gate::before` bypass at all: platform admins belong to no company, hold no business abilities (PRD §4.8), and tenant queries return nothing for them. Platform abilities will be separate gates.
 
 **Catalogue (Phase 1).** The verbs are the business's own verbs, not CRUD:
 
@@ -85,7 +85,9 @@ At runtime, abilities are defined **from code** (`PermissionCatalogue::names()` 
 | site_id | FK null | null means the whole project |
 | user_id | FK | |
 | assigned_by | FK users | |
-| timestamps | | unique (`project_id`, `site_id`, `user_id`) |
+| timestamps | | unique (`project_id`, `site_id`, `user_id`); index (`company_id`, `user_id`) |
+
+**Duplicate guard:** the unique index does not catch two whole-project rows for the same person, because the databases treat each NULL `site_id` as distinct. `ProjectService::assign()` checks for an existing row first, so assigning twice changes nothing.
 
 **Project access rule:** a user who holds `projects.view-all` sees every project in the company. Everyone else sees only projects they are assigned to. A site-level assignment limits them to that site. This is a query scope (`Project::visibleTo($user)`) used by policies, not a global scope, so reports and services ask for it explicitly. Policies check **both** the ability and the scope, which covers PRD §15.4 and Scenario 6.
 
@@ -99,12 +101,14 @@ Index: (`company_id`, `status`).
 The approved budget is **not** a column here. It comes from the latest approved revision (§4).
 
 ### `sites`
-`id`, `company_id`, `project_id`, `reference` (`PRJ-0012-S02`), `name`, `location`, `site_manager_id` FK users null, `status` (active, on_hold, closed), `is_active`, timestamps.
+`id`, `company_id`, `project_id`, `reference` (`PRJ-0012-S02`, unique per company, numbered within the project), `name`, `location`, `site_manager_id` FK users null, `status` (active, on_hold, closed), timestamps.
+There is no `is_active`: a closed site keeps its history and takes no new requests, so `status` already says it.
 Index: (`company_id`, `project_id`).
 A site's project manager comes from its project, so it isn't stored twice.
 
 ### `cost_categories`
-`id`, `company_id`, `code` (e.g. `MAT`), `name`, `is_system` bool, `is_active`, `sort_order`, timestamps. Unique (`company_id`, `code`).
+`id`, `company_id`, `code` (e.g. `MAT`), `name`, `is_system` bool, `is_active`, `sort_order`, timestamps. Unique (`company_id`, `code`) and (`company_id`, `name`).
+Managed under Company settings by holders of `settings.manage`. Categories are switched off, never deleted (the model refuses deletes).
 Seeded per company with the PRD §5.4 list plus the system category **Written-off advances** (`WOA`, `is_system`), which can't be renamed, deactivated or chosen by users (D6). One shared list serves budgets, requests and expense lines, so every figure rolls up along the same axis.
 
 ---

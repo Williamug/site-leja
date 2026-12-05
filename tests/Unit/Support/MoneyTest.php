@@ -54,3 +54,32 @@ test('clamps to a floor and a ceiling', function () {
     expect(Money::of('-50')->atLeast(0)->toDecimal())->toBe('0.00')
         ->and(Money::of('1200')->atMost('1000')->toDecimal())->toBe('1000.00');
 });
+
+test('formats amounts for tables with brackets for negatives', function (string $amount, string $expected) {
+    expect(Money::of($amount)->format())->toBe($expected);
+})->with([
+    'whole shillings' => ['3450000.00', '3,450,000'],
+    'billions' => ['13560000000', '13,560,000,000'],
+    'under a thousand' => ['800', '800'],
+    'zero' => ['0', '0'],
+    'negative' => ['-40500000.00', '(40,500,000)'],
+    'cents kept' => ['1234.50', '1,234.50'],
+    'rounded to cents first' => ['999.995', '1,000'],
+    'negative that rounds to zero' => ['-0.004', '0'],
+]);
+
+test('formats changes with an explicit sign', function (string $amount, string $expected) {
+    expect(Money::of($amount)->formatChange())->toBe($expected);
+})->with([
+    'increase' => ['65000000', '+65,000,000'],
+    'decrease' => ['-65000000', '(65,000,000)'],
+    'no change' => ['0.00', '0'],
+]);
+
+test('presents an amount for the frontend', function () {
+    expect(Money::of('-40500000')->toDisplay())->toBe([
+        'amount' => '-40500000.00',
+        'formatted' => '(40,500,000)',
+        'negative' => true,
+    ]);
+});

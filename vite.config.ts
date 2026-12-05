@@ -12,8 +12,11 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Archivo', {
+                    weights: [400, 500, 600, 700],
+                }),
+                bunny('Archivo Narrow', {
+                    weights: [500, 600, 700],
                 }),
             ],
         }),
@@ -53,6 +56,8 @@ export default defineConfig({
             'resources/js/components/ui/*',
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
+            'resources/js/vendor/**',
+            'docs/**',
         ],
         options: {
             denyWarnings: true,
@@ -71,6 +76,8 @@ export default defineConfig({
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
+            'resources/js/vendor/**',
+            'docs/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

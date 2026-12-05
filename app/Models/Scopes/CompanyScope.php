@@ -21,7 +21,7 @@ class CompanyScope implements Scope
      * explicit context (console, seeders) the query is left unscoped; tenant-aware
      * jobs use CompanyContext::runFor().
      *
-     * @param  Builder<TModel>  $builder
+     * @param  Builder<covariant TModel>  $builder
      * @param  TModel  $model
      */
     public function apply(Builder $builder, Model $model): void

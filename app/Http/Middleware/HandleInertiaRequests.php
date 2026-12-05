@@ -50,7 +50,6 @@ class HandleInertiaRequests extends Middleware
                 // authorises every action; hiding a button is not enforcement.
                 'permissions' => fn () => $user ? $registry->permissionsFor($user) : [],
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
 }

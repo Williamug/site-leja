@@ -5,139 +5,204 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Dark mode follows the `.dark` class set from the user's Appearance setting. */
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+/*
+ * SiteLedger design tokens (docs/SiteLedger-design/tokens).
+ * "The software should look like a set of management accounts."
+ * Tailwind's default spacing scale is kept; the design's 4px grid matches it.
+ */
+@theme {
+    --font-sans: 'Archivo', system-ui, sans-serif;
+    --font-narrow: 'Archivo Narrow', 'Archivo', sans-serif;
 
+    /* Structure */
+    --color-ink: #15181c;
+    --color-ink-2: #535a62;
+    --color-ink-3: #8c939b; /* graphics only, never text */
+    --color-rule: #d9dce0;
+    --color-rule-2: #e6e8eb;
+    --color-canvas: #f3f4f5;
+    --color-surface: #ffffff;
+    --color-surface-alt: #fafafb;
+    --color-surface-hover: #f8f9fa;
+    --color-field: #9ca3ab;
+
+    /* The ink header */
+    --color-header: #15181c;
+    --color-header-2: #22272d;
+    --color-header-rule: #3a4047;
+    --color-header-text: #c9ced4;
+    --color-header-muted: #9ca3ab;
+
+    /* Text on an ink-filled surface (primary button) */
+    --color-on-ink: #ffffff;
+
+    /* Filled approve button; white text in both themes */
+    --color-approve: #2b6a3a;
+    --color-approve-hover: #22552e;
+
+    /* Active nav and counts on ink only; never text on white */
+    --color-signal: #f2b705;
+
+    /* Status: always paired with a text label */
+    --color-status-blue: #1f4e8c;
+    --color-status-blue-bg: #eaf0f8;
+    --color-status-green: #2b6a3a;
+    --color-status-green-bg: #edf5ef;
+    --color-status-amber: #8a5300;
+    --color-status-amber-bg: #fdf5e1;
+    --color-status-red: #a3231a;
+    --color-status-red-bg: #fbedec;
+    --color-status-red-rule: #c98f89;
+    --color-status-gray: #535a62;
+    --color-link-hover: #0f2f5a;
+
+    /* Type scale */
+    --text-display: 28px;
+    --text-display--line-height: 1.15;
+    --text-display--letter-spacing: -0.015em;
+    --text-display--font-weight: 700;
+    --text-figure-lg: 24px;
+    --text-figure-lg--line-height: 1.2;
+    --text-figure-lg--font-weight: 600;
+    --text-title: 15px;
+    --text-title--line-height: 1.4;
+    --text-title--font-weight: 700;
+    --text-body: 14px;
+    --text-body--line-height: 1.45;
+    --text-small: 13px;
+    --text-small--line-height: 1.45;
+    --text-caption: 12px;
+    --text-caption--line-height: 1.3;
+    --text-caption--letter-spacing: 0.06em;
+    --text-caption--font-weight: 600;
+
+    /* Menus and dialogs only */
+    --shadow-overlay: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+    --container-page: 1440px;
+    --container-form: 768px;
+}
+
+/* shadcn-vue's semantic names, pointed at the SiteLedger palette. */
+@theme inline {
+    --radius-sm: var(--radius);
+    --radius-md: var(--radius);
     --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    --radius-xl: var(--radius);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
-
     --color-popover: var(--popover);
     --color-popover-foreground: var(--popover-foreground);
-
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
-
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
-
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
-
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
-
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
-
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
-
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --radius: 2px;
+    --background: var(--color-canvas);
+    --foreground: var(--color-ink);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-ink);
+    --primary-foreground: var(--color-on-ink);
+    --secondary: var(--color-surface);
+    --secondary-foreground: var(--color-ink);
+    --muted: var(--color-canvas);
+    --muted-foreground: var(--color-ink-2);
+    --accent: var(--color-surface-hover);
+    --accent-foreground: var(--color-ink);
+    --destructive: var(--color-status-red);
+    --destructive-foreground: var(--color-status-red);
+    --border: var(--color-rule);
+    --input: var(--color-field);
+    --ring: var(--color-status-blue);
 }
 
+/*
+ * Dark palette. Derived from the light tokens (the design bundle defines
+ * light only): same roles, same rules. Ink becomes the light text colour, so
+ * ink-filled things (primary button, strong rules, actual bars) turn light.
+ * Status colours are lifted so text keeps >= 4.5:1 on the dark surface.
+ * The header stays the darkest band and the signal yellow is unchanged.
+ */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    color-scheme: dark;
+
+    --color-ink: #e8eaed;
+    --color-ink-2: #a7aeb6;
+    --color-ink-3: #6b737c;
+    --color-rule: #2e343b;
+    --color-rule-2: #252a30;
+    --color-canvas: #0f1114;
+    --color-surface: #181b1f;
+    --color-surface-alt: #1d2126;
+    --color-surface-hover: #20252b;
+    --color-field: #5b636c;
+    --color-on-ink: #15181c;
+
+    --color-header: #08090b;
+    --color-header-2: #16191d;
+    --color-header-rule: #2e343b;
+    --color-header-muted: #8c939b;
+
+    --color-status-blue: #86aee6;
+    --color-status-blue-bg: #16263b;
+    --color-status-green: #74c286;
+    --color-status-green-bg: #14281a;
+    --color-status-amber: #e3ad4c;
+    --color-status-amber-bg: #2e2410;
+    --color-status-red: #f28b82;
+    --color-status-red-bg: #361917;
+    --color-status-red-rule: #7a3a35;
+    --color-status-gray: #a7aeb6;
+    --color-link-hover: #b3cdf0;
+
+    --shadow-overlay: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 @layer base {
     * {
-        @apply border-border outline-ring/50;
+        @apply border-border;
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-canvas font-sans text-body text-ink;
+        font-variant-numeric: tabular-nums;
+    }
+
+    a {
+        text-underline-offset: 2px;
+    }
+
+    /* Focus: 2px blue outline, 1px offset (Foundations · Buttons & fields). */
+    :focus-visible {
+        outline: 2px solid var(--color-status-blue);
+        outline-offset: 1px;
+    }
+}
+
+@layer components {
+    /* Narrow caps label: table headers, figure labels, filter labels. */
+    .caption {
+        @apply font-narrow text-caption text-ink-2 uppercase;
     }
 }

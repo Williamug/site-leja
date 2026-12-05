@@ -169,9 +169,68 @@ final class Money
         return $this->round($scale)->amount;
     }
 
+    /**
+     * The amount as shown in tables (Foundations · Numbers): thousands
+     * separators, no decimals for whole shillings, negatives in brackets.
+     *
+     *     3450000.00 => "3,450,000"     -40500000.00 => "(40,500,000)"
+     *
+     * Cents are shown when present, because a figure is a fact and rounding it
+     * away for display would state a different one.
+     */
+    public function format(): string
+    {
+        $grouped = $this->groupedMagnitude();
+
+        return $this->round()->isNegative() ? "({$grouped})" : $grouped;
+    }
+
+    /**
+     * A change or variance, with an explicit sign: "+65,000,000",
+     * "(65,000,000)", or "0".
+     */
+    public function formatChange(): string
+    {
+        $rounded = $this->round();
+
+        if ($rounded->isZero()) {
+            return '0';
+        }
+
+        return $rounded->isNegative() ? "({$this->groupedMagnitude()})" : "+{$this->groupedMagnitude()}";
+    }
+
+    /**
+     * The shape every amount takes in an Inertia prop, read by the Money
+     * component: the stored decimal, its display form, and its sign.
+     *
+     * @return array{amount: string, formatted: string, negative: bool}
+     */
+    public function toDisplay(): array
+    {
+        return [
+            'amount' => $this->toDecimal(),
+            'formatted' => $this->format(),
+            'negative' => $this->round()->isNegative(),
+        ];
+    }
+
     public function __toString(): string
     {
         return $this->toDecimal();
+    }
+
+    /**
+     * The rounded magnitude with thousands separators, cents only if non-zero.
+     */
+    private function groupedMagnitude(): string
+    {
+        $decimal = ltrim($this->toDecimal(), '-');
+        [$whole, $cents] = explode('.', $decimal);
+
+        $grouped = ltrim(strrev(chunk_split(strrev($whole), 3, ',')), ',');
+
+        return $cents === '00' ? $grouped : "{$grouped}.{$cents}";
     }
 
     /**

@@ -1,11 +1,34 @@
 <?php
 
+use App\Http\Controllers\DesignSystemController;
+use App\Http\Controllers\Projects\ProjectAssignmentController;
+use App\Http\Controllers\Projects\ProjectController;
+use App\Http\Controllers\Projects\ProjectSiteController;
+use App\Http\Controllers\Settings\CostCategoryController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+// SiteLedger has no public landing page: guests are sent on to sign in.
+Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+    Route::resource('projects', ProjectController::class)->except('destroy');
+
+    Route::scopeBindings()->group(function () {
+        Route::post('projects/{project}/sites', [ProjectSiteController::class, 'store'])->name('projects.sites.store');
+        Route::put('projects/{project}/sites/{site}', [ProjectSiteController::class, 'update'])->name('projects.sites.update');
+        Route::post('projects/{project}/assignments', [ProjectAssignmentController::class, 'store'])->name('projects.assignments.store');
+        Route::delete('projects/{project}/assignments/{assignment}', [ProjectAssignmentController::class, 'destroy'])->name('projects.assignments.destroy');
+    });
+
+    Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
+    Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');
+    Route::put('company/cost-categories/{costCategory}', [CostCategoryController::class, 'update'])->name('cost-categories.update');
 });
+
+if (app()->environment('local')) {
+    Route::get('design', DesignSystemController::class)->middleware('auth')->name('design');
+}
 
 require __DIR__.'/settings.php';
