@@ -7,13 +7,16 @@ use App\Enums\GuaranteeType;
 use App\Enums\ProjectStatus;
 use App\Enums\SiteStatus;
 use App\Models\Company;
+use App\Models\CostCategory;
 use App\Models\Project;
 use App\Models\ProjectGuarantee;
 use App\Models\Scopes\CompanyContext;
 use App\Models\Site;
 use App\Models\User;
+use App\Services\Budgets\BudgetService;
 use App\Services\Projects\ProjectService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Sample projects covering every project status, single and multi-site
@@ -21,11 +24,19 @@ use Illuminate\Database\Seeder;
  * expiring, expired, released). Guarantee dates are relative to today, so
  * the warnings always show.
  *
+ * Budgets go through BudgetService like real ones. Kira Heights carries the
+ * design's history: Rev 0 at 4,000,000,000, Rev 1 approved at
+ * 4,200,000,000, and a Rev 2 draft adding 65,000,000 for crane hire. The
+ * others cover the remaining states: an original waiting for the Director
+ * (Ntinda), several approved revisions (Namanve), a rejected revision
+ * (Jinja), a budget kept after cancellation (Gulu), and the second company's
+ * own budget (Masaka). The draft Entebbe project has no budget yet.
+ *
  * Runs after DemoCompanySeeder.
  */
 class DemoProjectSeeder extends Seeder
 {
-    public function __construct(private ProjectService $projects) {}
+    public function __construct(private ProjectService $projects, private BudgetService $budgets) {}
 
     public function run(): void
     {
@@ -70,6 +81,22 @@ class DemoProjectSeeder extends Seeder
         $mainBlock = $this->site($project, 'B1', 'Main block', 'Plot 4, Kira', 'site@example.com');
         $this->site($project, 'B2', 'External works & parking', 'Plot 4, Kira', 'agnes@example.com');
 
+        $original = [
+            'MAT' => '1070000000', 'STL' => '700000000', 'LAB' => '760000000', 'SUB' => '640000000',
+            'EQP' => '290000000', 'TRN' => '180000000', 'FUL' => '120000000', 'ADM' => '95000000',
+            'PRO' => '105000000', 'MSC' => '40000000',
+        ];
+        $allocations = ['B1' => '3480000000', 'B2' => '520000000'];
+
+        $this->budget($project, $original, $allocations, 'Original budget from tender BOQ',
+            proposedOn: '2026-02-06', decidedOn: '2026-02-12');
+        $this->budget($project, [...$original, 'MAT' => '1150000000', 'STL' => '820000000'], $allocations,
+            'Steel +120M and cement +80M after supplier price increases, Aug 2026 price lists attached',
+            proposedOn: '2026-09-02', decidedOn: '2026-09-18');
+        $this->budget($project, [...$original, 'MAT' => '1150000000', 'STL' => '820000000', 'EQP' => '355000000'], $allocations,
+            'Tower crane hire extended 6 weeks after slab delays (Equipment hire)',
+            proposedOn: '2026-12-05', submit: false);
+
         $this->assign($project, 'finance@example.com', by: 'pm@example.com');
         $this->assign($project, 'fred@example.com', by: 'pm@example.com', site: $mainBlock);
 
@@ -106,6 +133,13 @@ class DemoProjectSeeder extends Seeder
         $this->site($project, 'B', 'Section B, km 18–38', 'Kisoga – Katosi', 'agnes@example.com');
         $this->site($project, 'YARD', 'Plant yard & camp', 'Kisoga', null, SiteStatus::OnHold);
 
+        $this->budget($project, [
+            'MAT' => '6200000000', 'STL' => '1100000000', 'LAB' => '2300000000', 'SUB' => '2850000000',
+            'EQP' => '2400000000', 'TRN' => '650000000', 'FUL' => '980000000', 'ADM' => '240000000',
+            'PRO' => '180000000', 'MSC' => '100000000',
+        ], ['A' => '8000000000', 'B' => '8200000000'], 'Original budget from the priced bill of quantities',
+            proposedOn: '2026-01-08', decidedOn: '2026-01-10', proposer: 'pm2@example.com');
+
         $this->guarantee($project, GuaranteeType::PerformanceBond, '1840000000', 'PB/2026/0031', 'Centenary Bank', issued: '2026-01-05', expiresInDays: 420);
         $this->guarantee($project, GuaranteeType::AdvancePaymentGuarantee, '1840000000', 'APG/2026/0032', 'Centenary Bank', issued: '2026-01-05', expiresInDays: -4);
     }
@@ -127,6 +161,11 @@ class DemoProjectSeeder extends Seeder
         ], manager: 'pm@example.com', creator: 'director@example.com');
 
         $this->site($project, 'S1', 'School grounds', 'Ntinda', 'site@example.com');
+
+        $this->budget($project, [
+            'MAT' => '310000000', 'STL' => '120000000', 'LAB' => '190000000', 'SUB' => '95000000',
+            'EQP' => '30000000', 'TRN' => '25000000', 'ADM' => '20000000', 'MSC' => '10000000',
+        ], [], 'Original budget from the KCCA lump-sum tender', proposedOn: '2026-12-02');
     }
 
     /**
@@ -150,6 +189,21 @@ class DemoProjectSeeder extends Seeder
 
         $this->site($project, 'W1', 'Warehouse site', 'Plot 88, Namanve', null, SiteStatus::Closed);
 
+        $original = [
+            'MAT' => '820000000', 'STL' => '610000000', 'LAB' => '380000000', 'SUB' => '290000000',
+            'EQP' => '120000000', 'TRN' => '70000000', 'FUL' => '45000000', 'ADM' => '40000000',
+            'PRO' => '30000000', 'MSC' => '15000000',
+        ];
+
+        $this->budget($project, $original, ['W1' => '2420000000'], 'Original budget from the design-and-build proposal',
+            proposedOn: '2025-08-26', decidedOn: '2025-08-28', proposer: 'pm2@example.com');
+        $this->budget($project, [...$original, 'SUB' => '385000000'], ['W1' => '2515000000'],
+            'Cold room added at the client\'s request; insulated panel subcontract (Subcontractors +95M)',
+            proposedOn: '2026-03-04', decidedOn: '2026-03-10', proposer: 'pm2@example.com');
+        $this->budget($project, [...$original, 'SUB' => '385000000', 'LAB' => '410000000', 'MSC' => '45000000'], ['W1' => '2575000000'],
+            'Final account: labour overtime to meet handover (+30M) and snagging works (+30M)',
+            proposedOn: '2026-08-14', decidedOn: '2026-08-20', proposer: 'pm2@example.com');
+
         $this->guarantee($project, GuaranteeType::PerformanceBond, '275000000', 'PB/0921/25', 'Absa Bank Uganda', issued: '2025-08-25', expiresInDays: -60, releasedDaysAgo: 70);
         $this->guarantee($project, GuaranteeType::RetentionBond, '137500000', 'RB/0815/26', 'Absa Bank Uganda', issued: '2026-08-28', expiresInDays: 300);
     }
@@ -169,6 +223,18 @@ class DemoProjectSeeder extends Seeder
         ], manager: 'pm2@example.com', creator: 'director@example.com');
 
         $this->site($project, 'T1', 'Tank site', 'Masese, Jinja', 'fred@example.com', SiteStatus::OnHold);
+
+        $original = [
+            'MAT' => '190000000', 'STL' => '140000000', 'LAB' => '95000000', 'SUB' => '60000000',
+            'EQP' => '35000000', 'TRN' => '15000000', 'ADM' => '10000000', 'MSC' => '15000000',
+        ];
+
+        $this->budget($project, $original, ['T1' => '560000000'], 'Original budget from the lump-sum tender',
+            proposedOn: '2026-04-24', decidedOn: '2026-04-28', proposer: 'pm2@example.com');
+        $this->budget($project, [...$original, 'STL' => '188000000'], ['T1' => '608000000'],
+            'Heavier reinforcement for the redesigned foundations (Steel +48M)',
+            proposedOn: '2026-09-15', decidedOn: '2026-09-19', proposer: 'pm2@example.com',
+            rejectedWith: 'Wait for the client\'s revised structural drawings before revising the budget.');
     }
 
     /**
@@ -202,6 +268,13 @@ class DemoProjectSeeder extends Seeder
         ], manager: 'pm@example.com', creator: 'director@example.com');
 
         $this->site($project, 'H1', 'Health centre site', 'Gulu City', null, SiteStatus::Closed);
+
+        $this->budget($project, [
+            'MAT' => '420000000', 'STL' => '260000000', 'LAB' => '250000000', 'SUB' => '180000000',
+            'EQP' => '60000000', 'TRN' => '50000000', 'FUL' => '30000000', 'ADM' => '25000000',
+            'PRO' => '20000000', 'MSC' => '15000000',
+        ], ['H1' => '1310000000'], 'Original budget from the Ministry of Health tender',
+            proposedOn: '2026-01-26', decidedOn: '2026-01-28');
     }
 
     private function masakaMarket(): void
@@ -218,6 +291,14 @@ class DemoProjectSeeder extends Seeder
         ], manager: 'pm@lakeside.example.com', creator: 'director@lakeside.example.com');
 
         $this->site($project, 'A', 'Market block A', 'Masaka', null);
+
+        $this->budget($project, [
+            'MAT' => '360000000', 'STL' => '210000000', 'LAB' => '230000000', 'SUB' => '150000000',
+            'EQP' => '45000000', 'TRN' => '35000000', 'ADM' => '25000000', 'PRO' => '20000000',
+            'MSC' => '15000000',
+        ], [], 'Original budget from the City Council tender',
+            proposedOn: '2026-05-20', decidedOn: '2026-05-25',
+            proposer: 'pm@lakeside.example.com', director: 'director@lakeside.example.com');
     }
 
     /**
@@ -278,6 +359,63 @@ class DemoProjectSeeder extends Seeder
         ]);
         $guarantee->project_id = $project->id;
         $guarantee->save();
+    }
+
+    /**
+     * Propose a budget revision through BudgetService, then date it as it
+     * would have happened. With $decidedOn it is approved, or rejected when
+     * $rejectedWith gives the Director's reason. Without $decidedOn it is
+     * left submitted, and with $submit false it is left as a draft.
+     *
+     * @param  array<string, string>  $amounts  cost category code => amount
+     * @param  array<string, string>  $allocations  site code => amount
+     */
+    private function budget(
+        Project $project,
+        array $amounts,
+        array $allocations,
+        string $reason,
+        string $proposedOn,
+        ?string $decidedOn = null,
+        bool $submit = true,
+        string $proposer = 'pm@example.com',
+        string $director = 'director@example.com',
+        ?string $rejectedWith = null,
+    ): void {
+        $categories = CostCategory::query()->pluck('id', 'code');
+        $sites = $project->sites()->pluck('id', 'code');
+
+        $revision = $this->budgets->openDraft($project, $this->person($proposer));
+        $categoryAmounts = [];
+        $siteAmounts = [];
+
+        foreach ($amounts as $code => $amount) {
+            $categoryAmounts[(int) $categories[$code]] = $amount;
+        }
+
+        foreach ($allocations as $code => $amount) {
+            $siteAmounts[(int) $sites[$code]] = $amount;
+        }
+
+        $this->budgets->saveDraft($revision, $categoryAmounts, $siteAmounts);
+
+        $dates = ['created_at' => "{$proposedOn} 09:00:00", 'updated_at' => "{$proposedOn} 09:00:00"];
+
+        if ($submit) {
+            $this->budgets->submit($revision, $reason);
+            $dates['submitted_at'] = "{$proposedOn} 10:00:00";
+        }
+
+        if ($decidedOn !== null) {
+            $rejectedWith === null
+                ? $this->budgets->approve($revision, $this->person($director), null)
+                : $this->budgets->reject($revision, $this->person($director), $rejectedWith);
+            $dates['decided_at'] = "{$decidedOn} 11:00:00";
+            $dates['updated_at'] = "{$decidedOn} 11:00:00";
+        }
+
+        // A decided revision refuses Eloquent updates, so the sample dates are set directly.
+        DB::table('budget_revisions')->where('id', $revision->id)->update($dates);
     }
 
     private function person(string $email): User

@@ -7,9 +7,12 @@ use App\Enums\ProjectStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Projects\StoreProjectRequest;
 use App\Http\Requests\Projects\UpdateProjectRequest;
+use App\Models\BudgetRevision;
+use App\Models\CostCategory;
 use App\Models\Project;
 use App\Models\Site;
 use App\Services\Projects\ProjectService;
+use App\Services\Reporting\ProjectPosition;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -90,11 +93,15 @@ class ProjectController extends Controller
      * advance and stock figures fill in as their modules are built; the site
      * switcher narrows the page to one site.
      */
-    public function show(Request $request, Project $project): Response
+    public function show(Request $request, Project $project, ProjectPosition $position): Response
     {
         Gate::authorize('view', $project);
 
         $user = $request->user();
+        $canViewBudget = $user->can('viewBudget', $project);
+        $summary = $canViewBudget ? $position->summary($project) : null;
+        $inForce = $summary['revised_revision'] ?? null;
+        $allocations = $position->siteAllocations($inForce);
 
         $sites = Site::query()
             ->whereBelongsTo($project)
@@ -109,6 +116,7 @@ class ProjectController extends Controller
             'project' => ProjectHeader::for($project, $user),
             'siteOptions' => $sites->map(fn (Site $site): array => ['value' => $site->id, 'label' => $site->label()]),
             'selectedSiteId' => $selectedSite?->id,
+            'budget' => $summary === null ? null : $this->budgetOverview($summary, $position, $user->company->date_format),
             'sites' => $sites
                 ->when($selectedSite, fn ($all) => $all->where('id', $selectedSite->id))
                 ->values()
@@ -117,8 +125,50 @@ class ProjectController extends Controller
                     'label' => $site->label(),
                     'site_manager' => $site->siteManager?->name,
                     'status' => $site->status->display(),
+                    'allocation' => $inForce === null ? null : ($allocations[$site->id] ?? Money::zero())->toDisplay(),
                 ]),
         ]);
+    }
+
+    /**
+     * The Overview's budget strip and category table (design:
+     * ProjectDashboard), from ProjectPosition like the Budget tab.
+     *
+     * @param  array<string, mixed>  $summary  ProjectPosition::summary()
+     * @return array<string, mixed>
+     */
+    private function budgetOverview(array $summary, ProjectPosition $position, string $dateFormat): array
+    {
+        /** @var BudgetRevision|null $original */
+        $original = $summary['original_revision'];
+        /** @var BudgetRevision|null $revised */
+        $revised = $summary['revised_revision'];
+
+        if ($revised === null) {
+            return ['approved' => false];
+        }
+
+        $amounts = $position->categoryAmounts($revised);
+        $change = Money::of($revised->total_amount)->minus($original->total_amount);
+
+        return [
+            'approved' => true,
+            'original' => $summary['original']->toDisplay(),
+            'original_note' => 'Approved '.$original->decided_at?->format($dateFormat),
+            'revised' => $summary['revised']->toDisplay(),
+            'revised_label' => $revised->is($original) ? 'Revised budget' : "Revised budget · {$revised->shortName()}",
+            'revised_note' => $revised->is($original) ? 'No revisions yet' : $change->formatChange().' · '.$revised->decided_at?->format($dateFormat),
+            'actual' => $summary['actual']?->toDisplay(),
+            'committed' => $summary['committed']?->toDisplay(),
+            'remaining' => $summary['remaining']?->toDisplay(),
+            'categories' => CostCategory::query()->whereKey(array_keys($amounts))->ordered()->get()
+                ->map(fn (CostCategory $category): array => [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'budget' => $amounts[$category->id]->toDisplay(),
+                ]),
+            'total' => Money::of($revised->total_amount)->toDisplay(),
+        ];
     }
 
     public function edit(Request $request, Project $project): Response

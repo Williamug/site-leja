@@ -43,4 +43,17 @@ class ProjectPolicy
     {
         return $user->can('sites.create') && $project->isVisibleTo($user);
     }
+
+    public function viewBudget(User $user, Project $project): bool
+    {
+        return $user->can('budgets.view') && $project->isVisibleTo($user);
+    }
+
+    /**
+     * Open a new budget revision (D5: the Project Manager proposes).
+     */
+    public function proposeBudget(User $user, Project $project): bool
+    {
+        return $user->can('budgets.propose') && $project->isVisibleTo($user);
+    }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import BudgetController from '@/actions/App/Http/Controllers/Budgets/BudgetController';
 import ProjectContractController from '@/actions/App/Http/Controllers/Projects/ProjectContractController';
 import ProjectController from '@/actions/App/Http/Controllers/Projects/ProjectController';
 import ProjectSiteController from '@/actions/App/Http/Controllers/Projects/ProjectSiteController';
@@ -17,7 +18,7 @@ import type { ProjectHeaderData, TabItem } from '@/types';
  */
 const { project, current } = defineProps<{
     project: ProjectHeaderData;
-    current: 'overview' | 'sites' | 'contract';
+    current: 'overview' | 'budget' | 'sites' | 'contract';
 }>();
 
 const comingWith = (module: string) => `Available with the ${module} module`;
@@ -28,7 +29,15 @@ const tabs = computed<TabItem[]>(() => [
         href: ProjectController.show.url(project.id),
         current: current === 'overview',
     },
-    { title: 'Budget', href: '#', disabled: true, hint: comingWith('Budgets') },
+    {
+        title: 'Budget',
+        href: BudgetController.show.url(project.id),
+        current: current === 'budget',
+        disabled: !project.can.viewBudget,
+        hint: project.can.viewBudget
+            ? undefined
+            : 'Your role cannot see budgets',
+    },
     {
         title: 'Requests',
         href: '#',

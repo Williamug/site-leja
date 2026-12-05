@@ -1,8 +1,11 @@
 <?php
 
+use App\Enums\BudgetRevisionStatus;
 use App\Enums\ProjectStatus;
+use App\Models\BudgetRevision;
 use App\Models\Project;
 use App\Models\ProjectGuarantee;
+use App\Models\Scopes\CompanyContext;
 use App\Models\Site;
 use App\Models\User;
 use Database\Seeders\DemoCompanySeeder;
@@ -42,4 +45,35 @@ test('the second company sees none of the main company\'s projects', function ()
         ->assertInertia(fn ($page) => $page
             ->has('projects.data', 1)
             ->where('projects.data.0.name', 'Masaka Central Market Stalls'));
+});
+
+test('the sample Kira Heights budget matches the design', function () {
+    $this->seed();
+
+    $project = Project::query()->where('name', 'like', 'Kira Heights%')->sole();
+
+    expect($project->originalBudget()->total_amount)->toBe('4000000000.00')
+        ->and($project->budgetInForce()->total_amount)->toBe('4200000000.00')
+        ->and($project->budgetRevisions()->pending()->sole())
+        ->reference->toBe('REV-0001-02')
+        ->total_amount->toBe('4265000000.00');
+});
+
+test('the sample budgets cover approved, rejected and submitted revisions in both companies', function () {
+    $this->seed();
+
+    $project = fn (string $name) => Project::query()->acrossAllCompanies()->where('name', 'like', "{$name}%")->sole();
+    $jinjaRejected = BudgetRevision::query()->acrossAllCompanies()
+        ->whereBelongsTo($project('Jinja'))->where('status', BudgetRevisionStatus::Rejected)->sole();
+
+    expect($project('Namanve')->budgetInForce())
+        ->reference->toBe('REV-0004-02')
+        ->total_amount->toBe('2575000000.00')
+        ->and($project('Jinja')->budgetInForce()->total_amount)->toBe('560000000.00')
+        ->and($jinjaRejected->decision_comment)->not->toBeNull()
+        ->and($project('Ntinda')->budgetRevisions()->sole()->status)->toBe(BudgetRevisionStatus::Submitted)
+        ->and($project('Gulu')->budgetInForce()->total_amount)->toBe('1310000000.00')
+        ->and($project('Entebbe')->budgetRevisions()->exists())->toBeFalse()
+        ->and(CompanyContext::runFor($project('Masaka')->company_id, fn () => $project('Masaka')->budgetInForce()->total_amount))
+        ->toBe('1090000000.00');
 });
