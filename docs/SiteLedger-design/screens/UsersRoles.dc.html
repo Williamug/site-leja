@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Settings: users &amp; roles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 10px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tbl tbody tr:hover td{background:#F8F9FA}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.y{font-weight:700}
+.p{font-size:12px;color:#535A62}
+.no{color:#9CA3AB}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}.st-gry{color:#535A62}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.snav a{display:block;padding:8px 16px;color:#15181C;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.snav a:hover{background:#F8F9FA}
+.snav a.on{border-left-color:#15181C;background:#F3F4F5;font-weight:600}
+.inp{min-height:40px;border:1px solid #9CA3AB;border-radius:2px;padding:8px 10px;font:inherit;background:#FFFFFF;color:#15181C;width:100%}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font-size:13px;font-weight:600}
+.sub{font-size:12.5px;color:#535A62}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 400px">
+<a href="AuditTrail.dc.html">Audit</a>
+<a class="on" href="UsersRoles.dc.html" aria-current="page">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">K. Mwesigwa <span style="color:#9CA3AB">· System Administrator</span></span></div>
+</header>
+
+<main style="padding:24px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<nav class="panel snav" aria-label="Settings" style="flex:1 1 240px;min-width:0;padding:8px 0">
+<div class="cap" style="padding:8px 16px">Settings</div>
+<a href="CompanySettings.dc.html">Company &amp; financial set-up</a>
+<a class="on" href="UsersRoles.dc.html" aria-current="page">Users &amp; roles</a>
+<a href="ApprovalRules.dc.html">Approval rules &amp; policies</a>
+<a href="CompanySettings.dc.html">Expense categories</a>
+<a href="Notifications.dc.html">Notification defaults</a>
+</nav>
+
+<div style="flex:999 1 760px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+<div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Users &amp; roles</h1><div class="sub" style="margin-top:2px">14 active users · 1 invitation pending. People only see the projects and sites they're given.</div></div>
+<a class="btn btn-pri" href="#invite">Invite user</a>
+</div>
+
+<section class="panel" aria-label="Users">
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:880px">
+<thead><tr><th>Name</th><th>Role</th><th>Access to</th><th>Phone</th><th>Status</th><th>Last active</th><th><span class="sr">Actions</span></th></tr></thead>
+<tbody>
+<tr><td><b style="font-weight:600">Moses Kizza</b><div class="sub">moses@nilecrest.example</div></td><td>Director</td><td>All projects</td><td>+256 772 100 201</td><td><span class="st st-grn">Active</span></td><td>Today 23:30</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Robert Kato</b><div class="sub">robert@nilecrest.example</div></td><td>Finance · Manager</td><td>All projects</td><td>+256 772 100 214</td><td><span class="st st-grn">Active</span></td><td>Today 17:26</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Annet Nabirye</b><div class="sub">annet@nilecrest.example</div></td><td>Finance · Accountant</td><td>All projects</td><td>+256 701 330 118</td><td><span class="st st-grn">Active</span></td><td>Today 09:02</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Grace Namubiru</b><div class="sub">grace@nilecrest.example</div></td><td>Project Manager</td><td>Kira Heights, Jinja Riverside</td><td>+256 772 451 902</td><td><span class="st st-grn">Active</span></td><td>Today 16:12</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">David Tumwine</b><div class="sub">david@nilecrest.example</div></td><td>Project Manager</td><td>Mbarara Clinic, Masaka Hostel</td><td>+256 782 640 115</td><td><span class="st st-grn">Active</span></td><td>Yesterday</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Ivan Ssemwogerere</b><div class="sub">ivan@nilecrest.example</div></td><td>Project Manager</td><td>Namasuba, Entebbe Rd Depot</td><td>+256 703 815 446</td><td><span class="st st-grn">Active</span></td><td>Today 12:40</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Denis Opio</b><div class="sub">denis@nilecrest.example</div></td><td>Project Manager</td><td>Gulu Classrooms, Lira Market</td><td>+256 772 902 337</td><td><span class="st st-grn">Active</span></td><td>Today 23:21</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Brenda Nakato</b><div class="sub">brenda@nilecrest.example</div></td><td>Project Manager</td><td>Mukono Water Tanks</td><td>+256 756 210 884</td><td><span class="st st-grn">Active</span></td><td>03 Dec</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Joseph Okello</b><div class="sub">+256 772 418 006</div></td><td>Site Manager</td><td>Kira Heights · B1</td><td>+256 772 418 006</td><td><span class="st st-grn">Active</span></td><td>Today 14:05</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Agnes Akello</b><div class="sub">+256 789 330 652</div></td><td>Site Manager</td><td>Kira Heights · B2</td><td>+256 789 330 652</td><td><span class="st st-grn">Active</span></td><td>Today 11:15</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Sarah Atim</b><div class="sub">+256 774 552 190</div></td><td>Site Manager</td><td>Jinja Riverside · Main</td><td>+256 774 552 190</td><td><span class="st st-grn">Active</span></td><td>Today 09:48</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Fred Kasozi</b><div class="sub">+256 705 118 473</div></td><td>Site Supervisor</td><td>Kira Heights · B1</td><td>+256 705 118 473</td><td><span class="st st-grn">Active</span></td><td>02 Dec</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Ruth Achieng</b><div class="sub">ruth@auditpartners.example</div></td><td>Auditor (read-only)</td><td>All projects</td><td>+256 772 660 019</td><td><span class="st st-grn">Active</span></td><td>Today 10:30</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Kenneth Mwesigwa</b><div class="sub">it@nilecrest.example</div></td><td>System Administrator</td><td class="sub">No business data</td><td>+256 701 900 552</td><td><span class="st st-grn">Active</span></td><td>Now</td><td><a href="#">Edit</a></td></tr>
+<tr><td><b style="font-weight:600">Esther Namata</b><div class="sub">esther@nilecrest.example</div></td><td>Project Manager</td><td>Lira Market</td><td>—</td><td><span class="st st-blu st-hol">Invited 04 Dec</span></td><td>—</td><td><a href="#">Resend</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px;border-top:1px solid #D9DCE0">Site staff can sign in with their phone number. Deactivated users keep their full history.</div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="panel" id="invite" style="flex:1 1 320px;min-width:0;border-top:3px solid #15181C" aria-labelledby="iv">
+<div class="ph"><h2 id="iv">Invite a user</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="fl"><label for="iname">Full name</label><input id="iname" class="inp"></div>
+<div class="fl"><label for="iemail">Email or Ugandan mobile number</label><input id="iemail" class="inp" placeholder="name@company.com or 07XX XXX XXX"></div>
+<div class="fl"><label for="irole">Role</label><select id="irole" class="inp"><option>Site Manager</option><option>Project Manager</option><option>Finance</option><option>Director</option><option>Auditor (read-only)</option><option>System Administrator</option></select></div>
+<div class="fl"><label for="iscope">Projects &amp; sites</label><select id="iscope" class="inp"><option>Choose projects and sites…</option></select><span class="sub">Directors, Finance and Auditors see all projects.</span></div>
+<button class="btn btn-pri" type="button">Send invitation</button>
+</div>
+</section>
+
+<section class="panel" style="flex:999 1 560px;min-width:0" aria-labelledby="mx">
+<div class="ph"><h2 id="mx">What each role can do</h2><span class="sub">Enforced on the server, not only in the interface</span></div>
+<div style="overflow-x:auto">
+<table class="tbl mx" style="min-width:700px">
+<thead><tr><th>Permission</th><th>Director</th><th>Finance</th><th>PM</th><th>Site Mgr</th><th>Auditor</th><th>Admin</th></tr></thead>
+<tbody>
+<tr><td>See projects</td><td class="y">All</td><td class="y">All</td><td class="p">Assigned</td><td class="p">Own site</td><td class="y">All</td><td class="no">—</td></tr>
+<tr><td>Submit financial requests</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Approve requests (per rule tier)</td><td class="y">✓</td><td class="y">✓</td><td class="p">Assigned</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Record payments &amp; returns</td><td class="no">—</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Review expense lines</td><td class="no">—</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Propose budgets &amp; revisions</td><td class="y">✓</td><td class="no">—</td><td class="p">Assigned</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Approve budgets</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Manage suppliers</td><td class="y">✓</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Reports &amp; audit trail</td><td class="y">✓</td><td class="y">✓</td><td class="p">Assigned</td><td class="p">Own site</td><td class="y">✓</td><td class="p">Audit only</td></tr>
+<tr><td>Company policies &amp; approval rules</td><td class="y">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>Users, roles &amp; company set-up</td><td class="p">Senior users</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="y">✓</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px">No one can approve their own request. Procurement Officer and Storekeeper roles arrive in Phase 2.</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1450}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

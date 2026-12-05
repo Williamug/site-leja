@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger mobile — Submit receipts</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-grn{color:#2B6A3A}.st-blu{color:#1F4E8C}
+.sub{font-size:13px;color:#535A62}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.line{display:grid;grid-template-columns:52px 1fr auto;gap:12px;padding:12px 14px;border-bottom:1px solid #E6E8EB;align-items:start}
+.th{width:52px;height:60px;border:1px solid #9CA3AB;background:repeating-linear-gradient(0deg,#FFFFFF 0 6px,#E6E8EB 6px 7px)}
+</style>
+
+</head>
+<body>
+
+
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F3F4F5;overflow:hidden">
+
+<header style="background:#15181C;color:#FFFFFF;padding:8px 12px 8px 4px;display:flex;align-items:center;gap:4px;min-height:56px">
+<a href="MobileSiteHome.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="flex:1"><div style="font-weight:700;font-size:17px">Submit receipts</div><div style="font-size:12.5px;color:#9CA3AB">ADV-2026-0233 · due Tue 08 Dec</div></div>
+</header>
+
+<div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px">
+
+<section style="background:#FFFFFF;border:1px solid #D9DCE0;border-top:3px solid #15181C" aria-label="Advance summary">
+<dl style="margin:0;padding:6px 14px 4px;font-size:14px">
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E6E8EB"><dt>Issued to you</dt><dd class="n" style="margin:0">9,000,000</dd></div>
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #E6E8EB"><dt>Already accepted</dt><dd class="n" style="margin:0">(1,600,000)</dd></div>
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #15181C"><dt>In this submission</dt><dd class="n" style="margin:0">(2,350,000)</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:3px double #15181C;font-weight:700"><dt>Still to account for</dt><dd class="n" style="margin:0">5,050,000</dd></div>
+</dl>
+<p class="sub" style="margin:0;padding:8px 14px 12px">You can submit part now and keep the rest for ongoing work. Return any money you don't use.</p>
+</section>
+
+<section style="background:#FFFFFF;border:1px solid #D9DCE0" aria-labelledby="ln">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-bottom:1px solid #D9DCE0"><h2 id="ln" style="margin:0;font-size:15px;font-weight:700">Expense lines · 3</h2>
+<span class="sub">Not yet submitted</span>
+
+</div>
+<div class="line"><span class="th" aria-hidden="true"></span><div><b style="font-weight:600">Lake sand, 2 trucks</b><div class="sub">Cement &amp; materials · 03 Dec</div><div class="sub">Paid to Namanve Aggregates &amp; Sand</div><div class="st st-grn" style="margin-top:4px">Receipt photo attached</div></div><div class="n" style="font-weight:600">1,400,000</div></div>
+<div class="line"><span class="th" aria-hidden="true"></span><div><b style="font-weight:600">Pick-up hire, 2 trips</b><div class="sub">Transportation · 03 Dec</div><div class="sub">Paid to Mustafa Ssali</div><div class="st st-grn" style="margin-top:4px">Signed receipt attached</div></div><div class="n" style="font-weight:600">250,000</div></div>
+<div class="line" style="border-bottom:0"><span class="th" aria-hidden="true"></span><div><b style="font-weight:600">Casual labour, 28 worker-days</b><div class="sub">Labour · 04 Dec</div><div class="sub">Pay list with 7 signatures</div><div class="st st-grn" style="margin-top:4px">Pay list attached</div></div><div class="n" style="font-weight:600">700,000</div></div>
+</section>
+
+
+<button type="button" style="min-height:56px;border:1px dashed #15181C;background:#FFFFFF;font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:2px;color:#15181C"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Photograph a receipt to add a line</button>
+<button type="button" style="min-height:48px;border:1px solid #9CA3AB;background:#FFFFFF;font:inherit;border-radius:2px;color:#15181C">I'm returning unused money</button>
+
+
+
+</div>
+
+<div style="border-top:1px solid #D9DCE0;padding:12px 16px;background:#FFFFFF">
+<button type="button" style="width:100%;min-height:52px;background:#15181C;color:#FFFFFF;font:inherit;font-weight:700;border:0;border-radius:2px;cursor:pointer">Submit 3 lines · 2,350,000</button>
+
+</div>
+</div>
+
+</body>
+</html>

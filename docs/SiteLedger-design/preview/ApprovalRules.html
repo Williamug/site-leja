@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — Settings: approval rules</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 12px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:10px 12px;border-bottom:1px solid #E6E8EB;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.snav a{display:block;padding:8px 16px;color:#15181C;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.snav a:hover{background:#F8F9FA}
+.snav a.on{border-left-color:#15181C;background:#F3F4F5;font-weight:600}
+.step{display:inline-flex;align-items:center;border:1px solid #9CA3AB;padding:2px 8px;font-size:13px;white-space:nowrap}
+.arr{color:#535A62;margin:0 6px}
+.amt{min-height:34px;border:1px solid #9CA3AB;border-radius:2px;padding:6px 8px;font:inherit;width:140px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;color:#15181C}
+.inp{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:6px 8px;font:inherit;background:#fff;color:#15181C}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #E6E8EB}
+.sw{display:inline-flex;align-items:center;width:44px;height:24px;border-radius:12px;padding:2px;border:0;cursor:pointer}
+.sw span{width:20px;height:20px;border-radius:50%;background:#fff}
+.sub{font-size:12.5px;color:#535A62}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.html">Dashboard</a>
+<a href="ProjectsList.html">Projects</a>
+<a href="Budget.html">Budgets</a>
+<a href="Requests.html">Requests</a>
+<a href="AdvancesList.html">Advances</a>
+<a href="Expenses.html">Expenses</a>
+<a href="Suppliers.html">Suppliers</a>
+<a href="Reports.html">Reports</a>
+<a href="AuditTrail.html">Audit</a>
+<a class="on" href="ApprovalRules.html" aria-current="page">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">M. Kizza <span style="color:#9CA3AB">· Director</span></span></div>
+</header>
+
+<main style="padding:24px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<nav class="panel snav" aria-label="Settings" style="flex:1 1 240px;min-width:0;padding:8px 0">
+<div class="cap" style="padding:8px 16px">Settings</div>
+<a href="CompanySettings.html">Company &amp; financial set-up</a>
+<a href="UsersRoles.html">Users &amp; roles</a>
+<a class="on" href="ApprovalRules.html" aria-current="page">Approval rules &amp; policies</a>
+<a href="CompanySettings.html">Expense categories</a>
+<a href="Notifications.html">Notification defaults</a>
+</nav>
+
+<div style="flex:999 1 760px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+<div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Approval rules &amp; policies</h1><div class="sub" style="margin-top:2px">Last changed 14 Mar 2026 by Moses Kizza. Changes apply to requests submitted after you save.</div></div>
+<div style="display:flex;gap:8px"><button class="btn" type="button">Discard</button><button class="btn btn-pri" type="button">Save changes</button></div>
+</div>
+
+<section class="panel" style="border-top:3px solid #15181C" aria-labelledby="t">
+<div class="ph"><h2 id="t">Financial requests: who approves what</h2><button class="btn btn-sm" type="button">Add tier</button></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:820px">
+<thead><tr><th>Tier</th><th class="n">From (UGX)</th><th class="n">Up to (UGX)</th><th>Approval steps, in order</th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Edit</span></th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600">1</td><td class="n">0</td><td class="n"><input class="amt" aria-label="Tier 1 upper limit" value="500,000"></td><td><span class="step">Project Manager</span></td><td class="n"><button class="btn btn-sm" type="button">Edit steps</button></td></tr>
+<tr><td style="font-weight:600">2</td><td class="n">500,001</td><td class="n"><input class="amt" aria-label="Tier 2 upper limit" value="5,000,000"></td><td><span class="step">Project Manager</span><span class="arr">→</span><span class="step">Finance Manager</span></td><td class="n"><button class="btn btn-sm" type="button">Edit steps</button></td></tr>
+<tr><td style="font-weight:600">3</td><td class="n">5,000,001</td><td class="n" style="color:#535A62">No limit</td><td><span class="step">Project Manager</span><span class="arr">→</span><span class="step">Finance Manager</span><span class="arr">→</span><span class="step">Director</span></td><td class="n"><button class="btn btn-sm" type="button">Edit steps</button></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px">Tiers must run on from each other with no gaps or overlaps. Approvers can approve a lower amount; the rest is recorded as not approved.</div>
+</section>
+
+<section class="panel" aria-labelledby="sd">
+<div class="ph"><h2 id="sd">Separation of duties</h2></div>
+<div class="set"><div><b style="font-weight:600">People can't approve their own requests</b><div class="sub">They never see an Approve button on their own request, so another eligible approver has to act. This is always on.</div></div><span style="display:inline-flex;align-items:center;gap:8px"><span class="cap">Locked</span><span class="sw" style="background:#15181C;justify-content:flex-end" role="img" aria-label="On, locked"><span></span></span></span></div>
+<div class="set"><div><b style="font-weight:600">Exceptional self-approval</b><div class="sub">Let named people approve their own requests up to a set amount. Every use is flagged in the audit trail and on the Director's dashboard.</div></div><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Exceptional self-approval" style="background:#C9CDD2;justify-content:flex-start"><span></span></button></div>
+<div class="set" style="border-bottom:0"><div><b style="font-weight:600">System Administrators approve nothing</b><div class="sub">Admins manage users and settings but are never business approvers, unless they also hold a business role.</div></div><span style="display:inline-flex;align-items:center;gap:8px"><span class="cap">Locked</span><span class="sw" style="background:#15181C;justify-content:flex-end" role="img" aria-label="On, locked"><span></span></span></span></div>
+</section>
+
+<section class="panel" aria-labelledby="bu">
+<div class="ph"><h2 id="bu">Budgets</h2></div>
+<div class="set"><div><b style="font-weight:600">Original budgets and every revision are approved by</b><div class="sub">Budgets are never overwritten. Each revision keeps its author, reason and approval.</div></div><select class="inp" aria-label="Budget approver"><option>Director</option></select></div>
+<div class="set" style="border-bottom:0"><div><b style="font-weight:600">Alert when actual + committed reaches</b><div class="sub">Applies to each project and each cost category. Alerts go to the PM, Finance and the Director.</div></div><span style="display:inline-flex;align-items:center;gap:6px"><input class="amt" style="width:70px" aria-label="Budget alert percent" value="85"><span>%</span></span></div>
+</section>
+
+<section class="panel" aria-labelledby="ac">
+<div class="ph"><h2 id="ac">Advances &amp; accountability</h2></div>
+<div class="set"><div><b style="font-weight:600">Receipts due within</b><div class="sub">Counted from the date of payment</div></div><span style="display:inline-flex;align-items:center;gap:6px"><input class="amt" style="width:70px" aria-label="Days to account" value="7"><span>days</span></span></div>
+<div class="set"><div><b style="font-weight:600">Reminder before the due date</b></div><span style="display:inline-flex;align-items:center;gap:6px"><input class="amt" style="width:70px" aria-label="Reminder days" value="2"><span>days</span></span></div>
+<div class="set"><div><b style="font-weight:600">Expense lines are reviewed by</b><div class="sub">Submitted lines are never accepted automatically</div></div><select class="inp" aria-label="Reviewer"><option>Finance Manager or Accountant</option></select></div>
+<div class="set" style="border-bottom:0"><div><b style="font-weight:600">When someone with an overdue advance asks for more money</b></div><select class="inp" aria-label="Overdue policy"><option>Warn the approver</option><option>Block the request</option></select></div>
+</section>
+
+<section class="panel" aria-labelledby="hi">
+<div class="ph"><h2 id="hi">Change history</h2><a href="AuditTrail.html" style="font-size:13px">Audit trail</a></div>
+<table class="tbl">
+<thead><tr><th>When</th><th>By</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>14 Mar 2026</td><td>Moses Kizza</td><td>Tier 2 limit <span style="color:#535A62;text-decoration:line-through">3,000,000</span> → 5,000,000</td></tr>
+<tr><td>12 Feb 2026</td><td>Moses Kizza</td><td>Budget alert <span style="color:#535A62;text-decoration:line-through">90%</span> → 85%</td></tr>
+<tr><td>08 Jan 2026</td><td>Kenneth Mwesigwa</td><td>Company set up with default rules</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+</main>
+</div>
+
+</body>
+</html>

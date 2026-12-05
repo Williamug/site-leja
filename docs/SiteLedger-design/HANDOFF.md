@@ -27,14 +27,35 @@ This bundle is the **visual and interaction reference** for SiteLedger. Implemen
 | `AdvanceDetail` | `/advances/{advance}` · `Advances/Show.vue` | Finance Manager | Issued / Submitted / Accepted / Returned / Outstanding; expense lines with evidence + review; settle options; close |
 | `MobileSiteHome` | `/site` (responsive) | Site Manager | Company money held, quick actions, my requests, site budget; bottom tab bar |
 | `MobileNewRequest` | `/requests/create` (mobile layout) | Site Manager | Large amount field, category, camera upload, approver preview, sticky submit |
+| `MobileReceipts` | `/advances/{advance}/accountability` (mobile) | Site Manager | Partial accountability: issued − accepted − this submission = still to account; photo receipts; submit → Pending review |
+| `ProjectsList` | `/projects` · `Projects/Index.vue` | Director | Status tabs (Active, Planning, Draft, On hold, Completed, Cancelled), budget health, not-started/paused table |
+| `NewProject` | `/projects/create` · `Projects/Create.vue` | Project Manager | Details, contract and schedule, PM, original budget by category, sites and allocations (must equal the budget), documents, checklist, submit to Director (PRD Scenario 1) |
+| `SiteDashboard` | `/sites/{site}` · `Sites/Show.vue` | Site Manager | PRD 8.3: allocation, site spend, labour by week, advances due, requests in progress, materials (Phase 2), activity. Shows the **role-scoped menu** a site manager gets |
+| `AdvancesList` | `/advances` · `Advances/Index.vue` | Finance Manager | Views, totals, overdue first, ageing buckets, largest balances by person |
+| `Expenses` | `/expenses` · `Expenses/Index.vue` | Finance Manager | Central register with **source** (Advance / Direct payment / Supplier invoice / Petty cash) and link to it; evidence status; **duplicate held for review** banner |
+| `Suppliers` | `/suppliers` · `Suppliers/Index.vue` | Finance Manager | Balance owed, overdue, purchases (net of credits), paid |
+| `SupplierProfile` | `/suppliers/{supplier}` · `Suppliers/Show.vue` | Finance Manager | Statement of account with running balance, open invoices, details (bank details restricted) |
+| `Reports` | `/reports/{report}` · `Reports/Show.vue` | Director | Report catalogue (company / project / employee), filters, PDF + Excel export, printable report layout (Budget vs actual shown) |
+| `AuditTrail` | `/audit` · `Audit/Index.vue` | Auditor (read-only) | Filterable log with before → after values, reasons, entry detail; example of a **reversal** instead of an edit (PRD Scenario 7) |
+| `Notifications` | `/notifications` | Finance Manager | Grouped feed, unread markers, "Mark all as read", per-event in-app/email preferences |
+| `ApprovalRules` | `/settings/approvals` | Director | Amount tiers → ordered approval steps; separation of duties (self-approval locked off, optional exception); budget approver and alert %; accountability due days, reminders, overdue warn/block |
+| `UsersRoles` | `/settings/users` | System Administrator | Users with role and project/site scope, invite form, permissions matrix |
+| `CompanySettings` | `/settings/company` | Director | Profile, currency (UGX), number and negative format, fiscal year, date format, time zone, payment methods, expense categories, reference numbering |
+| `SignIn` | `/login` | — | Email or Ugandan mobile number + password |
 | `Foundations` | — | — | Design system reference. Read it before building any component. |
 
-These screens are designed but are not in this bundle yet: Suppliers (profile + statement), Audit trail, Settings → Approval rules, Mobile → submit receipts/accountability, Company/User admin. Build them from the same parts and rules.
+Not designed yet (PRD Phases 2–3): purchase requests and orders, goods received, inventory and stock movements, labour and subcontractor registers, cost forecasting. Build them from the same parts and rules.
+
+### Settings marked as configurable
+
+Where a screen shows a value such as tier limits, due days, the alert % or warn-versus-block, the value is a per-company setting. The defaults shown are examples from the PRD or the sample company, not fixed business rules. Confirm any default you are unsure of with the product owner before hard-coding it (PRD §15.1).
 
 ## Interactive states in the source files
 
 - `RequestDetail`: state `d` = `null` (pending decision) → `approved` (shows the **Record payment** panel; payment is still Unpaid) or `returned`.
 - `AdvanceDetail`: state `s` = `open` → `returned` (cash return recorded, outstanding = 0, "Close advance") → `closed`.
+- `MobileReceipts`: draft → submitted (lines become Pending review).
+- `Notifications`: unread → all read.
 These states mirror PRD acceptance scenarios 2, 3 and 4. The real state machine lives on the backend.
 
 ## Non-negotiable UI rules (from Foundations)

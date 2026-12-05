@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — New project</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:6px 10px;border-bottom:1px solid #E6E8EB;vertical-align:middle}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important;padding:9px 10px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.st::before{content:'';width:8px;height:8px;background:currentColor;flex:none}
+.st-hol::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.st-grn{color:#2B6A3A}.st-gry{color:#535A62}.st-amb{color:#8A5300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:2px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.btn-sm{min-height:30px;padding:0 10px;font-size:13px}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.inp{min-height:40px;border:1px solid #9CA3AB;border-radius:2px;padding:8px 10px;font:inherit;background:#FFFFFF;color:#15181C;width:100%}
+.amt{min-height:34px;border:1px solid #9CA3AB;border-radius:2px;padding:6px 8px;font:inherit;background:#FFFFFF;color:#15181C;width:170px;text-align:right;font-variant-numeric:tabular-nums}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font-size:13px;font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sub{font-size:12.5px;color:#535A62}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#15181C;color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.html">Dashboard</a>
+<a class="on" href="ProjectsList.html" aria-current="page">Projects</a>
+<a href="Budget.html">Budgets</a>
+<a href="Requests.html">Requests</a>
+<a href="AdvancesList.html">Advances</a>
+<a href="Expenses.html">Expenses</a>
+<a href="Suppliers.html">Suppliers</a>
+<a href="Reports.html">Reports</a>
+<a href="AuditTrail.html">Audit</a>
+<a href="ApprovalRules.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">D. Opio <span style="color:#9CA3AB">· Project Manager</span></span></div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px">
+<div class="sub" style="font-size:13px"><a href="ProjectsList.html" style="color:#535A62">Projects</a> / New project</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-top:4px">
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">New project</h1><span class="st st-gry st-hol">Draft · PRJ-0017</span></div>
+<span class="sub">Saved automatically 23:21</span>
+</div>
+</div>
+
+<main style="padding:24px 24px 48px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<form style="flex:999 1 680px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="panel" aria-labelledby="s1">
+<div class="ph"><h2 id="s1"><span class="num">1</span>Project details</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div class="g2">
+<div class="fl"><label for="pn">Project name</label><input id="pn" class="inp" value="Lira Market Stalls — Phase 1"></div>
+<div class="fl"><label for="pr">Reference</label><input id="pr" class="inp" value="PRJ-0017" readonly style="background:#FAFAFB;color:#535A62"><span class="sub">Assigned automatically. Can't be changed.</span></div>
+</div>
+<div class="g2">
+<div class="fl"><label for="cl">Client / project owner</label><input id="cl" class="inp" value="Lira City Council Market Committee"></div>
+<div class="fl"><label for="loc">Location</label><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><select id="loc" class="inp" aria-label="District"><option>Lira City</option></select><input class="inp" aria-label="Area or village" value="Adyel Division"></div></div>
+</div>
+<div class="fl"><label for="ds">Description</label><textarea id="ds" class="inp" rows="2">Construction of a 120-stall covered market hall with drainage, access road and ablution block.</textarea></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="s2">
+<div class="ph"><h2 id="s2"><span class="num">2</span>Contract, schedule &amp; people</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:14px">
+<div class="g2">
+<div class="fl"><label for="cv">Contract value</label><div style="display:flex;border:1px solid #9CA3AB;border-radius:2px;background:#fff"><span style="padding:9px 10px;border-right:1px solid #D9DCE0;color:#535A62;font-size:13px">UGX</span><input id="cv" value="1,720,000,000" style="border:0;outline:0;flex:1;min-width:0;text-align:right;padding:8px 10px;font:inherit;font-weight:600"></div></div>
+<div class="fl"><label for="sd">Start date</label><input id="sd" class="inp" value="11/01/2027"></div>
+<div class="fl"><label for="ed">Expected completion</label><input id="ed" class="inp" value="30/11/2027"></div>
+</div>
+<div class="g2">
+<div class="fl"><label for="pm">Project manager</label><select id="pm" class="inp"><option>Denis Opio</option></select><span class="sub">Can approve requests up to 500,000 on this project.</span></div>
+<div class="fl"><label for="ob">Who else can see this project</label><select id="ob" class="inp"><option>Directors, Finance and Auditors (default)</option></select></div>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="s3">
+<div class="ph"><h2 id="s3"><span class="num">3</span>Original budget by cost category</h2><span class="sub">Company categories · edit them in Settings</span></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:640px">
+<thead><tr><th>Code</th><th>Category</th><th class="n">Amount (UGX)</th><th class="n">Share</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Cement &amp; construction materials</td><td class="n"><input class="amt" aria-label="Cement and construction materials" value="420,000,000"></td><td class="n">28.4%</td></tr>
+<tr><td>02</td><td>Steel &amp; reinforcement</td><td class="n"><input class="amt" aria-label="Steel and reinforcement" value="260,000,000"></td><td class="n">17.6%</td></tr>
+<tr><td>03</td><td>Labour</td><td class="n"><input class="amt" aria-label="Labour" value="310,000,000"></td><td class="n">20.9%</td></tr>
+<tr><td>04</td><td>Subcontractors</td><td class="n"><input class="amt" aria-label="Subcontractors" value="180,000,000"></td><td class="n">12.2%</td></tr>
+<tr><td>05</td><td>Equipment hire</td><td class="n"><input class="amt" aria-label="Equipment hire" value="95,000,000"></td><td class="n">6.4%</td></tr>
+<tr><td>06</td><td>Transportation</td><td class="n"><input class="amt" aria-label="Transportation" value="80,000,000"></td><td class="n">5.4%</td></tr>
+<tr><td>07</td><td>Fuel</td><td class="n"><input class="amt" aria-label="Fuel" value="40,000,000"></td><td class="n">2.7%</td></tr>
+<tr><td>08</td><td>Site administration</td><td class="n"><input class="amt" aria-label="Site administration" value="35,000,000"></td><td class="n">2.4%</td></tr>
+<tr><td>09</td><td>Professional services</td><td class="n"><input class="amt" aria-label="Professional services" value="45,000,000"></td><td class="n">3.0%</td></tr>
+<tr><td>10</td><td>Miscellaneous</td><td class="n"><input class="amt" aria-label="Miscellaneous" value="15,000,000"></td><td class="n">1.0%</td></tr>
+<tr class="tot"><td></td><td>Original budget</td><td class="n" style="padding-right:18px">1,480,000,000</td><td class="n">100%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px">Budget margin against contract value: <b style="color:#15181C;font-weight:600">240,000,000 (14.0%)</b>. Once approved, the budget can only change through a recorded revision.</div>
+</section>
+
+<section class="panel" aria-labelledby="s4">
+<div class="ph"><h2 id="s4"><span class="num">4</span>Sites</h2><button class="btn btn-sm" type="button">Add site</button></div>
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:820px">
+<thead><tr><th>Ref</th><th>Site name</th><th>Location</th><th>Site manager</th><th class="n">Budget allocation</th><th><span class="sr">Remove</span></th></tr></thead>
+<tbody>
+<tr><td>L1</td><td><input class="inp" aria-label="Site name L1" value="Market hall &amp; ablution block"></td><td><input class="inp" aria-label="Location L1" value="Plot 14, Adyel"></td><td><select class="inp" aria-label="Site manager L1"><option>Samuel Okot</option></select></td><td class="n"><input class="amt" aria-label="Allocation L1" value="1,180,000,000"></td><td><button type="button" class="btn btn-sm" style="border-color:transparent;color:#A3231A">Remove</button></td></tr>
+<tr><td>L2</td><td><input class="inp" aria-label="Site name L2" value="Drainage &amp; access road"></td><td><input class="inp" aria-label="Location L2" value="Obote Avenue frontage"></td><td><select class="inp" aria-label="Site manager L2"><option>Choose a person</option></select></td><td class="n"><input class="amt" aria-label="Allocation L2" value="300,000,000"></td><td><button type="button" class="btn btn-sm" style="border-color:transparent;color:#A3231A">Remove</button></td></tr>
+<tr class="tot"><td></td><td colspan="3">Allocated to sites · not allocated: 0</td><td class="n" style="padding-right:18px">1,480,000,000</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding:10px 16px;font-size:13px;color:#8A5300;display:flex;gap:8px;align-items:center"><span class="st st-amb">Site L2 has no site manager yet.</span></div>
+</section>
+
+<section class="panel" aria-labelledby="s5">
+<div class="ph"><h2 id="s5"><span class="num">5</span>Documents</h2></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="border:1px dashed #9CA3AB;padding:18px;text-align:center;font-size:13.5px">Drag files here or <button type="button" style="border:0;background:none;color:#1F4E8C;text-decoration:underline;font:inherit;cursor:pointer;padding:0">choose files</button><div class="sub">PDF, JPG, PNG, XLSX · up to 20 MB each</div></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E6E8EB;font-size:13.5px"><span>Signed contract — Lira Market Phase 1.pdf <span class="sub">· 3.4 MB</span></span><a href="#">Remove</a></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px"><span>Priced BOQ.xlsx <span class="sub">· 220 KB</span></span><a href="#">Remove</a></div>
+</div>
+</section>
+</form>
+
+<aside style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:16px">
+<section class="panel" style="border-top:3px solid #15181C" aria-labelledby="chk">
+<div class="ph"><h2 id="chk">Before you submit</h2></div>
+<ul style="list-style:none;margin:0;padding:12px 16px;display:flex;flex-direction:column;gap:10px;font-size:13.5px">
+<li><span class="st st-grn">Project details complete</span></li>
+<li><span class="st st-grn">Project manager assigned</span></li>
+<li><span class="st st-grn">Budget equals site allocations</span></li>
+<li><span class="st st-amb">1 site without a site manager</span></li>
+<li><span class="st st-grn">Contract attached</span></li>
+</ul>
+<div style="padding:12px 16px;border-top:1px solid #E6E8EB">
+<dl style="margin:0;font-size:13.5px">
+<div style="display:flex;justify-content:space-between;padding:4px 0"><dt class="sub">Contract value</dt><dd class="n" style="margin:0">1,720,000,000</dd></div>
+<div style="display:flex;justify-content:space-between;padding:4px 0"><dt class="sub">Original budget</dt><dd class="n" style="margin:0;font-weight:700">1,480,000,000</dd></div>
+<div style="display:flex;justify-content:space-between;padding:4px 0"><dt class="sub">Sites</dt><dd class="n" style="margin:0">2</dd></div>
+</dl>
+</div>
+<div style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px">
+<button class="btn btn-pri" type="button">Submit budget for approval</button>
+<button class="btn" type="button">Save as draft</button>
+<p class="sub" style="margin:4px 0 0">The Director approves the original budget. The project moves to <b style="font-weight:600;color:#15181C">Planning</b>, then to <b style="font-weight:600;color:#15181C">Active</b> on its start date. Money can only be requested on Active projects.</p>
+</div>
+</section>
+</aside>
+</main>
+</div>
+
+</body>
+</html>

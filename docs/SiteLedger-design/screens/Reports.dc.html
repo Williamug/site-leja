@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:7px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF;vertical-align:bottom}
+.tbl td{padding:7px 10px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.sel{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#15181C}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.cat a{display:block;padding:7px 16px;color:#15181C;text-decoration:none;font-size:13.5px;border-left:3px solid transparent}
+.cat a:hover{background:#F8F9FA}
+.cat a.on{border-left-color:#15181C;background:#F3F4F5;font-weight:600}
+.cat .off{display:block;padding:7px 16px;color:#535A62;font-size:13.5px}
+.cat h2{margin:0;padding:14px 16px 4px}
+.sub{font-size:12.5px;color:#535A62}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.dc.html">Dashboard</a>
+<a href="ProjectsList.dc.html">Projects</a>
+<a href="Budget.dc.html">Budgets</a>
+<a href="Requests.dc.html">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">11</span></a>
+<a href="AdvancesList.dc.html">Advances</a>
+<a href="Expenses.dc.html">Expenses</a>
+<a href="Suppliers.dc.html">Suppliers</a>
+<a class="on" href="Reports.dc.html" aria-current="page">Reports</a>
+<a href="AuditTrail.dc.html">Audit</a>
+<a href="ApprovalRules.dc.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">M. Kizza <span style="color:#9CA3AB">· Director</span></span></div>
+</header>
+
+<main style="padding:24px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<nav class="panel cat" aria-label="Report catalogue" style="flex:1 1 260px;min-width:0;padding-bottom:12px">
+<h2 class="cap">Company</h2>
+<a href="Reports.dc.html">Company financial summary</a>
+<a href="Reports.dc.html">Project expenditure comparison</a>
+<a href="Reports.dc.html">Budget utilisation by project</a>
+<a href="Reports.dc.html">Monthly expenditure trend</a>
+<a href="Reports.dc.html">Outstanding accountabilities</a>
+<a href="Reports.dc.html">Supplier balances, aged</a>
+<h2 class="cap">Project</h2>
+<a class="on" href="Reports.dc.html" aria-current="page">Budget vs actual</a>
+<a href="Reports.dc.html">Expenditure by category</a>
+<a href="Reports.dc.html">Site comparison</a>
+<a href="Reports.dc.html">Advances &amp; accountabilities</a>
+<a href="Reports.dc.html">Supplier transaction statement</a>
+<a href="Reports.dc.html">Project cost summary</a>
+<h2 class="cap">Employee</h2>
+<a href="Reports.dc.html">Advances received</a>
+<a href="Reports.dc.html">Accountable expenditure</a>
+<a href="Reports.dc.html">Outstanding balances &amp; returns</a>
+<a href="Reports.dc.html">Overdue accountabilities</a>
+<h2 class="cap">Later phases</h2>
+<span class="off">Material movements · Phase 2</span>
+<span class="off">Labour &amp; subcontractors · Phase 3</span>
+</nav>
+
+<div style="flex:999 1 760px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div class="panel" style="padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label class="sr" for="r1">Project</label><select id="r1" class="sel"><option>Kira Heights Apartments — Block B</option></select>
+<label class="sr" for="r2">Site</label><select id="r2" class="sel"><option>All sites</option></select>
+<label class="sr" for="r3">Period</label><select id="r3" class="sel"><option>Project to date · to 05 Dec 2026</option></select>
+<label class="sr" for="r4">Category</label><select id="r4" class="sel"><option>All categories</option></select>
+<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Export Excel</button><button class="btn btn-pri" type="button">Export PDF</button></div>
+</div>
+
+<article class="panel" aria-labelledby="rt" style="padding:32px 36px">
+<header style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:3px solid #15181C">
+<div><div class="cap">Nile Crest Builders Ltd · Project report</div><h1 id="rt" style="margin:6px 0 0;font-size:24px;font-weight:700;letter-spacing:-.01em">Budget vs actual</h1><div style="margin-top:4px;font-size:14px">PRJ-0012 · Kira Heights Apartments — Block B · all sites</div></div>
+<dl style="margin:0;font-size:12.5px;display:grid;grid-template-columns:auto auto;gap:2px 12px;align-content:start">
+<dt class="sub">Period</dt><dd style="margin:0">03 Mar – 05 Dec 2026</dd>
+<dt class="sub">Budget in force</dt><dd style="margin:0">REV-0012-01</dd>
+<dt class="sub">Currency</dt><dd style="margin:0">UGX</dd>
+<dt class="sub">Prepared</dt><dd style="margin:0">05 Dec 2026, 23:30 · M. Kizza</dd>
+</dl>
+</header>
+<div style="overflow-x:auto;margin-top:16px">
+<table class="tbl" style="min-width:880px">
+<thead><tr><th>Code</th><th>Category</th><th class="n">Original</th><th class="n">Revised</th><th class="n">Actual</th><th class="n">Committed</th><th class="n">Actual + committed</th><th class="n">Remaining</th><th class="n">Used</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Cement &amp; construction materials</td><td class="n">1,070,000,000</td><td class="n">1,150,000,000</td><td class="n">812,400,000</td><td class="n">128,000,000</td><td class="n">940,400,000</td><td class="n">209,600,000</td><td class="n">81.8%</td></tr>
+<tr><td>02</td><td>Steel &amp; reinforcement</td><td class="n">700,000,000</td><td class="n">820,000,000</td><td class="n">641,300,000</td><td class="n">96,500,000</td><td class="n">737,800,000</td><td class="n">82,200,000</td><td class="n" style="color:#8A5300;font-weight:600">90.0%</td></tr>
+<tr><td>03</td><td>Labour</td><td class="n">760,000,000</td><td class="n">760,000,000</td><td class="n">498,600,000</td><td class="n">0</td><td class="n">498,600,000</td><td class="n">261,400,000</td><td class="n">65.6%</td></tr>
+<tr><td>04</td><td>Subcontractors</td><td class="n">640,000,000</td><td class="n">640,000,000</td><td class="n">352,000,000</td><td class="n">144,000,000</td><td class="n">496,000,000</td><td class="n">144,000,000</td><td class="n">77.5%</td></tr>
+<tr><td>05</td><td>Equipment hire</td><td class="n">290,000,000</td><td class="n">290,000,000</td><td class="n">168,900,000</td><td class="n">22,000,000</td><td class="n">190,900,000</td><td class="n">99,100,000</td><td class="n">65.8%</td></tr>
+<tr><td>06</td><td>Transportation</td><td class="n">180,000,000</td><td class="n">180,000,000</td><td class="n">74,200,000</td><td class="n">12,000,000</td><td class="n">86,200,000</td><td class="n">93,800,000</td><td class="n">47.9%</td></tr>
+<tr><td>07</td><td>Fuel</td><td class="n">120,000,000</td><td class="n">120,000,000</td><td class="n">58,300,000</td><td class="n">6,000,000</td><td class="n">64,300,000</td><td class="n">55,700,000</td><td class="n">53.6%</td></tr>
+<tr><td>08</td><td>Site administration</td><td class="n">95,000,000</td><td class="n">95,000,000</td><td class="n">21,800,000</td><td class="n">2,000,000</td><td class="n">23,800,000</td><td class="n">71,200,000</td><td class="n">25.1%</td></tr>
+<tr><td>09</td><td>Professional services</td><td class="n">105,000,000</td><td class="n">105,000,000</td><td class="n">15,500,000</td><td class="n">2,000,000</td><td class="n">17,500,000</td><td class="n">87,500,000</td><td class="n">16.7%</td></tr>
+<tr><td>10</td><td>Miscellaneous</td><td class="n">40,000,000</td><td class="n">40,000,000</td><td class="n">3,000,000</td><td class="n">0</td><td class="n">3,000,000</td><td class="n">37,000,000</td><td class="n">7.5%</td></tr>
+<tr class="tot"><td></td><td>Total</td><td class="n">4,000,000,000</td><td class="n">4,200,000,000</td><td class="n">2,646,000,000</td><td class="n">412,500,000</td><td class="n">3,058,500,000</td><td class="n">1,141,500,000</td><td class="n">72.8%</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:20px;font-size:13px">
+<div><div class="cap">Notes</div><ol style="margin:6px 0 0;padding-left:18px;color:#3D434A;display:flex;flex-direction:column;gap:4px"><li>Actual = accepted expense lines and supplier invoices. Advances not yet accounted for (38,700,000) are excluded.</li><li>Committed = approved requests and orders not yet paid or invoiced.</li><li>Revision REV-0012-02 (+65,000,000) is a draft and is not included.</li></ol></div>
+<div><div class="cap">Variance from original budget</div><dl style="margin:6px 0 0"><div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #E6E8EB"><dt>Approved revisions</dt><dd class="n" style="margin:0">+200,000,000</dd></div><div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #E6E8EB"><dt>Categories above 90%</dt><dd class="n" style="margin:0">1 (Steel)</dd></div><div style="display:flex;justify-content:space-between;padding:4px 0"><dt>Categories over budget</dt><dd class="n" style="margin:0">0</dd></div></dl></div>
+</div>
+<footer class="sub" style="margin-top:24px;padding-top:10px;border-top:1px solid #D9DCE0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Worked out from transaction records at the time shown. Figures change as transactions are recorded.</span><span>Page 1 of 1</span></footer>
+</article>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

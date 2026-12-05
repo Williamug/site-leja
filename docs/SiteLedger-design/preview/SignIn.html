@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteLedger — Sign in</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.inp{min-height:44px;border:1px solid #9CA3AB;border-radius:2px;padding:10px 12px;font:inherit;font-size:15px;background:#FFFFFF;color:#15181C;width:100%}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl>label{font-size:13.5px;font-weight:600}
+</style>
+
+</head>
+<body>
+
+
+<div style="min-height:100vh;display:flex;flex-wrap:wrap">
+<section style="flex:1 1 480px;background:#15181C;color:#FFFFFF;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px">
+<div style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:20px;letter-spacing:.1em">SITELEDGER</div>
+<div style="max-width:520px">
+<div style="width:48px;height:4px;background:#F2B705"></div>
+<h1 style="margin:20px 0 0;font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.02em">Know where every shilling goes.</h1>
+<p style="margin:18px 0 0;font-size:16px;color:#C9CED4;max-width:440px">Requests, approvals, advances and receipts for every project and site, kept in one ledger.</p>
+</div>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 32px;font-size:13.5px;color:#C9CED4;border-top:1px solid #3A4047;padding-top:20px">
+<li><span class="cap" style="color:#F2B705">01</span> How much was allocated?</li>
+<li><span class="cap" style="color:#F2B705">02</span> How much was actually spent?</li>
+<li><span class="cap" style="color:#F2B705">03</span> Who received it and accounted for it?</li>
+<li><span class="cap" style="color:#F2B705">04</span> Is each project within budget?</li>
+</ol>
+</section>
+
+<section style="flex:1 1 440px;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:#FFFFFF">
+<form style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:18px">
+<div>
+<h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em">Sign in</h2>
+<p style="margin:6px 0 0;color:#535A62">Use your work email or mobile number.</p>
+</div>
+<div class="fl"><label for="u">Email or mobile number</label><input id="u" class="inp" autocomplete="username" placeholder="name@company.com or 07XX XXX XXX"></div>
+<div class="fl"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="pw" style="font-size:13.5px;font-weight:600">Password</label><a href="#" style="font-size:13px">Forgot password?</a></div><input id="pw" class="inp" type="password" autocomplete="current-password"></div>
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px"><input type="checkbox" style="width:18px;height:18px;accent-color:#15181C">Keep me signed in on this device</label>
+<a href="Main.html" style="min-height:48px;background:#15181C;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:2px">Sign in</a>
+<p style="margin:0;font-size:12.5px;color:#535A62;border-top:1px solid #E6E8EB;padding-top:14px">New to SiteLedger? Ask your company administrator for an invitation.</p>
+</form>
+</section>
+</div>
+
+</body>
+</html>

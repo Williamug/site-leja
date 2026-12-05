@@ -2,129 +2,44 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "AdvanceDetail.dc.html": {
-      "expand": "fill",
-      "h": 1480,
-      "is_interactive": true,
-      "title": "Advance & accountability review",
-      "w": 1440,
-      "x": 3040,
-      "y": 2100
-    },
-    "Budget.dc.html": {
-      "expand": "fill",
-      "h": 1560,
-      "is_interactive": true,
-      "title": "Project budget & revisions",
-      "w": 1440,
-      "x": 3040,
-      "y": 0
-    },
-    "Foundations.dc.html": {
-      "h": 2000,
-      "title": "Design system — Foundations",
-      "w": 1440,
-      "x": 1520,
-      "y": 4000
-    },
-    "Main.dc.html": {
-      "expand": "fill",
-      "h": 1560,
-      "is_interactive": true,
-      "title": "Company dashboard (Director)",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
-    "MobileNewRequest.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Mobile — new financial request",
-      "w": 390,
-      "x": 470,
-      "y": 4000
-    },
-    "MobileSiteHome.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Mobile — site manager home",
-      "w": 390,
-      "x": 0,
-      "y": 4000
-    },
-    "ProjectDashboard.dc.html": {
-      "expand": "fill",
-      "h": 1640,
-      "is_interactive": true,
-      "title": "Project dashboard — Kira Heights Block B",
-      "w": 1440,
-      "x": 1520,
-      "y": 0
-    },
-    "RequestDetail.dc.html": {
-      "expand": "fill",
-      "h": 1500,
-      "is_interactive": true,
-      "title": "Financial request — approve, then pay",
-      "w": 1440,
-      "x": 1520,
-      "y": 2100
-    },
-    "Requests.dc.html": {
-      "expand": "fill",
-      "h": 1180,
-      "is_interactive": true,
-      "title": "Financial requests — list & approval queue",
-      "w": 1440,
-      "x": 0,
-      "y": 2100
-    }
+    "AdvanceDetail.dc.html": {"expand": "fill","h": 1480,"is_interactive": true,"title": "Advance & accountability review","w": 1440,"x": 3040,"y": 2100},
+    "Budget.dc.html": {"expand": "fill","h": 1560,"is_interactive": true,"title": "Project budget & revisions","w": 1440,"x": 3040,"y": 0},
+    "Foundations.dc.html": {"h": 2000,"title": "Design system — Foundations","w": 1440,"x": 1520,"y": 4000},
+    "Main.dc.html": {"expand": "fill","h": 1560,"is_interactive": true,"title": "Company dashboard (Director)","w": 1440,"x": 0,"y": 0},
+    "MobileNewRequest.dc.html": {"h": 844,"is_interactive": true,"title": "Mobile — new financial request","w": 390,"x": 470,"y": 4000},
+    "MobileSiteHome.dc.html": {"h": 844,"is_interactive": true,"title": "Mobile — site manager home","w": 390,"x": 0,"y": 4000},
+    "MobileReceipts.dc.html": {"h": 844,"is_interactive": true,"title": "Mobile — submit receipts (accountability)","w": 390,"x": 940,"y": 4000},
+    "ProjectDashboard.dc.html": {"expand": "fill","h": 1640,"is_interactive": true,"title": "Project dashboard — Kira Heights Block B","w": 1440,"x": 1520,"y": 0},
+    "RequestDetail.dc.html": {"expand": "fill","h": 1500,"is_interactive": true,"title": "Financial request — approve, then pay","w": 1440,"x": 1520,"y": 2100},
+    "Requests.dc.html": {"expand": "fill","h": 1180,"is_interactive": true,"title": "Financial requests — list & approval queue","w": 1440,"x": 0,"y": 2100},
+    "ProjectsList.dc.html": {"expand": "fill","h": 1200,"is_interactive": true,"title": "Projects — list","w": 1440,"x": 0,"y": 6400},
+    "NewProject.dc.html": {"expand": "fill","h": 1500,"is_interactive": true,"title": "New project — set-up form","w": 1440,"x": 1520,"y": 6400},
+    "SiteDashboard.dc.html": {"expand": "fill","h": 1500,"is_interactive": true,"title": "Site dashboard — B1 Main block","w": 1440,"x": 3040,"y": 6400},
+    "AdvancesList.dc.html": {"expand": "fill","h": 1250,"is_interactive": true,"title": "Advances — register","w": 1440,"x": 0,"y": 8320},
+    "Expenses.dc.html": {"expand": "fill","h": 1250,"is_interactive": true,"title": "Expense register","w": 1440,"x": 1520,"y": 8320},
+    "Suppliers.dc.html": {"expand": "fill","h": 1100,"is_interactive": true,"title": "Suppliers — list","w": 1440,"x": 3040,"y": 8320},
+    "SupplierProfile.dc.html": {"expand": "fill","h": 1450,"is_interactive": true,"title": "Supplier profile & statement","w": 1440,"x": 4560,"y": 8320},
+    "Reports.dc.html": {"expand": "fill","h": 1400,"is_interactive": true,"title": "Reports — budget vs actual","w": 1440,"x": 0,"y": 10200},
+    "AuditTrail.dc.html": {"expand": "fill","h": 1300,"is_interactive": true,"title": "Audit trail","w": 1440,"x": 1520,"y": 10200},
+    "Notifications.dc.html": {"expand": "fill","h": 1100,"is_interactive": true,"title": "Notifications","w": 1440,"x": 3040,"y": 10200},
+    "ApprovalRules.dc.html": {"expand": "fill","h": 1400,"is_interactive": true,"title": "Settings — approval rules & policies","w": 1440,"x": 0,"y": 12000},
+    "UsersRoles.dc.html": {"expand": "fill","h": 1450,"is_interactive": true,"title": "Settings — users & roles","w": 1440,"x": 1520,"y": 12000},
+    "CompanySettings.dc.html": {"expand": "fill","h": 1400,"is_interactive": true,"title": "Settings — company & financial set-up","w": 1440,"x": 3040,"y": 12000},
+    "SignIn.dc.html": {"expand": "fill","h": 900,"title": "Sign in","w": 1440,"x": 4560,"y": 12000}
   },
-  "createdOnFiles": {
-    "at": "2026-12-05T14:05:00Z",
-    "v": 1
-  },
+  "createdOnFiles": {"at": "2026-12-05T14:05:00Z","v": 1},
   "designSystems": [],
-  "launch": {
-    "view": "canvas"
-  },
+  "launch": {"view": "canvas"},
   "notes": {
-    "r1": {
-      "kind": "title1",
-      "maxW": 4480,
-      "text": "1 · Oversight — dashboards & budget",
-      "w": 240,
-      "x": 0,
-      "y": -280
-    },
-    "r2": {
-      "kind": "title1",
-      "maxW": 4480,
-      "text": "2 · Requests, approvals & accountability",
-      "w": 240,
-      "x": 0,
-      "y": 1820
-    },
-    "r3": {
-      "kind": "title1",
-      "maxW": 2960,
-      "text": "3 · Site mobile & design system",
-      "w": 240,
-      "x": 0,
-      "y": 3720
-    }
+    "r1": {"kind": "title1","maxW": 4480,"text": "1 · Oversight — dashboards & budget","w": 240,"x": 0,"y": -280},
+    "r2": {"kind": "title1","maxW": 4480,"text": "2 · Requests, approvals & accountability","w": 240,"x": 0,"y": 1820},
+    "r3": {"kind": "title1","maxW": 2960,"text": "3 · Site mobile & design system","w": 240,"x": 0,"y": 3720},
+    "r4": {"kind": "title1","maxW": 4480,"text": "4 · Projects & sites","x": 0,"y": 6120},
+    "r5": {"kind": "title1","maxW": 6000,"text": "5 · Advances, expenses & suppliers","x": 0,"y": 8040},
+    "r6": {"kind": "title1","maxW": 4480,"text": "6 · Reports, audit & notifications","x": 0,"y": 9920},
+    "r7": {"kind": "title1","maxW": 6000,"text": "7 · Settings & access","x": 0,"y": 11720}
   },
-  "order": [
-    "Main.dc.html",
-    "ProjectDashboard.dc.html",
-    "Budget.dc.html",
-    "Requests.dc.html",
-    "RequestDetail.dc.html",
-    "AdvanceDetail.dc.html",
-    "MobileSiteHome.dc.html",
-    "MobileNewRequest.dc.html",
-    "Foundations.dc.html"
-  ],
+  "order": ["Main.dc.html","ProjectDashboard.dc.html","Budget.dc.html","Requests.dc.html","RequestDetail.dc.html","AdvanceDetail.dc.html","MobileSiteHome.dc.html","MobileNewRequest.dc.html","MobileReceipts.dc.html","Foundations.dc.html","ProjectsList.dc.html","NewProject.dc.html","SiteDashboard.dc.html","AdvancesList.dc.html","Expenses.dc.html","Suppliers.dc.html","SupplierProfile.dc.html","Reports.dc.html","AuditTrail.dc.html","Notifications.dc.html","ApprovalRules.dc.html","UsersRoles.dc.html","CompanySettings.dc.html","SignIn.dc.html"],
   "pages": [],
   "title": "SiteLedger — UI/UX Design"
 }

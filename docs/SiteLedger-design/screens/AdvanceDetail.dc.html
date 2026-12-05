@@ -55,15 +55,15 @@ a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
 </div>
 <nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
 <a href="Main.dc.html">Dashboard</a>
-<a href="ProjectDashboard.dc.html">Projects</a>
+<a href="ProjectsList.dc.html">Projects</a>
 <a href="Budget.dc.html">Budgets</a>
 <a href="Requests.dc.html">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">2</span></a>
-<a class="on" href="AdvanceDetail.dc.html" aria-current="page">Advances</a>
-<a href="AdvanceDetail.dc.html">Expenses</a>
-<a href="Main.dc.html">Suppliers</a>
-<a href="Main.dc.html">Reports</a>
-<a href="Main.dc.html">Audit</a>
-<a href="Main.dc.html">Settings</a>
+<a class="on" href="AdvancesList.dc.html" aria-current="page">Advances</a>
+<a href="Expenses.dc.html">Expenses</a>
+<a href="Suppliers.dc.html">Suppliers</a>
+<a href="Reports.dc.html">Reports</a>
+<a href="AuditTrail.dc.html">Audit</a>
+<a href="ApprovalRules.dc.html">Settings</a>
 </nav>
 <div style="display:flex;align-items:center;gap:16px;height:48px">
 <span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Kato <span style="color:#9CA3AB">· Finance Manager</span></span>
@@ -143,7 +143,7 @@ a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
 <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
 <fieldset style="border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
 <legend class="sr">Settlement option</legend>
-<label class="opt" style="border-color:#15181C;box-shadow:inset 0 0 0 1px #15181C"><input type="radio" name="o" checked=""><span><b style="font-weight:600">Cash returned</b><span class="sub" style="display:block">Record money given back to the company</span></span></label>
+<label class="opt" style="border-color:#15181C;box-shadow:inset 0 0 0 1px #15181C"><input type="radio" name="o" checked><span><b style="font-weight:600">Cash returned</b><span class="sub" style="display:block">Record money given back to the company</span></span></label>
 <label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">More expenses to come</b><span class="sub" style="display:block">Keep open and set a new due date</span></span></label>
 <label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">Authorise balance</b><span class="sub" style="display:block">Write off with Director approval and a reason</span></span></label>
 <label class="opt"><input type="radio" name="o"><span><b style="font-weight:600">Require settlement</b><span class="sub" style="display:block">Notify the employee that he must repay</span></span></label>
@@ -192,7 +192,7 @@ a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
 <ol style="list-style:none;margin:0;padding:6px 16px 12px;font-size:13px">
 <li class="row" style="flex-direction:column;gap:0"><span class="sub">21 Nov · 10:42 · R. Kato</span>Paid 1,000,000. Advance opened.</li>
 <li class="row" style="flex-direction:column;gap:0"><span class="sub">26 Nov · 18:10 · J. Okello</span>Submitted 3 lines, 800,000</li>
-<li class="row" style="flex-direction:column;gap:0"><span class="sub">28 Nov · 09:15 · S. Atim</span>Returned labour line: "Pay list not signed by workers."</li>
+<li class="row" style="flex-direction:column;gap:0"><span class="sub">28 Nov · 09:15 · A. Nabirye</span>Returned labour line: "Pay list not signed by workers."</li>
 <li class="row" style="flex-direction:column;gap:0"><span class="sub">02 Dec · 07:50 · J. Okello</span>Resubmitted labour line with signed pay list (v2)</li>
 <li class="row" style="flex-direction:column;gap:0"><span class="sub">05 Dec · 15:30 · R. Kato</span>Accepted 3 lines, 800,000. Recognised as project cost.</li>
 <sc-if value="{{ notOpen }}" hint-placeholder-val="{{ false }}"><li class="row" style="flex-direction:column;gap:0;background:#EDF5EF"><span class="sub">05 Dec · 17:25 · R. Kato</span>Recorded return of 200,000 · RCV-2026-0088</li></sc-if>

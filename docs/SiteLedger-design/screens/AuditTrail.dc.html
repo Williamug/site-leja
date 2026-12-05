@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Audit trail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:9px 10px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tbl tbody tr:hover td{background:#F8F9FA}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.sel{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#15181C}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #D9DCE0}
+.ph h2{margin:0;font-size:15px;font-weight:700}
+.act{display:inline-block;font-family:'Archivo Narrow',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:0 5px;line-height:18px;border:1px solid #9CA3AB;color:#3D434A;white-space:nowrap}
+.act-red{border-color:#C98F89;color:#A3231A}
+.chg{font-size:13px}
+.was{color:#535A62;text-decoration:line-through}
+.sub{font-size:12.5px;color:#535A62}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E6E8EB}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.dc.html">Dashboard</a>
+<a href="ProjectsList.dc.html">Projects</a>
+<a href="Budget.dc.html">Budgets</a>
+<a href="Requests.dc.html">Requests</a>
+<a href="AdvancesList.dc.html">Advances</a>
+<a href="Expenses.dc.html">Expenses</a>
+<a href="Suppliers.dc.html">Suppliers</a>
+<a href="Reports.dc.html">Reports</a>
+<a class="on" href="AuditTrail.dc.html" aria-current="page">Audit</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Achieng <span style="color:#9CA3AB">· Auditor (read-only)</span></span></div>
+</header>
+
+<div style="background:#EAF0F8;border-bottom:1px solid #BFD0E6;padding:8px 24px;font-size:13px;color:#1F3A60">You have read-only access. You can view and export records but can't change them.</div>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end">
+<div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Audit trail</h1><div class="sub" style="margin-top:2px">Every significant action, who did it and what changed. Entries can't be edited or deleted.</div></div>
+<button class="btn" type="button">Export CSV</button>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label class="sr" for="t1">Date</label><select id="t1" class="sel"><option>03 – 05 Dec 2026</option></select>
+<label class="sr" for="t2">User</label><select id="t2" class="sel"><option>All users</option></select>
+<label class="sr" for="t3">Action</label><select id="t3" class="sel"><option>All actions</option></select>
+<label class="sr" for="t4">Record type</label><select id="t4" class="sel"><option>All record types</option></select>
+<label class="sr" for="t5">Project</label><select id="t5" class="sel"><option>All projects</option></select>
+<label style="display:flex;align-items:center;gap:6px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;min-height:36px;color:#535A62;flex:1 1 200px;max-width:280px"><span class="sr">Search by reference</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg><input type="search" placeholder="Any reference" style="border:0;outline:0;font:inherit;font-size:13.5px;flex:1;min-width:0;background:transparent;color:#15181C"></label>
+</div>
+
+<main style="padding:20px 24px 48px;max-width:1440px;width:100%;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section class="panel" style="flex:999 1 760px;min-width:0" aria-label="Audit entries">
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:900px">
+<thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>05 Dec 17:26</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act">Close</span></td><td><a href="AdvanceDetail.dc.html">ADV-2026-0231</a></td><td class="chg">Status <span class="was">Balance to settle</span> → Closed</td></tr>
+<tr><td>05 Dec 17:25</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act">Record return</span></td><td>RCV-2026-0088</td><td class="chg">200,000 received from J. Okello · ADV-2026-0231 outstanding <span class="was">200,000</span> → 0</td></tr>
+<tr><td>05 Dec 16:48</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act">Record payment</span></td><td>PAY-2026-1187</td><td class="chg">FR-2026-0414 payment <span class="was">Unpaid</span> → Paid · 2,250,000 · MTN MoMo</td></tr>
+<tr><td>05 Dec 16:12</td><td>G. Namubiru<div class="sub">Project Manager</div></td><td><span class="act">Approve</span></td><td><a href="RequestDetail.dc.html">FR-2026-0418</a></td><td class="chg">Step 1 of 2 approved · "Attendance sheet checked against site diary."</td></tr>
+<tr><td>05 Dec 15:30</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act">Accept lines</span></td><td><a href="AdvanceDetail.dc.html">ADV-2026-0231</a></td><td class="chg">3 lines accepted · 800,000 recognised as Kira Heights cost</td></tr>
+<tr><td>05 Dec 14:05</td><td>J. Okello<div class="sub">Site Manager</div></td><td><span class="act">Submit</span></td><td><a href="RequestDetail.dc.html">FR-2026-0418</a></td><td class="chg">New request · 3,450,000 · Labour</td></tr>
+<tr><td>05 Dec 11:20</td><td>G. Namubiru<div class="sub">Project Manager</div></td><td><span class="act">Draft revision</span></td><td><a href="Budget.dc.html">REV-0012-02</a></td><td class="chg">Equipment hire <span class="was">290,000,000</span> → 355,000,000 (draft)</td></tr>
+<tr><td>05 Dec 10:02</td><td>K. Mwesigwa<div class="sub">System Administrator</div></td><td><span class="act">Change role</span></td><td><a href="UsersRoles.dc.html">USR-0031</a></td><td class="chg">R. Achieng role <span class="was">Invited</span> → Auditor (read-only), all projects</td></tr>
+<tr><td>05 Dec 09:15</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act act-red">Bank details</span></td><td><a href="SupplierProfile.dc.html">SUP-0021</a></td><td class="chg">Lubega Steel account <span class="was">••••2290</span> → ••••4471 · "Supplier letter of 01 Dec, confirmed by phone"</td></tr>
+<tr><td>05 Dec 09:02</td><td>A. Nabirye<div class="sub">Accountant</div></td><td><span class="act">Return line</span></td><td><a href="AdvanceDetail.dc.html">ADV-2026-0228</a></td><td class="chg">Line "Lunch for workers" 120,000 returned · "No receipt attached"</td></tr>
+<tr style="background:#EAF0F8;box-shadow:inset 3px 0 0 #1F4E8C"><td>03 Dec 16:05</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act act-red">Reverse</span></td><td>PAY-2026-1170</td><td class="chg">Reversed by PAY-2026-1170-R · "Wrong amount: 2,400,000 entered instead of 2,040,000"</td></tr>
+<tr><td>03 Dec 16:07</td><td>R. Kato<div class="sub">Finance Manager</div></td><td><span class="act">Record payment</span></td><td>PAY-2026-1171</td><td class="chg">Replacement payment 2,040,000 · Nalukolongo Fuel Station</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px;border-top:1px solid #D9DCE0">Showing 12 of 214 entries for this period, newest first.</div>
+</section>
+
+<aside class="panel" style="flex:1 1 360px;min-width:0" aria-labelledby="dt">
+<div class="ph"><h2 id="dt">Entry detail</h2><span class="act act-red">Reverse</span></div>
+<div style="padding:12px 16px;display:flex;flex-direction:column;gap:12px">
+<dl style="margin:0;font-size:13.5px">
+<div class="row"><dt class="sub">Record</dt><dd style="margin:0">PAY-2026-1170 · payment</dd></div>
+<div class="row"><dt class="sub">Linked to</dt><dd style="margin:0">EXP-2026-3305 · Namasuba</dd></div>
+<div class="row"><dt class="sub">By</dt><dd style="margin:0">Robert Kato, Finance Manager</dd></div>
+<div class="row"><dt class="sub">Authorised by</dt><dd style="margin:0">Moses Kizza, Director · 16:03</dd></div>
+<div class="row"><dt class="sub">When</dt><dd style="margin:0">03 Dec 2026, 16:05:12 EAT</dd></div>
+<div class="row" style="border-bottom:0"><dt class="sub">From</dt><dd style="margin:0">Web · Chrome on Windows</dd></div>
+</dl>
+<table class="tbl" style="font-size:13px">
+<thead><tr><th>Field</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>Status</td><td>Posted</td><td>Reversed</td></tr>
+<tr><td>Amount</td><td class="n">2,400,000</td><td class="n">2,400,000</td></tr>
+<tr><td>Reversal entry</td><td>—</td><td>PAY-2026-1170-R<div class="n" style="text-align:left">(2,400,000)</div></td></tr>
+</tbody>
+</table>
+<div><div class="cap">Reason</div><p style="margin:4px 0 0;font-size:13.5px">Wrong amount: 2,400,000 entered instead of 2,040,000 (400 L × 5,100). The receipt is attached to the replacement, PAY-2026-1171.</p></div>
+<p class="sub" style="margin:0;padding-top:10px;border-top:1px solid #E6E8EB">Posted records are never edited. A correction adds a reversal and a new entry, and the original stays in place.</p>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SiteLedger — Suppliers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Archivo+Narrow:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F5;color:#15181C;font-family:'Archivo',system-ui,sans-serif;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+a{color:#1F4E8C;text-underline-offset:2px}a:hover{color:#0F2F5A}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#535A62}
+.top a{color:#C9CED4;text-decoration:none;padding:0 2px;height:48px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;font-size:13.5px;white-space:nowrap}
+.top a:hover{color:#FFFFFF}
+.top a.on{color:#FFFFFF;border-bottom-color:#F2B705;font-weight:600}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:'Archivo Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#535A62;text-align:left;padding:8px 10px;border-bottom:1px solid #15181C;white-space:nowrap;background:#FFFFFF}
+.tbl td{padding:10px 10px;border-bottom:1px solid #E6E8EB;vertical-align:top}
+.tbl tr:hover td{background:#F8F9FA}
+.tot td{font-weight:700;border-top:1px solid #15181C;border-bottom:3px double #15181C !important;background:#FFFFFF}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:2px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #9CA3AB;background:#FFFFFF;color:#15181C}
+.btn:hover{border-color:#15181C;color:#15181C}
+.btn-pri{background:#15181C;border-color:#15181C;color:#FFFFFF}.btn-pri:hover{background:#000;color:#fff}
+.sel{min-height:36px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;font:inherit;font-size:13.5px;background:#FFFFFF;color:#15181C}
+.panel{background:#FFFFFF;border:1px solid #D9DCE0}
+.sub{font-size:12.5px;color:#535A62}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header class="top" style="background:#15181C;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:0 24px;min-height:48px">
+<div style="display:flex;align-items:center;gap:12px;height:48px">
+<span style="font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#FFFFFF">SITELEDGER</span>
+<span style="width:1px;height:20px;background:#3A4047"></span>
+<span style="color:#9CA3AB;font-size:13px;white-space:nowrap">Nile Crest Builders Ltd</span>
+</div>
+<nav aria-label="Modules" style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 560px">
+<a href="Main.dc.html">Dashboard</a>
+<a href="ProjectsList.dc.html">Projects</a>
+<a href="Budget.dc.html">Budgets</a>
+<a href="Requests.dc.html">Requests <span style="margin-left:6px;background:#F2B705;color:#15181C;font-size:11px;font-weight:700;padding:0 5px;line-height:16px">2</span></a>
+<a href="AdvancesList.dc.html">Advances</a>
+<a href="Expenses.dc.html">Expenses</a>
+<a class="on" href="Suppliers.dc.html" aria-current="page">Suppliers</a>
+<a href="Reports.dc.html">Reports</a>
+<a href="AuditTrail.dc.html">Audit</a>
+<a href="ApprovalRules.dc.html">Settings</a>
+</nav>
+<div style="display:flex;align-items:center;gap:16px;height:48px"><span style="color:#FFFFFF;font-size:13px;white-space:nowrap">R. Kato <span style="color:#9CA3AB">· Finance Manager</span></span></div>
+</header>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:16px 24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end">
+<div><h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em">Suppliers</h1><div class="sub" style="margin-top:2px">Balances are worked out from recorded invoices, credit notes, payments and adjustments. They are never typed in.</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Export Excel</button><button class="btn btn-pri" type="button">Add supplier</button></div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border-bottom:1px solid #D9DCE0;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<label class="sr" for="s1">Category</label><select id="s1" class="sel"><option>All categories</option></select>
+<label class="sr" for="s2">Project</label><select id="s2" class="sel"><option>All projects</option></select>
+<label class="sr" for="s3">Balance</label><select id="s3" class="sel"><option>With a balance owed</option></select>
+<label style="display:flex;align-items:center;gap:6px;border:1px solid #9CA3AB;border-radius:2px;padding:0 10px;min-height:36px;color:#535A62;flex:1 1 220px;max-width:300px"><span class="sr">Search suppliers</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.5-4.5"></path></svg><input type="search" placeholder="Name, TIN or phone" style="border:0;outline:0;font:inherit;font-size:13.5px;flex:1;min-width:0;background:transparent;color:#15181C"></label>
+</div>
+
+<main style="padding:20px 24px 48px;max-width:1440px;width:100%;display:flex;flex-direction:column;gap:20px">
+<section class="panel" aria-label="Supplier totals" style="border-top:3px solid #15181C;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Owed to suppliers · 14</div><div class="n" style="text-align:left;font-size:20px;font-weight:700;margin-top:4px">527,300,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Overdue · 3 invoices</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px;color:#A3231A">28,990,000</div></div>
+<div style="padding:12px 16px;border-right:1px solid #E6E8EB"><div class="cap">Due in next 14 days</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px">74,450,000</div></div>
+<div style="padding:12px 16px"><div class="cap">Paid · Dec to date</div><div class="n" style="text-align:left;font-size:20px;font-weight:600;margin-top:4px">18,400,000</div></div>
+</section>
+
+<section class="panel" aria-label="Suppliers">
+<div style="overflow-x:auto">
+<table class="tbl" style="min-width:1180px">
+<thead><tr><th>Supplier</th><th>Category</th><th>Contact</th><th class="n">Projects</th><th class="n">Purchases FY 2026, net</th><th class="n">Paid FY 2026</th><th class="n">Balance owed</th><th class="n">Overdue</th><th>Last activity</th></tr></thead>
+<tbody>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Nile Valley Cement Distributors</a><div class="sub">TIN 10xxxxx231</div></td><td>Cement</td><td>Ronald Ochieng<div class="sub">+256 772 418 230</div></td><td class="n">5</td><td class="n">1,206,000,000</td><td class="n">1,077,600,000</td><td class="n" style="font-weight:600">128,400,000</td><td class="n" style="color:#A3231A;font-weight:600">18,600,000</td><td>04 Dec · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Lubega Steel &amp; Hardware Ltd</a><div class="sub">TIN 10xxxxx774</div></td><td>Steel &amp; hardware</td><td>Hassan Lubega<div class="sub">+256 701 552 918</div></td><td class="n">4</td><td class="n">507,660,000</td><td class="n">400,120,000</td><td class="n" style="font-weight:600">107,540,000</td><td class="n" style="color:#A3231A;font-weight:600">6,290,000</td><td>04 Dec · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Eastern Glass &amp; Aluminium Ltd</a><div class="sub">TIN 10xxxxx019</div></td><td>Curtain wall &amp; glazing</td><td>Priya Mehta<div class="sub">+256 752 300 410</div></td><td class="n">1</td><td class="n">86,000,000</td><td class="n">0</td><td class="n" style="font-weight:600">86,000,000</td><td class="n">0</td><td>27 Nov · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Kampala Plant Hire Ltd</a><div class="sub">TIN 10xxxxx562</div></td><td>Equipment hire</td><td>Brian Kaweesa<div class="sub">+256 776 903 115</div></td><td class="n">4</td><td class="n">312,700,000</td><td class="n">251,500,000</td><td class="n" style="font-weight:600">61,200,000</td><td class="n">0</td><td>05 Dec · payment</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Namanve Aggregates &amp; Sand</a><div class="sub">TIN 10xxxxx840</div></td><td>Aggregates &amp; sand</td><td>Florence Nansubuga<div class="sub">+256 789 114 662</div></td><td class="n">3</td><td class="n">198,300,000</td><td class="n">150,500,000</td><td class="n" style="font-weight:600">47,800,000</td><td class="n">0</td><td>03 Dec · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Gulu Builders Mart</a><div class="sub">TIN 10xxxxx305</div></td><td>Mixed materials</td><td>Geoffrey Ojok<div class="sub">+256 772 650 041</div></td><td class="n">1</td><td class="n">96,400,000</td><td class="n">64,800,000</td><td class="n" style="font-weight:600">31,600,000</td><td class="n" style="color:#A3231A;font-weight:600">4,100,000</td><td>02 Dec · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Rwenzori Timber Works</a><div class="sub">TIN 10xxxxx487</div></td><td>Timber &amp; formwork</td><td>Moses Baluku<div class="sub">+256 703 228 974</div></td><td class="n">3</td><td class="n">74,950,000</td><td class="n">52,000,000</td><td class="n" style="font-weight:600">22,950,000</td><td class="n">0</td><td>30 Nov · invoice</td></tr>
+<tr><td><a href="SupplierProfile.dc.html" style="font-weight:600">Mbarara Electrical Supplies</a><div class="sub">TIN 10xxxxx116</div></td><td>Electrical</td><td>Charles Atwine<div class="sub">+256 782 441 509</div></td><td class="n">1</td><td class="n">43,750,000</td><td class="n">25,000,000</td><td class="n" style="font-weight:600">18,750,000</td><td class="n">0</td><td>25 Nov · payment</td></tr>
+<tr><td colspan="6" style="color:#535A62">6 other suppliers with smaller balances</td><td class="n" style="color:#535A62">23,060,000</td><td class="n" style="color:#535A62">0</td><td></td></tr>
+<tr class="tot"><td colspan="6">Total owed · 14 suppliers</td><td class="n">527,300,000</td><td class="n">28,990,000</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sub" style="padding:10px 16px;border-top:1px solid #D9DCE0">Sorted by balance owed. Bank and mobile-money details are shown only to Finance and Directors.</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
