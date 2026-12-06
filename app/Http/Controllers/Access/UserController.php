@@ -10,12 +10,12 @@ use App\Models\Role;
 use App\Models\Site;
 use App\Models\User;
 use App\Models\UserInvitation;
-use App\Services\Access\PermissionRegistry;
 use App\Services\Access\UserService;
 use App\Support\UgandaPhone;
 use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,7 +27,7 @@ use Inertia\Response;
  */
 class UserController extends Controller
 {
-    public function __construct(private UserService $users, private PermissionRegistry $registry) {}
+    public function __construct(private UserService $users) {}
 
     public function index(Request $request): Response
     {
@@ -49,8 +49,9 @@ class UserController extends Controller
         $projectNames = $projects->pluck('name', 'id');
         $siteNames = $sites->pluck('name', 'id');
 
-        $held = $this->registry->permissionsFor($actor);
-        $givable = $roles->filter(fn (Role $role) => $role->is_active && array_diff($abilitiesByRole[$role->id], $held) === []);
+        // Any active role, except that only a Director gives the Director role (D19).
+        $actorIsDirector = (bool) $actor->role?->grants_everything;
+        $givable = $roles->filter(fn (Role $role) => $role->is_active && (! $role->grants_everything || $actorIsDirector));
 
         return Inertia::render('company/Users', [
             'people' => $people->map(fn (User $user): array => [
@@ -141,7 +142,7 @@ class UserController extends Controller
 
     /**
      * @param  array<int, string>  $abilities
-     * @param  \Illuminate\Support\Collection<int, ProjectAssignment>|null  $assignments
+     * @param  Collection<int, ProjectAssignment>|null  $assignments
      */
     private function accessLabel(array $abilities, $assignments): string
     {
@@ -165,8 +166,8 @@ class UserController extends Controller
     /**
      * @param  array<int, string>  $abilities
      * @param  array<int, array{project_id: int, site_id: int|null}>  $assignments
-     * @param  \Illuminate\Support\Collection<int, string>  $projectNames
-     * @param  \Illuminate\Support\Collection<int, string>  $siteNames
+     * @param  Collection<int, string>  $projectNames
+     * @param  Collection<int, string>  $siteNames
      */
     private function invitedAccessLabel(array $abilities, array $assignments, $projectNames, $siteNames): string
     {

@@ -11,7 +11,6 @@ use App\Models\User;
 use App\Models\UserInvitation;
 use App\Notifications\UserInvited;
 use App\Support\AccessCache;
-use App\Support\PermissionCatalogue;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -24,15 +23,16 @@ use Illuminate\Validation\ValidationException;
  * what they recorded stays under their name.
  *
  * What it refuses, whoever asks:
- * - giving a role with an ability the person giving it doesn't hold;
+ * - giving the Director role (one that grants everything), or changing or
+ *   switching off someone who holds it, unless you hold it yourself. Any
+ *   other role may be given by anyone who manages users, Administrators
+ *   included (D19);
  * - changing your own role, or switching yourself off;
  * - leaving the company with no active user in a role that grants everything;
  * - projects or sites of another company (they don't resolve here).
  */
 class UserService
 {
-    public function __construct(private PermissionRegistry $registry) {}
-
     /**
      * Invite someone by email. The link is sent at once, not queued, so the
      * token never sits in the jobs table.
@@ -185,24 +185,20 @@ class UserService
     }
 
     /**
-     * Nobody gives, or manages someone holding, more than they hold.
+     * Only a Director gives the Director role or manages a Director: a role
+     * that grants everything would otherwise let whoever manages users take
+     * the company over. Every other role is anyone's to give who manages
+     * users (D19).
      */
     private function assertCanGive(User $actor, ?Role $role): void
     {
-        if ($role === null) {
+        if ($role === null || ! $role->grants_everything || $actor->role?->grants_everything) {
             return;
         }
 
-        $held = $this->registry->permissionsFor($actor);
-        $needed = $role->grants_everything
-            ? PermissionCatalogue::names()
-            : $role->permissions()->pluck('name')->all();
-
-        if (array_diff($needed, $held) !== []) {
-            throw ValidationException::withMessages([
-                'role_id' => "The {$role->name} role can do things you can't, so only someone who holds all of it can give it or manage people in it.",
-            ]);
-        }
+        throw ValidationException::withMessages([
+            'role_id' => "Only someone who is a {$role->name} can give the {$role->name} role or manage people who hold it.",
+        ]);
     }
 
     private function assertNotLastWithEverything(User $user): void

@@ -70,40 +70,66 @@ test('nobody changes their own role or switches themselves off', function () {
     expect($this->director->refresh())->is_active->toBeTrue();
 });
 
-test('the last active Director can\'t be moved to another role', function () {
+test('one Director may move or switch off another, leaving at least one', function () {
     $other = memberOf($this->company, 'Director');
 
     $this->actingAs($other)
         ->put(route('users.update', $this->director), ['role_id' => roleNamed($this->company, 'Auditor')->id])
         ->assertSessionHasNoErrors();
 
-    $this->actingAs(User::factory()->withAbilities(PermissionCatalogue::names())->create(['company_id' => $this->company->id]))
+    // The one left can't remove themselves, so the company keeps a Director.
+    $this->actingAs($other)->post(route('users.deactivate', $other))->assertSessionHasErrors('user');
+    $this->actingAs($other)
         ->put(route('users.update', $other), ['role_id' => roleNamed($this->company, 'Auditor')->id])
-        ->assertSessionHasErrors('user');
-
-    expect($other->refresh()->role_id)->toBe(roleNamed($this->company, 'Director')->id);
-});
-
-test('a Director who is the only one left can\'t be switched off by someone else', function () {
-    $manager = User::factory()->withAbilities(PermissionCatalogue::names())->create(['company_id' => $this->company->id]);
-
-    $this->actingAs($manager)
-        ->post(route('users.deactivate', $this->director))
-        ->assertSessionHasErrors('user');
-
-    expect($this->director->refresh()->is_active)->toBeTrue();
-});
-
-test('nobody manages a person whose role can do more than they can', function () {
-    $admin = memberOf($this->company, 'Administrator');
-    $finance = memberOf($this->company, 'Finance Manager');
-
-    $this->actingAs($admin)->post(route('users.deactivate', $finance))->assertSessionHasErrors('role_id');
-    $this->actingAs($admin)
-        ->put(route('users.update', memberOf($this->company, 'Administrator')), ['role_id' => roleNamed($this->company, 'Finance Manager')->id])
         ->assertSessionHasErrors('role_id');
 
-    expect($finance->refresh()->is_active)->toBeTrue();
+    expect($other->refresh())->is_active->toBeTrue()
+        ->role_id->toBe(roleNamed($this->company, 'Director')->id);
+});
+
+test('holding every ability is not enough to manage a Director', function () {
+    $manager = User::factory()->withAbilities(PermissionCatalogue::names())->create(['company_id' => $this->company->id]);
+
+    $this->actingAs($manager)->post(route('users.deactivate', $this->director))->assertSessionHasErrors('role_id');
+    $this->actingAs($manager)
+        ->put(route('users.update', $this->director), ['role_id' => roleNamed($this->company, 'Auditor')->id])
+        ->assertSessionHasErrors('role_id');
+
+    expect($this->director->refresh())->is_active->toBeTrue()
+        ->role_id->toBe(roleNamed($this->company, 'Director')->id);
+});
+
+test('an Administrator gives and manages business roles, but not the Director role', function () {
+    $admin = memberOf($this->company, 'Administrator');
+    $finance = memberOf($this->company, 'Finance Manager');
+    $site = memberOf($this->company, 'Site Manager');
+
+    $this->actingAs($admin)->post(route('users.deactivate', $finance))->assertSessionHasNoErrors();
+    $this->actingAs($admin)
+        ->put(route('users.update', $site), ['role_id' => roleNamed($this->company, 'Finance Manager')->id])
+        ->assertSessionHasNoErrors();
+
+    $this->actingAs($admin)->post(route('users.deactivate', $this->director))->assertSessionHasErrors('role_id');
+    $this->actingAs($admin)
+        ->put(route('users.update', $site), ['role_id' => roleNamed($this->company, 'Director')->id])
+        ->assertSessionHasErrors('role_id');
+
+    expect($finance->refresh()->is_active)->toBeFalse()
+        ->and($site->refresh()->role_id)->toBe(roleNamed($this->company, 'Finance Manager')->id)
+        ->and($this->director->refresh()->is_active)->toBeTrue();
+});
+
+test('the invite and edit dialogs offer the Director role only to a Director', function () {
+    $this->actingAs(memberOf($this->company, 'Administrator'))
+        ->get(route('users.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('roleOptions', fn ($options) => collect($options)->pluck('label')->contains('Finance Manager')
+                && ! collect($options)->pluck('label')->contains('Director')));
+
+    $this->actingAs($this->director)
+        ->get(route('users.index'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('roleOptions', fn ($options) => collect($options)->pluck('label')->contains('Director')));
 });
 
 test('another company\'s people are not found', function () {

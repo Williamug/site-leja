@@ -113,20 +113,18 @@ test('an expired, cancelled or replaced link can\'t be used', function () {
     expect($invitation->refresh()->cancelled_at)->not->toBeNull();
 });
 
-test('nobody invites into a role that can do more than they can', function () {
-    $this->actingAs(memberOf($this->company, 'Administrator'))
-        ->post(route('invitations.store'), [
-            'name' => 'Moses Kizza',
-            'email' => 'moses@example.com',
-            'role_id' => roleNamed($this->company, 'Director')->id,
-        ])
+test('an Administrator invites into business roles, but only a Director invites a Director', function () {
+    $admin = memberOf($this->company, 'Administrator');
+
+    $this->actingAs($admin)
+        ->post(route('invitations.store'), ['name' => 'Peter Mukasa', 'email' => 'peter@example.com', 'role_id' => roleNamed($this->company, 'Finance Manager')->id])
+        ->assertSessionHasNoErrors();
+
+    $this->actingAs($admin)
+        ->post(route('invitations.store'), ['name' => 'Moses Kizza', 'email' => 'moses@example.com', 'role_id' => roleNamed($this->company, 'Director')->id])
         ->assertSessionHasErrors('role_id');
 
-    $this->actingAs(memberOf($this->company, 'Administrator'))
-        ->post(route('invitations.store'), ['name' => 'X', 'email' => 'x@example.com', 'role_id' => roleNamed($this->company, 'Finance Manager')->id])
-        ->assertSessionHasErrors('role_id');
-
-    expect(UserInvitation::query()->acrossAllCompanies()->exists())->toBeFalse();
+    expect(UserInvitation::query()->acrossAllCompanies()->pluck('email')->all())->toBe(['peter@example.com']);
 });
 
 test('an existing account or a waiting invitation can\'t be invited again', function () {

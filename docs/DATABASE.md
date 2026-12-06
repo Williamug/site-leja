@@ -59,7 +59,7 @@ At runtime, abilities are defined **from code** (`PermissionCatalogue::names()` 
 
 ### `user_invitations` (D19)
 `id`, `company_id`, `name`, `email`, `role_id` (restrict), `assignments` (json: `[{project_id, site_id}]`), `token_hash` (sha256 of the emailed token, unique), `expires_at` (7 days), `invited_by`, `sent_at`, `accepted_at`, `user_id` (the account it created), `cancelled_at`, timestamps. Index (`company_id`, `email`).
-Only the hash is stored. Resending replaces the token, so the old link stops working; accepting creates the user with the role and assignments, once. Cancelled, never deleted. `UserService` is the only writer, and refuses an invitation into a role with abilities the inviter doesn't hold.
+Only the hash is stored. Resending replaces the token, so the old link stops working; accepting creates the user with the role and assignments, once. Cancelled, never deleted. `UserService` is the only writer. Anyone with `users.invite` may invite into any active role except the Director's (`grants_everything`), which only a Director gives or manages (D19).
 
 **Catalogue (Phase 1).** The verbs are the business's own verbs, not CRUD:
 
