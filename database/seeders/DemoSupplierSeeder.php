@@ -61,7 +61,7 @@ class DemoSupplierSeeder extends Seeder
      *
      * Each row: [invoice number, description, project, category, days ago
      * invoiced, days until due (negative = overdue), amount]. Paid invoices
-     * arrive with payments (module 6).
+     * arrive with the Payments module.
      *
      * @var array<string, array<int, array{0: string, 1: string, 2: string, 3: string, 4: int, 5: int, 6: string}>>
      */

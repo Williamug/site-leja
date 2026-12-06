@@ -387,6 +387,43 @@ Each figure is one grouped query per table. The service gives back strings at sc
 
 ---
 
+## 7a. Ledger (D18) · *designed, not built*
+
+The double-entry books behind every money record (PRD §5.16). Built in module 10 (ledger foundations), read by the statements in module 17. Amounts are DECIMAL(18,2) in UGX.
+
+### `accounts`
+Seeded per company with the default chart in D18; Finance adds more.
+
+`id`, `company_id`, `code` (e.g. `1110`, unique per company), `name`, `type` (asset, liability, equity, income, expense), `group` (current assets, project costs, overheads …), `parent_id` (nullable), `control` (nullable: `payables`, `receivables`, `staff_advances`, `retention_receivable`, `retention_payable`, `wht_payable`, `wht_recoverable`, `vat_payable`, `vat_recoverable`), `is_system` (seeded, can't be switched off), `is_active`, timestamps. Unique (`company_id`, `code`).
+The normal balance comes from `type`, never stored. Only accounts without children take entries. An account with entries is switched off, never deleted. A control account takes entries only from its own records.
+
+### `cost_categories.account_id`
+New column: the project cost account each category posts to. Required once the ledger lands; seeded for the default categories.
+
+### `money_accounts`
+`id`, `company_id`, `account_id` (one ledger account each, unique), `kind` (bank, cash, mobile_money), `name`, `bank_name`, `account_number`, `site_id` (nullable: petty cash held at a site), `is_active`, timestamps.
+The balance is the ledger balance of `account_id`, never stored. An opening balance posts Dr money account / Cr opening balance equity.
+
+### `fiscal_years` and `accounting_periods`
+`fiscal_years`: `id`, `company_id`, `starts_on`, `ends_on`, `closed_at`, `closed_by`, `closing_entry_id`.
+`accounting_periods`: `id`, `company_id`, `fiscal_year_id`, `starts_on`, `ends_on`, `closed_at`, `closed_by`. Unique (`company_id`, `starts_on`).
+Every entry date must fall in an open period. The first year is opened from `companies.fiscal_year_start_month`.
+
+### `journal_entries`
+`id`, `company_id`, `reference` (`JE-2026-0001`, from `ReferenceGenerator`), `entry_date`, `accounting_period_id`, `description`, `source_type`, `source_id` (the payment, invoice, accountability line … that posted it; null for a manual journal), `kind` (automatic, manual, reversal, opening, closing), `reverses_id` (nullable), `status` (draft and posted for manual journals; automatic entries are posted at once), `prepared_by`, `posted_by`, `posted_at`, `created_at`. Index (`company_id`, `entry_date`), (`source_type`, `source_id`).
+Append-only once posted (the model refuses updates and deletes; corrections are reversals).
+
+### `journal_lines`
+`id`, `company_id`, `journal_entry_id`, `account_id`, `debit`, `credit` (one of them zero), `project_id`, `site_id`, `cost_category_id` (all nullable; required on project cost and revenue lines), `supplier_id`, `user_id` (the employee, on staff advance lines), `memo`. Index (`company_id`, `account_id`), (`company_id`, `project_id`, `account_id`).
+Append-only.
+
+### How it fits the rest
+- `PostingService::post(source, lines)` is the only writer. It checks the lines balance, the period is open and the accounts are postable, then saves the entry in the caller's transaction and checks the saved lines balance again.
+- Figures come from one reader, `LedgerPosition` (leja's `LedgerService`): balances, movements and lines per account, with the same filters for every statement, so the trial balance, income statement and balance sheet can't disagree.
+- `ledger:check` compares each control account with its subledger (`SupplierPosition` for payables, advances outstanding for staff advances, certificates less receipts for receivables) and each project's cost accounts with `ProjectPosition` actual.
+
+---
+
 ## 8. Cross-cutting tables
 
 ### `reference_sequences`

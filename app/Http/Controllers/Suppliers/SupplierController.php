@@ -26,7 +26,7 @@ use Inertia\Response;
  *
  * Purchases, balances, overdue amounts and the statement come from recorded
  * supplier invoices and credit notes (D17), worked out by SupplierPosition.
- * Payments arrive with module 6: until then "paid" shows as "—".
+ * Payments arrive with the Payments module: until then "paid" shows as "—".
  */
 class SupplierController extends Controller
 {
