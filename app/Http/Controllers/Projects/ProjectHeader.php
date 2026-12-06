@@ -43,6 +43,8 @@ class ProjectHeader
                 'edit' => $user->can('update', $project),
                 'assign' => $user->can('assign', $project),
                 'addSite' => $user->can('addSite', $project),
+                'viewBudget' => $user->can('viewBudget', $project),
+                'proposeBudget' => $user->can('proposeBudget', $project),
             ],
         ];
     }

@@ -128,6 +128,40 @@ class Project extends Model
     }
 
     /**
+     * @return HasMany<BudgetRevision, $this>
+     */
+    public function budgetRevisions(): HasMany
+    {
+        return $this->hasMany(BudgetRevision::class);
+    }
+
+    /**
+     * The original budget: the first approved revision (normally Rev 0).
+     */
+    public function originalBudget(): ?BudgetRevision
+    {
+        return $this->budgetRevisions()->approved()->orderBy('revision_number')->first();
+    }
+
+    /**
+     * The budget in force: the latest approved revision. Null until the
+     * original budget is approved.
+     */
+    public function budgetInForce(): ?BudgetRevision
+    {
+        return $this->budgetRevisions()->approved()->orderByDesc('revision_number')->first();
+    }
+
+    /**
+     * The number in the project's reference: "0012" for PRJ-0012. Budget
+     * revisions are numbered from it (REV-0012-01).
+     */
+    public function referenceNumber(): string
+    {
+        return str($this->reference)->afterLast('-')->toString();
+    }
+
+    /**
      * The completion date the project is now working to: the revised date
      * once an extension of time is granted, otherwise the contract date.
      */

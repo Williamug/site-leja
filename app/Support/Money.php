@@ -163,6 +163,8 @@ final class Money
     /**
      * The amount as a decimal string rounded to $scale: the form a DECIMAL
      * column stores without a float ever intervening.
+     *
+     * @return numeric-string
      */
     public function toDecimal(int $scale = self::STORAGE_SCALE): string
     {
@@ -213,6 +215,26 @@ final class Money
             'formatted' => $this->format(),
             'negative' => $this->round()->isNegative(),
         ];
+    }
+
+    /**
+     * A change in the Inertia prop shape, formatted with its sign
+     * (formatChange): "+65,000,000", "(65,000,000)" or "0".
+     *
+     * @return array{amount: string, formatted: string, negative: bool}
+     */
+    public function toChangeDisplay(): array
+    {
+        return [...$this->toDisplay(), 'formatted' => $this->formatChange()];
+    }
+
+    /**
+     * The amount as typed into an AmountInput: the stored decimal without
+     * trailing zeros, "290000000" or "1250.5".
+     */
+    public function toInput(): string
+    {
+        return rtrim(rtrim($this->toDecimal(), '0'), '.');
     }
 
     public function __toString(): string

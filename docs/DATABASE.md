@@ -200,7 +200,15 @@ Index (`company_id`, `expires_on`) for the expiry worklist. Never deleted: a ret
 ### `budget_revision_site_allocations`
 `id`, `budget_revision_id`, `site_id`, `amount` decimal(18,2). Unique (`budget_revision_id`, `site_id`).
 
-**Each revision is a full snapshot, not a delta.** Original budget = revision 0. Revised budget = the highest approved revision. History is the list of revisions, and nothing is ever overwritten. Site allocations belong to the revision, so changing them also carries an author, reason and approver, and the check "allocations ≤ total" (D5) runs against figures from the same revision. Only one revision per project can be in draft or submitted at a time.
+**Each revision is a full snapshot, not a delta.** Original budget = the first approved revision (normally revision 0; if revision 0 is rejected, the next approved one). Revised budget = the highest approved revision. History is the list of revisions, and nothing is ever overwritten. Site allocations belong to the revision, so changing them also carries an author, reason and approver, and the check "allocations ≤ total" (D5) runs against figures from the same revision. Only one revision per project can be in draft or submitted at a time.
+
+**As built (`BudgetService`):**
+- A new draft copies the lines and site allocations of the budget in force. Lines and allocations of zero are not stored.
+- `revision_number` is the project's highest number + 1, taken under a lock on the project row, which also enforces the one-in-progress rule. A rejected revision keeps its number, so references stay gapless. The reference is built from it (`REV-0012-02`); it does not use `reference_sequences`.
+- The reason is entered when the draft is submitted. It is optional for the original budget and required for every later revision.
+- Nobody decides a revision they proposed (the same separation of duties as requests). Approving or rejecting re-reads the revision under a row lock, so it cannot be decided twice.
+- `budget_revision_lines` and `budget_revision_site_allocations` carry no `company_id`; they are reached only through their revision. Neither is ever edited once the revision leaves draft.
+- Until the expense register and the request and advance modules exist, `ProjectPosition` returns actual and committed as null ("not tracked yet", shown as "—"), not zero.
 
 ---
 
@@ -375,7 +383,7 @@ Each figure is one grouped query per table. The service gives back strings at sc
 ## 8. Cross-cutting tables
 
 ### `reference_sequences`
-`company_id`, `key` (`FR-2026`, `PAY-2026`, `PRJ`, `REV-0012`), `last_number` int. PK (`company_id`, `key`).
+`company_id`, `key` (`FR-2026`, `PAY-2026`, `PRJ`), `last_number` int. PK (`company_id`, `key`).
 `ReferenceGenerator::next()` locks the single counter row (`lockForUpdate`, inside the caller's transaction) and increments it. This changes leja's `DocumentNumberGenerator`, which scans the existing rows for the highest number. A counter row is cheaper, still works when no rows exist yet, and can't hand out the same number twice under concurrency. References are assigned when a record is **created**, drafts included. Drafts are cancelled, never deleted, so there are no gaps for an auditor to question.
 
 ### `attachments`

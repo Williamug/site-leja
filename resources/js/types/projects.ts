@@ -24,7 +24,13 @@ export type ProjectHeaderData = {
     project_manager: string | null;
     sites_count: number;
     guarantees_needing_attention: number;
-    can: { edit: boolean; assign: boolean; addSite: boolean };
+    can: {
+        edit: boolean;
+        assign: boolean;
+        addSite: boolean;
+        viewBudget: boolean;
+        proposeBudget: boolean;
+    };
 };
 
 /** An active person in the company, for manager and assignment pickers. */

@@ -4,7 +4,8 @@ import type { MoneyValue } from '@/types';
 
 export type StatementFigure = {
     label: string;
-    value: MoneyValue;
+    /** Null shows "—": a figure not tracked yet. */
+    value: MoneyValue | null;
     note?: string;
 };
 

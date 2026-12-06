@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Budgets\BudgetController;
+use App\Http\Controllers\Budgets\BudgetRevisionController;
 use App\Http\Controllers\DesignSystemController;
 use App\Http\Controllers\Projects\ProjectAssignmentController;
 use App\Http\Controllers\Projects\ProjectContractController;
@@ -26,6 +28,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('projects/{project}/guarantees', [ProjectGuaranteeController::class, 'store'])->name('projects.guarantees.store');
         Route::put('projects/{project}/guarantees/{guarantee}', [ProjectGuaranteeController::class, 'update'])->name('projects.guarantees.update');
         Route::delete('projects/{project}/assignments/{assignment}', [ProjectAssignmentController::class, 'destroy'])->name('projects.assignments.destroy');
+
+        Route::get('projects/{project}/budget', [BudgetController::class, 'show'])->name('projects.budget');
+        Route::post('projects/{project}/budget/revisions', [BudgetRevisionController::class, 'store'])->name('projects.budget.revisions.store');
+        Route::get('projects/{project}/budget/revisions/{budgetRevision}/edit', [BudgetRevisionController::class, 'edit'])->name('projects.budget.revisions.edit');
+        Route::put('projects/{project}/budget/revisions/{budgetRevision}', [BudgetRevisionController::class, 'update'])->name('projects.budget.revisions.update');
+        Route::post('projects/{project}/budget/revisions/{budgetRevision}/submit', [BudgetRevisionController::class, 'submit'])->name('projects.budget.revisions.submit');
+        Route::post('projects/{project}/budget/revisions/{budgetRevision}/approve', [BudgetRevisionController::class, 'approve'])->name('projects.budget.revisions.approve');
+        Route::post('projects/{project}/budget/revisions/{budgetRevision}/reject', [BudgetRevisionController::class, 'reject'])->name('projects.budget.revisions.reject');
     });
 
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
