@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             DemoCompanySeeder::class,
             DemoApprovalRuleSeeder::class,
             DemoProjectSeeder::class,
+            DemoAccessSeeder::class,
             DemoSupplierSeeder::class,
         ]);
     }

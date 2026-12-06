@@ -3,7 +3,9 @@
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
-use App\Services\Access\RoleProvisioningService;
+use App\Services\Access\PermissionRegistry;
+use App\Support\AccessCache;
+use App\Support\PermissionCatalogue;
 use Illuminate\Support\Facades\Gate;
 
 test('grants the abilities held by the user\'s role', function () {
@@ -80,13 +82,19 @@ test('deactivating a user applies immediately', function () {
     expect(Gate::forUser($user->fresh())->allows('payments.record'))->toBeFalse();
 });
 
-test('reprovisioning system roles applies immediately', function () {
+test('a change to a role\'s abilities applies on the next check once the cache is bumped', function () {
     $user = User::factory()->withSystemRole('Site Manager')->create();
-    $user->role->permissions()->sync(Permission::query()->where('name', 'payments.record')->pluck('id'));
+    expect(Gate::forUser($user)->allows('payments.record'))->toBeFalse();
+
+    $user->role->permissions()->attach(Permission::query()->where('name', 'payments.record')->sole());
+    AccessCache::bump($user->company_id);
 
     expect(Gate::forUser($user)->allows('payments.record'))->toBeTrue();
+});
 
-    app(RoleProvisioningService::class)->provisionSystemRoles($user->company);
+test('a role that grants everything holds abilities it was never given', function () {
+    $role = Role::factory()->create(['grants_everything' => true]);
+    $user = User::factory()->create(['company_id' => $role->company_id, 'role_id' => $role->id]);
 
-    expect(Gate::forUser($user)->allows('payments.record'))->toBeFalse();
+    expect(app(PermissionRegistry::class)->permissionsFor($user))->toBe(PermissionCatalogue::names());
 });

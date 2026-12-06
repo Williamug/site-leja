@@ -25,7 +25,7 @@ class ProjectSiteController extends Controller
      */
     public function index(Request $request, Project $project): Response
     {
-        Gate::authorize('view', $project);
+        Gate::authorize('viewSites', $project);
 
         $user = $request->user();
 

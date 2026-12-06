@@ -4,6 +4,7 @@ namespace App\Services\Access;
 
 use App\Models\User;
 use App\Support\AccessCache;
+use App\Support\PermissionCatalogue;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -15,6 +16,8 @@ use Illuminate\Support\Facades\DB;
  * 2. Otherwise the answer is the permission set of the active role they hold
  *    in their own company. No role means no abilities: failing closed is the
  *    only safe direction.
+ * 3. A role that grants everything (the Director) holds every ability in the
+ *    catalogue, including ones added after it was created (D19).
  *
  * There is no bypass, platform administrators included. A system administrator
  * is not a business approver (PRD §4.8); platform abilities, when they exist,
@@ -64,7 +67,11 @@ class PermissionRegistry
                 ->leftJoin('permission_role', 'permission_role.role_id', '=', 'roles.id')
                 ->leftJoin('permissions', 'permissions.id', '=', 'permission_role.permission_id')
                 ->where('users.id', $user->id)
-                ->get(['roles.name as role_name', 'permissions.name as permission_name']);
+                ->get(['roles.name as role_name', 'roles.grants_everything', 'permissions.name as permission_name']);
+
+            if ((bool) $rows->first()?->grants_everything) {
+                return ['role' => $rows->first()->role_name, 'permissions' => PermissionCatalogue::names()];
+            }
 
             return [
                 'role' => $rows->first()?->role_name,

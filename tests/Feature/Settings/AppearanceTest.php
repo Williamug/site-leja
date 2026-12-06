@@ -11,7 +11,7 @@ test('the appearance settings page renders', function () {
 });
 
 test('a saved dark preference is applied before the page loads', function () {
-    $this->actingAs(User::factory()->create())
+    $this->actingAs(User::factory()->withAbilities(['dashboard.view'])->create())
         ->withUnencryptedCookie('appearance', 'dark')
         ->get(route('dashboard'))
         ->assertSee('class="dark"', escape: false);

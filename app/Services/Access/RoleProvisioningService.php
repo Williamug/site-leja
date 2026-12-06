@@ -12,9 +12,10 @@ use Illuminate\Support\Facades\DB;
 /**
  * Writes the catalogue's abilities and system roles into the database.
  *
- * Idempotent: safe to run on every deploy and for every company. System roles
- * are brought back in line with the catalogue each time; roles a company
- * creates for itself are never touched.
+ * Idempotent: safe to run on every deploy and for every company. A missing
+ * system role is created with its catalogue abilities; an existing one is
+ * left as the company edited it (D19: roles are the company's to change).
+ * The Director needs no refresh: it grants everything by its flag.
  */
 class RoleProvisioningService
 {
@@ -44,7 +45,7 @@ class RoleProvisioningService
     }
 
     /**
-     * Create or refresh a company's system roles.
+     * Create any of the company's system roles that don't exist yet.
      */
     public function provisionSystemRoles(Company $company): void
     {
@@ -54,10 +55,19 @@ class RoleProvisioningService
             $permissionIds = Permission::query()->pluck('id', 'name');
 
             foreach (PermissionCatalogue::systemRoles() as $name => $definition) {
-                $role = Role::query()->acrossAllCompanies()->updateOrCreate(
+                $role = Role::query()->acrossAllCompanies()->firstOrCreate(
                     ['company_id' => $company->id, 'name' => $name],
-                    ['description' => $definition['description'], 'is_system' => true, 'is_active' => true],
+                    [
+                        'description' => $definition['description'],
+                        'is_system' => true,
+                        'grants_everything' => $definition['grants_everything'] ?? false,
+                        'is_active' => true,
+                    ],
                 );
+
+                if (! $role->wasRecentlyCreated) {
+                    continue;
+                }
 
                 $role->permissions()->sync(
                     collect($definition['abilities'])->map(fn (string $ability) => $permissionIds[$ability])->all()

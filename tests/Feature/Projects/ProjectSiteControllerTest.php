@@ -102,7 +102,7 @@ test('a site code is unique within its project only', function () {
 });
 
 test('the sites tab lists sites and assigned people', function () {
-    $manager = User::factory()->withAbilities(['projects.view', 'projects.assign'])->create();
+    $manager = User::factory()->withAbilities(['projects.view', 'sites.view', 'projects.assign'])->create();
     $project = Project::factory()->managedBy($manager)->create();
     $site = Site::factory()->create(['project_id' => $project->id, 'code' => 'B1']);
     ProjectAssignment::factory()->create(['project_id' => $project->id, 'site_id' => $site->id]);
@@ -115,4 +115,11 @@ test('the sites tab lists sites and assigned people', function () {
             ->has('sites', 1)
             ->where('assignments.0.scope', $site->label())
             ->where('project.can.assign', true));
+});
+
+test('the sites tab needs sites.view', function () {
+    $manager = User::factory()->withAbilities(['projects.view'])->create();
+    $project = Project::factory()->managedBy($manager)->create();
+
+    $this->actingAs($manager)->get(route('projects.sites.index', $project))->assertForbidden();
 });

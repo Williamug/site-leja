@@ -7,6 +7,7 @@ import ProjectSiteController from '@/actions/App/Http/Controllers/Projects/Proje
 import Money from '@/components/Money.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
+import { usePermissions } from '@/composables/usePermissions';
 import type { ProjectHeaderData, TabItem } from '@/types';
 
 /**
@@ -22,6 +23,8 @@ const { project, current } = defineProps<{
 }>();
 
 const comingWith = (module: string) => `Available with the ${module} module`;
+
+const { can } = usePermissions();
 
 const tabs = computed<TabItem[]>(() => [
     {
@@ -62,11 +65,15 @@ const tabs = computed<TabItem[]>(() => [
         disabled: true,
         hint: comingWith('Payments'),
     },
-    {
-        title: 'Sites',
-        href: ProjectSiteController.index.url(project.id),
-        current: current === 'sites',
-    },
+    ...(can('sites.view')
+        ? [
+              {
+                  title: 'Sites',
+                  href: ProjectSiteController.index.url(project.id),
+                  current: current === 'sites',
+              },
+          ]
+        : []),
     {
         title: 'Contract',
         href: ProjectContractController.url(project.id),

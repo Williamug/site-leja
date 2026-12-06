@@ -45,16 +45,21 @@ Companies are created by a platform administrator only (D7).
 
 ### `users` (alters the starter table)
 Adds: `company_id` FK null (null only for platform admins; `restrictOnDelete`), `role_id` FK null, `phone`, `job_title`, `is_active` bool default true, `is_platform_admin` bool default false.
+**As built (module 5):** also `last_active_at` (written straight to the table at most once a minute, so it stays out of the audit trail), and `role_id` restricts deletes: deleting a role someone holds would silently strip their access. A switched-off user is refused at sign-in and signed out on their next click (`EnsureUserIsActive`).
 Each user belongs to exactly one company (D7), so this is a column, not leja's `business_user` pivot. `User` does not use `BelongsToCompany`, because the auth guard loads the user before a company is known and `CompanyContext` reads that user. Company user lists use `User::inCompany()`. If multi-company users arrive later, `company_id` and `role_id` move into a pivot and `CompanyContext` resolves from it, which is the leja shape.
 
 ### `permissions` · `roles` · `permission_role`
 These follow leja exactly, with no `spatie/laravel-permission`:
 
 - `permissions`: `name` unique (`requests.approve`), `module`, `verb`, `description`. Seeded from `PermissionCatalogue`.
-- `roles`: `company_id`, `name` (unique per company), `description`, `is_system`, `is_active`.
+- `roles`: `company_id`, `name` (unique per company), `description`, `is_system`, `grants_everything`, `is_active`. `grants_everything` marks the Director: `PermissionRegistry` gives it every catalogue ability, including ones added later, and `RoleService` refuses to edit it. Provisioning creates missing system roles and never reverts a company's edits to them (D19).
 - `permission_role`: PK (`role_id`, `permission_id`).
 
 At runtime, abilities are defined **from code** (`PermissionCatalogue::names()` → `Gate::define`). The database only records who holds what. That means no query when the app boots, migrations and tests work on an empty database, and a `RoutePermissionCoverageTest` catches routes guarded by an ability nobody declared. `PermissionRegistry` resolves user → role → permissions with one query, cached per company by `AccessCache`, which invalidates by bumping a version number. Deactivated users get no abilities. There is no `Gate::before` bypass at all: platform admins belong to no company, hold no business abilities (PRD §4.8), and tenant queries return nothing for them. Platform abilities will be separate gates.
+
+### `user_invitations` (D19)
+`id`, `company_id`, `name`, `email`, `role_id` (restrict), `assignments` (json: `[{project_id, site_id}]`), `token_hash` (sha256 of the emailed token, unique), `expires_at` (7 days), `invited_by`, `sent_at`, `accepted_at`, `user_id` (the account it created), `cancelled_at`, timestamps. Index (`company_id`, `email`).
+Only the hash is stored. Resending replaces the token, so the old link stops working; accepting creates the user with the role and assignments, once. Cancelled, never deleted. `UserService` is the only writer, and refuses an invitation into a role with abilities the inviter doesn't hold.
 
 **Catalogue (Phase 1).** The verbs are the business's own verbs, not CRUD:
 

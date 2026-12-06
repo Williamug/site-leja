@@ -57,7 +57,11 @@ class RoleFactory extends Factory
     public function system(string $name): static
     {
         return $this
-            ->state(fn (array $attributes) => ['name' => $name, 'is_system' => true])
+            ->state(fn (array $attributes) => [
+                'name' => $name,
+                'is_system' => true,
+                'grants_everything' => PermissionCatalogue::systemRoles()[$name]['grants_everything'] ?? false,
+            ])
             ->withAbilities(PermissionCatalogue::systemRoles()[$name]['abilities']);
     }
 }

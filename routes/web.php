@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Access\AcceptInvitationController;
+use App\Http\Controllers\Access\RoleController;
+use App\Http\Controllers\Access\UserController;
+use App\Http\Controllers\Access\UserInvitationController;
 use App\Http\Controllers\Budgets\BudgetController;
 use App\Http\Controllers\Budgets\BudgetRevisionController;
 use App\Http\Controllers\DesignSystemController;
@@ -17,8 +21,12 @@ use Illuminate\Support\Facades\Route;
 // SiteLedger has no public landing page: guests are sent on to sign in.
 Route::redirect('/', '/dashboard')->name('home');
 
+// The link in an invitation email (D19). Open to guests: the token is the key.
+Route::get('invitations/{token}', [AcceptInvitationController::class, 'show'])->name('invitations.show');
+Route::post('invitations/{token}', [AcceptInvitationController::class, 'store'])->middleware('throttle:10,1')->name('invitations.accept');
+
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+    Route::inertia('dashboard', 'Dashboard')->middleware('can:dashboard.view')->name('dashboard');
 
     Route::resource('projects', ProjectController::class)->except('destroy');
 
@@ -51,6 +59,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
     Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');
     Route::put('company/cost-categories/{costCategory}', [CostCategoryController::class, 'update'])->name('cost-categories.update');
+
+    Route::get('company/users', [UserController::class, 'index'])->name('users.index');
+    Route::put('company/users/{member}', [UserController::class, 'update'])->name('users.update');
+    Route::post('company/users/{member}/deactivate', [UserController::class, 'deactivate'])->name('users.deactivate');
+    Route::post('company/users/{member}/reactivate', [UserController::class, 'reactivate'])->name('users.reactivate');
+    Route::post('company/invitations', [UserInvitationController::class, 'store'])->name('invitations.store');
+    Route::post('company/invitations/{invitation}/resend', [UserInvitationController::class, 'resend'])->name('invitations.resend');
+    Route::delete('company/invitations/{invitation}', [UserInvitationController::class, 'destroy'])->name('invitations.destroy');
+    Route::get('company/roles/create', [RoleController::class, 'create'])->name('roles.create');
+    Route::post('company/roles', [RoleController::class, 'store'])->name('roles.store');
+    Route::get('company/roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit');
+    Route::put('company/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
+    Route::delete('company/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
 });
 
 if (app()->environment('local')) {

@@ -35,6 +35,7 @@ use Williamug\Audited\Traits\Auditable;
  * @property string|null $job_title
  * @property bool $is_active
  * @property bool $is_platform_admin
+ * @property Carbon|null $last_active_at
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $two_factor_secret
@@ -94,6 +95,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
             'is_active' => 'boolean',
             'is_platform_admin' => 'boolean',
+            'last_active_at' => 'datetime',
         ];
     }
 
