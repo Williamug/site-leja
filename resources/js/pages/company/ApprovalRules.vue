@@ -27,6 +27,8 @@ const props = defineProps<{
         overdue_advance_policy: string;
     };
     stages: Option[];
+    /** Roles that hold budgets.approve. */
+    budgetApproverRoles: string[];
     overduePolicies: Option[];
     lastChanged: { on: string | null; by: string | null } | null;
     history: {
@@ -365,22 +367,38 @@ function discard(): void {
             <Panel title="Budgets" padded>
                 <div class="flex flex-col gap-5">
                     <div class="grid gap-1.5">
-                        <Label for="budget-approver"
-                            >Original budgets and every revision are approved
-                            by</Label
+                        <p class="font-semibold text-ink">
+                            Original budgets and every revision are approved by
+                        </p>
+                        <p class="text-ink">
+                            Anyone whose role includes
+                            <b class="font-semibold">Approve budgets</b> and who
+                            can see the project.
+                        </p>
+                        <div
+                            v-if="budgetApproverRoles.length"
+                            class="flex flex-wrap items-center gap-1.5"
                         >
-                        <SearchableSelect
-                            id="budget-approver"
-                            :model-value="'director'"
-                            :options="[
-                                { value: 'director', label: 'Director' },
-                            ]"
-                            disabled
-                            class="w-56"
-                        />
+                            <span class="text-small text-ink-2"
+                                >Roles with it now:</span
+                            >
+                            <StatusLabel
+                                v-for="role in budgetApproverRoles"
+                                :key="role"
+                                tone="ink"
+                                hollow
+                                >{{ role }}</StatusLabel
+                            >
+                        </div>
+                        <p v-else class="text-small text-status-red">
+                            No role holds Approve budgets, so no budget can be
+                            approved.
+                        </p>
                         <p class="text-small text-ink-2">
-                            Budgets are never overwritten. Each revision keeps
-                            its author, reason and approval.
+                            Who holds it is set on each role in Users & roles.
+                            Nobody approves a budget they proposed. Budgets are
+                            never overwritten: each revision keeps its author,
+                            reason and approval.
                         </p>
                     </div>
                     <div class="grid gap-1.5">

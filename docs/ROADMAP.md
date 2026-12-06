@@ -32,7 +32,7 @@ Phase 1 (the MVP, PRD §11) is complete after module 12. Module 13 is the agreed
 ## Phase 1 modules
 
 ### 2. Budgets and revisions · done
-Revisions as full snapshots, Project Manager proposes, Director approves or rejects, site allocations within the budget (D5). Budget tab and budget figures on the project Overview.
+Revisions as full snapshots, Project Manager proposes, anyone holding `budgets.approve` approves or rejects, site allocations within the budget (D5). Budget tab and budget figures on the project Overview.
 **Done when:** PRD Scenario 5 holds for budgets (original, revised and history visible; nothing overwritten).
 
 ### 3. Suppliers · done
@@ -88,6 +88,4 @@ Client certificates and receipts, variations, and progress updates, as designed 
 
 ## Open questions
 
-- **New Project form:** should it include the design's original budget by category and submit it as Rev 0, or stay as it is with the budget entered on the Budget tab?
 - **Supplier invoices and the expense register (D17):** when an invoice is recorded, is it a project cost straight away (accrual), or only when paid? Decide with module 6.
-- **Budget approver:** fixed to the Director for now; `ApprovalRules` shows it as a setting (module 4).

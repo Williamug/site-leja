@@ -10,6 +10,7 @@ use App\Models\CostCategory;
 use App\Models\Project;
 use App\Models\Site;
 use App\Models\User;
+use App\Services\Access\AbilityHolders;
 use App\Services\Reporting\ProjectPosition;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Collection;
@@ -29,7 +30,7 @@ use Inertia\Response;
  */
 class BudgetController extends Controller
 {
-    public function __construct(private ProjectPosition $position) {}
+    public function __construct(private ProjectPosition $position, private AbilityHolders $holders) {}
 
     public function show(Request $request, Project $project): Response
     {
@@ -230,11 +231,28 @@ class BudgetController extends Controller
             'allocations_changed' => $allocationsChanged,
             'net_change' => Money::of($pending->total_amount)->minus($inForceTotal)->toChangeDisplay(),
             'total' => Money::of($pending->total_amount)->toDisplay(),
+            'approvers' => $this->approvers($pending),
             'can' => [
                 'edit' => $user->can('update', $pending),
                 'decide' => $user->can('decide', $pending),
             ],
         ];
+    }
+
+    /**
+     * Who could decide the revision: anyone holding budgets.approve who can
+     * see the project, except the person who proposed it (BudgetRevisionPolicy).
+     *
+     * @return array<int, string>
+     */
+    private function approvers(BudgetRevision $pending): array
+    {
+        return $this->holders->users('budgets.approve')
+            ->reject(fn (User $approver) => $approver->id === $pending->proposed_by)
+            ->filter(fn (User $approver) => $pending->project->isVisibleTo($approver))
+            ->pluck('name')
+            ->values()
+            ->all();
     }
 
     /**

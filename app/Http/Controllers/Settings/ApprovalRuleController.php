@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\UpdateApprovalRulesRequest;
 use App\Models\ApprovalRule;
 use App\Models\AuditLog;
+use App\Services\Access\AbilityHolders;
 use App\Services\Approvals\ApprovalRuleService;
 use App\Support\Money;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,7 @@ use Inertia\Response;
  */
 class ApprovalRuleController extends Controller
 {
-    public function __construct(private ApprovalRuleService $rules) {}
+    public function __construct(private ApprovalRuleService $rules, private AbilityHolders $holders) {}
 
     public function edit(Request $request): Response
     {
@@ -50,6 +51,7 @@ class ApprovalRuleController extends Controller
                 'overdue_advance_policy' => $company->overdue_advance_policy->value,
             ],
             'stages' => ApprovalStage::options(),
+            'budgetApproverRoles' => $this->holders->roles('budgets.approve')->pluck('name')->values(),
             'overduePolicies' => array_map(fn (OverdueAdvancePolicy $policy): array => ['value' => $policy->value, 'label' => $policy->label()], OverdueAdvancePolicy::cases()),
             'lastChanged' => $latest === null ? null : [
                 'on' => $latest->created_at->format('d M Y'),

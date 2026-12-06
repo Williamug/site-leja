@@ -93,8 +93,8 @@ const title = computed(() =>
                 <template v-else>
                     This draft started as a copy of
                     {{ revision.in_force_name }}, the budget in force. Change
-                    the amounts that need revising. Nothing changes until a
-                    Director approves it.
+                    the amounts that need revising. Nothing changes until it is
+                    approved.
                 </template>
             </p>
 
