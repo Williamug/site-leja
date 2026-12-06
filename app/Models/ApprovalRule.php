@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ApprovalStage;
+use App\Models\Attributes\AuditedElsewhere;
 use App\Models\Concerns\BelongsToCompany;
 use Database\Factories\ApprovalRuleFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -24,6 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
+#[AuditedElsewhere('ApprovalRuleService records each change to the bands and steps as one entry, with before and after values.')]
 #[Fillable(['min_amount', 'max_amount'])]
 class ApprovalRule extends Model
 {

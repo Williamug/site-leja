@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -20,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
+#[AuditedElsewhere('A copy of PermissionCatalogue, kept in step by provisioning; the catalogue lives in code and its history in git.')]
 #[Fillable(['name', 'module', 'verb', 'description'])]
 class Permission extends Model
 {

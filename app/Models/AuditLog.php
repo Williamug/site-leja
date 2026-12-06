@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Scopes\CompanyContext;
 use Illuminate\Database\Eloquent\Model;
@@ -24,13 +25,23 @@ use Williamug\Audited\Models\AuditLog as BaseAuditLog;
  *
  * @property int $id
  * @property int|null $company_id
+ * @property int|null $user_id
  * @property string|null $user_name
+ * @property string|null $user_level
+ * @property string $platform
+ * @property string $action
+ * @property string $module
+ * @property string|null $ip_address
+ * @property string|null $user_agent
+ * @property string|null $subject_type
+ * @property int|null $subject_id
  * @property string $description
  * @property array<string, mixed>|null $old_values
  * @property array<string, mixed>|null $new_values
  * @property array<string, mixed>|null $tags
  * @property Carbon $created_at
  */
+#[AuditedElsewhere('It is the audit trail.')]
 class AuditLog extends BaseAuditLog
 {
     use BelongsToCompany;

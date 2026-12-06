@@ -19,8 +19,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 4 | Approval rules | Done |
 | 5 | User management: users, roles and permissions | Done |
 | 6 | Company settings | Done |
-| 7 | Audit trail | Next |
-| 8 | Notifications and attachments | Planned |
+| 7 | Audit trail | Done |
+| 8 | Notifications and attachments | Next |
 | 9 | Financial requests and approvals | Planned |
 | 10 | Ledger foundations: chart of accounts, money accounts, periods, posting (D18) | Planned |
 | 11 | Payments | Planned |
@@ -78,16 +78,17 @@ The `CompanySettings` design, with its sections in a sidebar (D20): **Company & 
 
 **Done when:** a new company can be set up from the screens alone.
 
-### 7. Audit trail · next
+### 7. Audit trail · done
 Every model is audited from the day it is created (D19):
-- A coverage test fails when a model has neither the `Auditable` trait nor a documented reason. Append-only records that write their own `AuditTrail` entry are the documented case.
-- The model stub is published with `BelongsToCompany` and `Auditable`, so `make:model` starts audited and scoped.
-- The models built so far that lack it get it, or a reason.
+- `AuditableCoverageTest` fails when a model has neither the `Auditable` trait nor `#[AuditedElsewhere(reason)]`. The models without the trait carry their reason: append-only records whose services write their own entry (budget revisions with their lines and allocations, supplier invoices and credit notes, approval rules and steps), the `Permission` mirror of the catalogue, and the log itself.
+- `stubs/model.stub` is published with `BelongsToCompany` and `Auditable`, so `make:model` starts scoped and audited.
+- Each entry keeps the person's role at the time.
 
-The `AuditTrail` screen: filters by user, action, record type, project and date; an entry's before and after values, reason and device; CSV export; read-only. Sensitive fields (passwords, tokens, supplier bank details) never reach the log. Entries are kept at least five years.
+The `AuditTrail` screen (`/audit`, **Audit** in the header, `audit.view`): filters by date, user, action, record type, project and reference search, with Reset; an entry in full with its before and after values, reason, device and IP; CSV export of the filtered entries; read-only, and people who can only look are told so. Times follow the company's time zone. Sensitive fields (passwords, tokens, supplier bank details, invitation tokens) never reach the log, and entries are never pruned.
+
 **Done when:** PRD Scenario 7 can be checked from the screen, and a new model without auditing fails the build.
 
-### 8. Notifications and attachments
+### 8. Notifications and attachments · next
 In-app and email notifications with each person's preferences over the company defaults (design: `Notifications`), and the scheduler that sends reminders. The attachments service (`DATABASE.md` §8): private disk, downloads checked against the parent record's policy, a warning when the same file is attached twice.
 **Why now:** requests notify their approvers and carry quotations; accountability carries receipts.
 **Done when:** an event reaches in-app and email as each person's preferences say, and an attachment opens only for people allowed to see its record.

@@ -4,6 +4,7 @@ use App\Http\Controllers\Access\AcceptInvitationController;
 use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Access\UserInvitationController;
+use App\Http\Controllers\Audit\AuditTrailController;
 use App\Http\Controllers\Budgets\BudgetController;
 use App\Http\Controllers\Budgets\BudgetRevisionController;
 use App\Http\Controllers\DesignSystemController;
@@ -68,6 +69,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
     Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');
     Route::put('company/cost-categories/{costCategory}', [CostCategoryController::class, 'update'])->name('cost-categories.update');
+
+    // Audit (D19, design: AuditTrail). Read-only.
+    Route::get('audit', [AuditTrailController::class, 'index'])->name('audit.index');
+    Route::get('audit/export', [AuditTrailController::class, 'export'])->name('audit.export');
 
     // User management (D19): Users, and Roles & permissions.
     Route::get('users', [UserController::class, 'index'])->name('users.index');
