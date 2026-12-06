@@ -14,8 +14,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 |---|---|---|
 | 0 | Foundations: tenancy, permissions, money, audit trail, references, design system, app shell | Done |
 | 1 | Projects, sites, assignments, cost categories, contract terms and guarantees (D16 A) | Done |
-| 2 | Budgets and revisions | In review |
-| 3 | Suppliers | Built, awaiting review |
+| 2 | Budgets and revisions | Done |
+| 3 | Suppliers, supplier invoices and credit notes | Done |
 | 4 | Approval rules | Next |
 | 5 | Financial requests and approvals | Planned |
 | 6 | Payments | Planned |
@@ -31,11 +31,11 @@ Phase 1 (the MVP, PRD §11) is complete after module 12. Module 13 is the agreed
 
 ## Phase 1 modules
 
-### 2. Budgets and revisions · in review
+### 2. Budgets and revisions · done
 Revisions as full snapshots, Project Manager proposes, Director approves or rejects, site allocations within the budget (D5). Budget tab and budget figures on the project Overview.
 **Done when:** PRD Scenario 5 holds for budgets (original, revised and history visible; nothing overwritten).
 
-### 3. Suppliers · built, awaiting review
+### 3. Suppliers · done
 Supplier register and profile (designs: `Suppliers`, `SupplierProfile`). Details, category, TIN, contact, payment details visible only with `suppliers.view-bank-details`, switched off rather than deleted.
 Supplier invoices and credit notes were brought forward from Phase 2 (D17): balances owed, overdue, due soon, the statement of account, open invoices and the Invoices tab are real. Payments against invoices arrive with module 6.
 **Why now:** a request paid directly to a supplier (D2) needs a supplier to pick.
