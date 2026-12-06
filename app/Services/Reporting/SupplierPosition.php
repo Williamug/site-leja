@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
  * The supplier list, the profile and, later, the dashboards read from here.
  *
  * Owed on an invoice = amount − credit notes against it − payments against
- * it. Payments arrive with module 6; until then nothing is paid, and the
+ * it. Payments arrive with the Payments module; until then nothing is paid, and the
  * pages show "paid" as not tracked rather than as zero.
  */
 class SupplierPosition

@@ -208,6 +208,8 @@ The application will be organized around the following modules.
 
 15. System Administration
 
+16. Accounting and Financial Statements
+
  
 
 Each module must work together through clearly defined business workflows.
@@ -287,6 +289,12 @@ Monitor project expenditure.
 Generate financial reports.
 
 Reconcile financial records.
+
+Maintain the chart of accounts and money accounts (bank, cash, mobile money).
+
+Post manual journals for adjustments that no other record covers.
+
+Close accounting periods and the financial year.
 
  
 
@@ -1616,6 +1624,32 @@ Overdue accountabilities.
 
  
 
+## Financial Statements and Accounting Reports
+
+ 
+
+Trial balance.
+
+Income statement (profit and loss), for the company and for each project.
+
+Balance sheet.
+
+General ledger, with every figure traceable to its source record.
+
+Cash book for each money account.
+
+Aged payables (what is owed to suppliers, by days overdue).
+
+Aged receivables (what clients owe, by days overdue).
+
+Withholding tax summary.
+
+VAT summary.
+
+These are specified in §5.16.
+
+ 
+
 ## Reporting Requirements
 
  
@@ -1756,6 +1790,156 @@ Corrections should use controlled reversal, adjustment or amendment workflows th
 
  
 
+# 5.16 Accounting and Financial Statements
+
+ 
+
+The operational records in this document (payments, supplier invoices, advances, accountabilities, client certificates and receipts) must also keep a complete double-entry set of books, so that the company can produce its financial statements from SiteLedger without re-entering anything in a separate accounting package.
+
+The accounting is a consequence of the operational records, not a second place to type them. Users record what happened (a payment, an invoice, an accepted expense) and the system writes the journal entry.
+
+ 
+
+## Chart of Accounts
+
+ 
+
+Each company must have a chart of accounts made up of five account types: assets, liabilities, equity, income and expenses.
+
+A new company must start with a default chart suited to a Ugandan contractor, including:
+
+Bank, cash and mobile money accounts.
+
+Staff advances (money issued to employees and not yet accounted for).
+
+Accounts payable (suppliers) and retention payable (subcontractors).
+
+Accounts receivable (clients), retention receivable and client advances received.
+
+Withholding tax payable and recoverable, VAT payable and recoverable, PAYE and NSSF payable.
+
+Contract revenue.
+
+Project cost accounts, linked to the company's cost categories.
+
+Overheads (head office costs not charged to a project).
+
+Retained earnings and owner's capital.
+
+Finance users may add, rename and switch off accounts. An account that has entries cannot be deleted.
+
+Accounts that a subledger maintains (accounts payable, accounts receivable, staff advances, retention, tax accounts) are control accounts. They can only be changed through their own records, never by a manual journal.
+
+Each cost category must map to a project cost account, so that every project cost lands in the right account without the user choosing one.
+
+ 
+
+## Money Accounts
+
+ 
+
+The company must be able to register the places its money is kept: bank accounts, cash (for example petty cash at a site) and mobile money wallets.
+
+Each money account is backed by one ledger account. Its balance is derived from the ledger, never typed in.
+
+Every payment, receipt, return of unused cash and transfer must name the money account it went through.
+
+The system must support transfers between money accounts, opening balances and bank charges.
+
+Bank reconciliation (ticking entries against the bank statement until the balances agree) should be supported.
+
+ 
+
+## Automatic Posting
+
+ 
+
+Each of the following records must post a balanced journal entry when it takes effect:
+
+| Record | Debit | Credit |
+|---|---|---|
+| Supplier invoice | Project cost account (from its cost category) | Accounts payable |
+| Supplier credit note | Accounts payable | Project cost account |
+| Payment to a supplier against invoices | Accounts payable (the gross amount) | Money account, and withholding tax payable for any tax withheld |
+| Payment to a supplier with no invoice | Project cost account | Money account |
+| Money issued to an employee (advance) | Staff advances | Money account |
+| Accountability line accepted | Project cost account | Staff advances |
+| Unused cash returned | Money account | Staff advances |
+| Advance written off | Advance write-offs (expense) | Staff advances |
+| Client certificate | Accounts receivable, retention receivable, client advances (recovery) | Contract revenue, VAT payable |
+| Client receipt | Money account, withholding tax recoverable | Accounts receivable |
+| Transfer between money accounts | Receiving account | Sending account |
+
+Project cost and revenue lines must carry the project, the site (where known) and the cost category, so that project profit and loss comes straight from the ledger.
+
+An approved request that has not been paid posts nothing. Approval is a commitment, not a transaction.
+
+ 
+
+## Manual Journals
+
+ 
+
+Finance users may record manual journals for things no operational record covers, such as depreciation, accruals, loan interest or corrections between accounts.
+
+Preparing a journal and posting it must be separate permissions, so the same person need not do both.
+
+A manual journal must not touch a control account.
+
+ 
+
+## Periods and Year End
+
+ 
+
+Each company has financial years divided into accounting periods (normally months).
+
+A closed period accepts no new entries, reversals or corrections. Anything that belongs to it must be posted in an open period.
+
+At year end, income and expense accounts are closed to retained earnings. The closed year's income statement must still report what it earned.
+
+ 
+
+## Accounting Rules
+
+ 
+
+Every journal entry must balance: total debits equal total credits.
+
+A posted journal entry is never edited or deleted. A mistake is corrected by a reversing entry, which keeps both on record.
+
+Every journal entry must link back to the record that created it.
+
+Each control account must always equal its subledger: accounts payable equals what is owed on supplier invoices, staff advances equals what is outstanding on advances, accounts receivable equals what clients owe.
+
+The project costs in the ledger must equal the project actual expenditure in the expense register and on the dashboards. The two must never disagree.
+
+The system must provide a check that verifies these rules and reports any difference.
+
+The books are kept on an accrual basis: a supplier invoice is a cost when it is received, and a client certificate is revenue when it is certified.
+
+All amounts are in Uganda shillings. Multi-currency is outside the initial scope.
+
+ 
+
+## Financial Statements
+
+ 
+
+The trial balance must show opening, movement and closing balances for every account, and state whether total debits equal total credits.
+
+The income statement must show revenue less costs for any period, for the whole company or one project, grouped by account group, with an optional comparison to the previous period.
+
+The balance sheet must show assets, liabilities and equity at a date and must balance, including profit not yet closed to retained earnings.
+
+The general ledger must show, for each account, the opening balance, every entry with a running balance, and the closing balance, and each entry must open the record behind it.
+
+All financial statements must support date and project filters, Excel export and PDF export, and must respect user permissions.
+
+ 
+
+ 
+
 # 6. Important Business Rules
 
  
@@ -1803,6 +1987,12 @@ The following rules are mandatory.
 19. Financial totals must be calculated consistently using decimal monetary precision.
 
 20. All critical financial actions must be auditable.
+
+21. Every financial transaction must post a balanced journal entry, and journal entries must never be edited or deleted.
+
+22. Control accounts must always equal their subledgers.
+
+23. Closed accounting periods must not accept new entries.
 
  
 
@@ -2250,6 +2440,10 @@ Mandatory modules:
 
 13. Audit trail.
 
+14. General ledger with automatic posting, money accounts and accounting periods.
+
+15. Financial statements: trial balance, income statement, balance sheet and general ledger.
+
  
 
 **MVP success condition:**
@@ -2342,7 +2536,7 @@ To prevent unnecessary complexity, the initial product must not attempt to becom
 
  
 
-A complete accounting system.
+A complete accounting system for businesses outside construction. SiteLedger keeps a construction company's general ledger and produces its financial statements (§5.16), but it does not aim to cover every accounting need of every business: multi-currency, fixed asset registers, inventory valuation, consolidation and bank feeds are outside the initial scope.
 
 A payroll system.
 
@@ -2354,7 +2548,7 @@ A building information modelling platform.
 
 A complete construction project scheduling system.
 
-A tax filing application.
+A tax filing application. SiteLedger reports VAT and withholding tax figures but does not file returns.
 
 A banking application.
 
@@ -2530,6 +2724,30 @@ Historical values and relevant reasons can be reviewed.
 
  
 
+### Scenario 8: Keep the books
+
+ 
+
+UGX 5,000,000 is paid from the company's bank account to a site manager as an advance.
+
+The trial balance shows Staff advances up by 5,000,000 and Bank down by 5,000,000. No project cost is recorded.
+
+The site manager accounts for 4,000,000 of accepted expenses and returns 1,000,000.
+
+The project's income statement shows costs of 4,000,000, equal to the project's actual expenditure on its dashboard.
+
+Staff advances for that employee return to zero.
+
+A supplier invoice of 2,000,000 is recorded and later paid with 6% withholding tax.
+
+Accounts payable for that supplier returns to zero, Bank falls by 1,880,000 and withholding tax payable rises by 120,000.
+
+The trial balance balances and the balance sheet balances.
+
+A user tries to record an entry dated in a closed period and is refused.
+
+ 
+
 # 15. AI Development Agent Instructions
 
  
@@ -2633,6 +2851,10 @@ Test financial calculations with realistic scenarios.
  
 
 Never use floating-point arithmetic for monetary calculations.
+
+Post every financial transaction to the ledger through one posting service, inside the same database transaction as the record.
+
+Verify that every journal entry balances and that control accounts equal their subledgers.
 
  
 

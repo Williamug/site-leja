@@ -164,4 +164,32 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 - An invoice is charged to a project the recorder can see, optionally a site of it, and a cost category. Invoice and credit note numbers are the supplier's own, unique per supplier.
 - Overdue = still owed after the due date. Due soon = due within the next 14 days.
 - New abilities: `suppliers.record-invoice` and `suppliers.record-credit` (Director and Finance Manager). A switched-off supplier takes no new invoices, but its invoices can still be credited.
-- **Not yet:** payments against invoices arrive with module 6, so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is decided with module 6.
+- **Not yet:** payments against invoices arrive with module 7 (Payments), so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is proposed in D18 (accrual).
+
+## D18. Accounting ledger and financial statements (scope extension)
+
+**Decision (06 Dec 2026):** SiteLedger keeps the company's double-entry books and produces its financial statements, so a contractor does not re-enter everything in a separate accounting package. This goes beyond the PRD's original §12 boundary ("not a complete accounting system"), which is narrowed rather than removed (PRD §5.16, §12). The approach follows leja-suite's ledger (`ACCOUNTING_GUIDE.md` there), cut down to what a contractor needs.
+
+**The ledger follows the records; nobody types journal entries for them.** Payments, supplier invoices and credit notes, advances, accepted accountability lines, cash returns, write-offs, client certificates and receipts, and transfers each post their own journal entry through one `PostingService`, inside the same database transaction as the record. Manual journals exist only for what no record covers (depreciation, accruals, loan interest, corrections between accounts).
+
+**Accrual basis, which settles D17's open question.** A supplier invoice is a project cost when it is recorded: it posts Dr project cost / Cr accounts payable and writes its expense register row then. Paying it posts Dr accounts payable / Cr bank and writes no expense row, so the cost is counted once. A payment to a supplier with no invoice behind it is the cost itself (Dr project cost / Cr bank) and writes the expense row at payment, as D2 already says. *Proposed: confirm before Payments is built.*
+
+**Advances are not costs (PRD §5.12), and the ledger says so.** Money issued: Dr staff advances / Cr bank. Accepted line: Dr project cost / Cr staff advances. Cash returned: Dr bank / Cr staff advances. Write-off: Dr advance write-offs / Cr staff advances. Scenario 3's "800,000, not 1,800,000" holds in the ledger as it does in the expense register.
+
+**Withholding tax reduces the supplier balance by the gross.** On a 500,000 invoice with 6% withheld, the supplier is paid 470,000 and accounts payable falls by 500,000; the 30,000 sits in withholding tax payable until it is remitted.
+
+**Project dimensions on journal lines.** Cost and revenue lines carry `project_id`, `site_id` and `cost_category_id`, so a project's profit and loss is read straight from the ledger. Each cost category maps to one project cost account.
+
+**Rules nobody can override, not even a Director:**
+1. Every entry balances (checked on the saved lines, in the transaction).
+2. Nothing is posted into a closed period, reversals included.
+3. A posted entry is never edited or deleted; it is reversed, and both stay on record.
+4. Control accounts (accounts payable and receivable, staff advances, retention, tax) are moved only by their own records, never by a manual journal.
+5. Each control account equals its subledger, and each project's ledger cost equals its actual in `ProjectPosition`. A `ledger:check` command and tests verify both.
+6. Every entry links back to the record that created it, by that record's reference.
+
+**Where it sits in the build:** ledger foundations (module 6) come before Payments, so every money record posts from its first day and nothing has to be posted afterwards. Supplier invoices and credit notes already recorded are posted once by a command when module 6 lands. The statements, manual journals, period close and reconciliation come last (module 15), after income (module 14), so the income statement has revenue to show.
+
+**Boundaries:** Uganda shillings only; no payroll, tax filing, bank feeds, fixed asset register, inventory valuation or consolidation. VAT and withholding tax figures are reported, not filed.
+
+**Still to settle:** the default chart of accounts (to confirm with an accountant), and the screens, which the design bundle doesn't have yet.

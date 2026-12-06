@@ -12,7 +12,7 @@ return new class extends Migration
      * What suppliers have invoiced and credited (D17). Both are append-only:
      * a wrong invoice is corrected with a credit note, never edited, so the
      * statement of account can always be read back. Balances are derived:
-     * invoiced − credited − paid (payments arrive with module 6).
+     * invoiced − credited − paid (payments arrive with the Payments module).
      */
     public function up(): void
     {
