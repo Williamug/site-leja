@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import SupplierInvoiceController from '@/actions/App/Http/Controllers/Suppliers/SupplierInvoiceController';
+import { Head } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
 import Money from '@/components/Money.vue';
 import PageContent from '@/components/PageContent.vue';
 import Panel from '@/components/Panel.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
+import RecordInvoiceDialog from '@/components/suppliers/RecordInvoiceDialog.vue';
 import SupplierHeader from '@/components/suppliers/SupplierHeader.vue';
 import type { MoneyValue } from '@/types';
 
@@ -54,6 +55,8 @@ const columns: LedgerColumn[] = [
     { key: 'owed', label: 'Still owed', numeric: true },
     { key: 'state', label: 'Status' },
 ];
+
+const invoiceOpen = ref(false);
 </script>
 
 <template>
@@ -69,11 +72,17 @@ const columns: LedgerColumn[] = [
     <PageContent>
         <Panel title="Invoices">
             <template v-if="can.recordInvoice" #aside>
-                <Link
-                    :href="SupplierInvoiceController.create.url(supplier.id)"
+                <button
+                    type="button"
                     class="text-status-blue hover:underline"
-                    >Record invoice</Link
+                    @click="invoiceOpen = true"
                 >
+                    Record invoice
+                </button>
+                <RecordInvoiceDialog
+                    v-model:open="invoiceOpen"
+                    :supplier="supplier"
+                />
             </template>
             <LedgerTable
                 :columns="columns"

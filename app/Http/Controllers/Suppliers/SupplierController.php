@@ -30,7 +30,11 @@ use Inertia\Response;
  */
 class SupplierController extends Controller
 {
-    public function __construct(private SupplierService $suppliers, private SupplierPosition $position) {}
+    public function __construct(
+        private SupplierService $suppliers,
+        private SupplierPosition $position,
+        private SupplierInvoiceFormOptions $invoiceFormOptions,
+    ) {}
 
     /**
      * The register, sorted by balance owed (largest first) as in the design.
@@ -214,6 +218,7 @@ class SupplierController extends Controller
                 ])->all(),
                 'total' => Money::sum($open->pluck('owed'))->toDisplay(),
             ],
+            'invoiceForm' => Inertia::optional(fn () => $this->invoiceFormOptions->for($supplier, $user)),
             'can' => [
                 'edit' => $user->can('update', $supplier),
                 'viewBankDetails' => $canViewBankDetails,

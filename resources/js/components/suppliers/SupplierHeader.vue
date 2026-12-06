@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import SupplierController from '@/actions/App/Http/Controllers/Suppliers/SupplierController';
 import SupplierInvoiceController from '@/actions/App/Http/Controllers/Suppliers/SupplierInvoiceController';
 import ComingSoonButton from '@/components/ComingSoonButton.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
+import RecordCreditNoteDialog from '@/components/suppliers/RecordCreditNoteDialog.vue';
 import { Button } from '@/components/ui/button';
 import type { TabItem } from '@/types';
 
@@ -26,6 +26,8 @@ const { supplier, current, openInvoiceCount, canRecordCredit } = defineProps<{
     openInvoiceCount: number;
     canRecordCredit: boolean;
 }>();
+
+const creditOpen = ref(false);
 
 const subtitle = computed(() =>
     [
@@ -80,16 +82,17 @@ const tabs = computed<TabItem[]>(() => [
             <StatusLabel tone="gray">Switched off</StatusLabel>
         </template>
         <template #actions>
-            <Button v-if="canRecordCredit" variant="outline" as-child>
-                <Link
-                    :href="
-                        SupplierInvoiceController.createCreditNote.url(
-                            supplier.id,
-                        )
-                    "
-                    >Record credit note</Link
-                >
-            </Button>
+            <Button
+                v-if="canRecordCredit"
+                variant="outline"
+                @click="creditOpen = true"
+                >Record credit note</Button
+            >
+            <RecordCreditNoteDialog
+                v-if="canRecordCredit"
+                v-model:open="creditOpen"
+                :supplier="supplier"
+            />
             <ComingSoonButton module="Reports"
                 >Print statement</ComingSoonButton
             >

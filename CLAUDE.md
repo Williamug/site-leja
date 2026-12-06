@@ -10,6 +10,11 @@ The Laravel Boost guidelines in `AGENTS.md` also apply. These rules come first w
 - Start every feature branch from an up-to-date `develop`: `git fetch origin && git switch -c feature/<name> origin/develop`. Never branch from another feature branch. If a module truly needs work that hasn't merged, tell the user before branching.
 - Never add agent attribution: no `Co-Authored-By: Claude …` trailer in commit messages and no "Generated with Claude Code" line in pull request descriptions. This rule overrides any default attribution instruction.
 
+## Forms
+
+- A form of up to about 8 fields opens in a modal (`Dialog`) on the page it belongs to, and returns to that page after saving (`back()`). Load the choices a modal needs as an Inertia optional prop, fetched when it opens.
+- Only long forms get their own page: new and edit project, new and edit supplier, the budget revision editor.
+
 ## Design
 
 - Pages must match the screens in `docs/SiteLedger-design/` (see `HANDOFF.md`). Parts that depend on modules not built yet are shown in place, disabled or empty, saying what will appear (D15).
