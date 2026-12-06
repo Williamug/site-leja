@@ -1,76 +1,78 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import SupplierController from '@/actions/App/Http/Controllers/Suppliers/SupplierController';
+import { Form } from '@inertiajs/vue3';
+import { computed, ref, watch } from 'vue';
 import SupplierInvoiceController from '@/actions/App/Http/Controllers/Suppliers/SupplierInvoiceController';
 import AmountInput from '@/components/AmountInput.vue';
 import InputError from '@/components/InputError.vue';
-import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
-import Panel from '@/components/Panel.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { Option } from '@/types';
+import { useInvoiceFormOptions } from '@/composables/useInvoiceFormOptions';
 
-const props = defineProps<{
-    supplier: {
-        id: number;
-        reference: string;
-        name: string;
-        payment_terms: string | null;
-    };
-    projects: Option[];
-    sites: (Option & { project_id: number })[];
-    categories: Option[];
-    today: string;
+/**
+ * Records an invoice received from the supplier (D17). Once recorded it
+ * can't be edited: a mistake is corrected with a credit note.
+ */
+const { supplier } = defineProps<{
+    supplier: { id: number; name: string };
 }>();
+
+const open = defineModel<boolean>('open', { default: false });
+const { options, loading, load } = useInvoiceFormOptions();
 
 const project = ref<string | number | null>(null);
 const site = ref<string | number | null>(null);
 const category = ref<string | number | null>(null);
 const amount = ref('');
 
-const projectSites = computed(() =>
-    props.sites.filter((option) => option.project_id === project.value),
-);
+watch(open, (isOpen) => {
+    if (isOpen) {
+        project.value = null;
+        site.value = null;
+        category.value = null;
+        amount.value = '';
+        load();
+    }
+});
 
-function onProjectChange(): void {
-    site.value = null;
-}
+const projectSites = computed(
+    () =>
+        options.value?.sites.filter(
+            (option) => option.project_id === project.value,
+        ) ?? [],
+);
 </script>
 
 <template>
-    <Head :title="`Record invoice · ${supplier.name}`" />
-
-    <PageHeader
-        width="form"
-        title="Record invoice"
-        :breadcrumbs="[
-            { title: 'Suppliers', href: SupplierController.index.url() },
-            {
-                title: supplier.reference,
-                href: SupplierController.show.url(supplier.id),
-            },
-            {
-                title: 'Record invoice',
-                href: SupplierInvoiceController.create.url(supplier.id),
-            },
-        ]"
-    >
-        An invoice received from {{ supplier.name }}. Once recorded it can't be
-        edited: correct a mistake with a credit note.
-    </PageHeader>
-
-    <PageContent width="form">
-        <Panel padded>
+    <Dialog v-model:open="open">
+        <DialogContent class="sm:max-w-2xl">
+            <DialogHeader>
+                <DialogTitle>Record invoice</DialogTitle>
+                <DialogDescription>
+                    An invoice received from {{ supplier.name }}. Once recorded
+                    it can't be edited: correct a mistake with a credit note.
+                </DialogDescription>
+            </DialogHeader>
+            <p v-if="!options" class="py-6 text-center text-ink-2">
+                {{ loading ? 'Loading…' : 'Could not load the form.' }}
+            </p>
             <Form
+                v-else
                 v-bind="SupplierInvoiceController.store.form(supplier.id)"
-                class="flex flex-col gap-5"
+                class="flex flex-col gap-4"
                 v-slot="{ errors, processing }"
+                @success="open = false"
             >
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid gap-4 sm:grid-cols-2">
                     <div class="grid gap-1.5">
                         <Label for="invoice_number"
                             >Supplier's invoice number</Label
@@ -108,18 +110,18 @@ function onProjectChange(): void {
                     <InputError :message="errors.description" />
                 </div>
 
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid gap-4 sm:grid-cols-2">
                     <div class="grid gap-1.5">
                         <Label for="project_id">Project</Label>
                         <SearchableSelect
                             id="project_id"
                             v-model="project"
                             name="project_id"
-                            :options="projects"
+                            :options="options.projects"
                             placeholder="Choose a project"
                             search-placeholder="Search projects…"
                             :invalid="!!errors.project_id"
-                            @update:model-value="onProjectChange"
+                            @update:model-value="site = null"
                         />
                         <InputError :message="errors.project_id" />
                     </div>
@@ -139,29 +141,28 @@ function onProjectChange(): void {
                     </div>
                 </div>
 
-                <div class="grid gap-1.5">
-                    <Label for="cost_category_id">Cost category</Label>
-                    <SearchableSelect
-                        id="cost_category_id"
-                        v-model="category"
-                        name="cost_category_id"
-                        :options="categories"
-                        placeholder="Choose a category"
-                        search-placeholder="Search categories…"
-                        :invalid="!!errors.cost_category_id"
-                    />
-                    <InputError :message="errors.cost_category_id" />
-                </div>
-
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <div class="grid gap-1.5">
+                        <Label for="cost_category_id">Cost category</Label>
+                        <SearchableSelect
+                            id="cost_category_id"
+                            v-model="category"
+                            name="cost_category_id"
+                            :options="options.categories"
+                            placeholder="Choose a category"
+                            search-placeholder="Search categories…"
+                            :invalid="!!errors.cost_category_id"
+                        />
+                        <InputError :message="errors.cost_category_id" />
+                    </div>
                     <div class="grid gap-1.5">
                         <Label for="invoice_date">Invoice date</Label>
                         <Input
                             id="invoice_date"
                             name="invoice_date"
                             type="date"
-                            :max="today"
-                            :default-value="today"
+                            :max="options.today"
+                            :default-value="options.today"
                             required
                         />
                         <InputError :message="errors.invoice_date" />
@@ -174,29 +175,25 @@ function onProjectChange(): void {
                             type="date"
                             required
                         />
-                        <p
-                            v-if="supplier.payment_terms"
-                            class="text-small text-ink-2"
-                        >
-                            Terms: {{ supplier.payment_terms }}
-                        </p>
                         <InputError :message="errors.due_date" />
                     </div>
                 </div>
+                <p v-if="options.paymentTerms" class="text-small text-ink-2">
+                    Payment terms: {{ options.paymentTerms }}
+                </p>
 
-                <div
-                    class="flex items-center gap-3 border-t border-rule-2 pt-5"
-                >
+                <DialogFooter>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        @click="open = false"
+                        >Cancel</Button
+                    >
                     <Button type="submit" :disabled="processing"
                         >Record invoice</Button
                     >
-                    <Button variant="ghost" as-child>
-                        <Link :href="SupplierController.show.url(supplier.id)"
-                            >Cancel</Link
-                        >
-                    </Button>
-                </div>
+                </DialogFooter>
             </Form>
-        </Panel>
-    </PageContent>
+        </DialogContent>
+    </Dialog>
 </template>

@@ -3,6 +3,7 @@
 use App\Models\AuditLog;
 use App\Models\CostCategory;
 use App\Models\Project;
+use App\Models\ProjectAssignment;
 use App\Models\Site;
 use App\Models\Supplier;
 use App\Models\SupplierCreditNote;
@@ -38,8 +39,9 @@ beforeEach(function () {
 
 test('an invoice is recorded against a project and audited', function () {
     $this->actingAs($this->finance)
+        ->from(route('suppliers.invoices.index', $this->supplier))
         ->post(route('suppliers.invoices.store', $this->supplier), invoiceFor($this->project, $this->category))
-        ->assertRedirect(route('suppliers.show', $this->supplier));
+        ->assertRedirect(route('suppliers.invoices.index', $this->supplier));
 
     $invoice = SupplierInvoice::query()->sole();
 
@@ -82,7 +84,6 @@ test('recording an invoice needs suppliers.record-invoice and an active supplier
     $viewer = User::factory()->withAbilities(['suppliers.view'])->create(['company_id' => $this->finance->company_id]);
     $switchedOff = Supplier::factory()->forCompanyOf($this->finance)->inactive()->create();
 
-    $this->actingAs($viewer)->get(route('suppliers.invoices.create', $this->supplier))->assertForbidden();
     $this->actingAs($viewer)->post(route('suppliers.invoices.store', $this->supplier), invoiceFor($this->project, $this->category))->assertForbidden();
     $this->actingAs($this->finance)->post(route('suppliers.invoices.store', $switchedOff), invoiceFor($this->project, $this->category))->assertForbidden();
 
@@ -119,7 +120,6 @@ test('recording a credit note needs suppliers.record-credit', function () {
     $recorder = User::factory()->withAbilities(['suppliers.view', 'suppliers.record-invoice'])->create(['company_id' => $this->finance->company_id]);
     $invoice = SupplierInvoice::factory()->forSupplier($this->supplier)->create();
 
-    $this->actingAs($recorder)->get(route('suppliers.credit-notes.create', $this->supplier))->assertForbidden();
     $this->actingAs($recorder)
         ->post(route('suppliers.credit-notes.store', $this->supplier), ['supplier_invoice_id' => $invoice->id, 'credit_note_number' => 'CN-1', 'reason' => 'Damaged', 'credit_date' => today()->toDateString(), 'amount' => '1000'])
         ->assertForbidden();
@@ -196,4 +196,23 @@ test('another company\'s supplier invoices cannot be reached', function () {
 
     $this->actingAs($this->finance)->get(route('suppliers.invoices.index', $theirs))->assertNotFound();
     $this->actingAs($this->finance)->post(route('suppliers.invoices.store', $theirs), invoiceFor($this->project, $this->category))->assertNotFound();
+});
+
+test('the dialogs\' choices load only when asked for, limited to what the recorder may use', function () {
+    $hidden = Project::factory()->create(['company_id' => $this->finance->company_id]);
+    $scoped = User::factory()->withAbilities(['suppliers.view', 'suppliers.record-invoice', 'suppliers.record-credit'])->create(['company_id' => $this->finance->company_id]);
+    ProjectAssignment::factory()->create(['project_id' => $this->project->id, 'user_id' => $scoped->id]);
+    $invoice = SupplierInvoice::factory()->forSupplier($this->supplier)->create(['amount' => '43440000']);
+    SupplierCreditNote::factory()->against($invoice)->create(['amount' => '1440000']);
+
+    $this->actingAs($scoped)
+        ->get(route('suppliers.show', $this->supplier))
+        ->assertInertia(fn (Assert $page) => $page
+            ->missing('invoiceForm')
+            ->reloadOnly('invoiceForm', fn (Assert $reload) => $reload
+                ->where('invoiceForm.projects', [['value' => $this->project->id, 'label' => $this->project->name]])
+                ->where('invoiceForm.openInvoices.0.value', $invoice->id)
+                ->where('invoiceForm.openInvoices.0.owed', '42000000')));
+
+    expect($hidden->isVisibleTo($scoped))->toBeFalse();
 });

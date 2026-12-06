@@ -5,9 +5,6 @@ namespace App\Http\Controllers\Suppliers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Suppliers\RecordSupplierCreditNoteRequest;
 use App\Http\Requests\Suppliers\RecordSupplierInvoiceRequest;
-use App\Models\CostCategory;
-use App\Models\Project;
-use App\Models\Site;
 use App\Models\Supplier;
 use App\Models\SupplierInvoice;
 use App\Services\Reporting\SupplierPosition;
@@ -22,11 +19,16 @@ use Inertia\Response;
 
 /**
  * The supplier's Invoices tab, and recording invoices and credit notes
- * against them (D17).
+ * against them (D17). Both are recorded from dialogs on the profile and
+ * the Invoices tab, so each returns to the page it came from.
  */
 class SupplierInvoiceController extends Controller
 {
-    public function __construct(private SupplierInvoiceService $invoices, private SupplierPosition $position) {}
+    public function __construct(
+        private SupplierInvoiceService $invoices,
+        private SupplierPosition $position,
+        private SupplierInvoiceFormOptions $formOptions,
+    ) {}
 
     /**
      * Every invoice from the supplier, newest first, with what is still owed.
@@ -66,23 +68,7 @@ class SupplierInvoiceController extends Controller
         return Inertia::render('suppliers/Invoices', [
             ...$this->header($request, $supplier),
             'invoices' => $invoices,
-        ]);
-    }
-
-    public function create(Request $request, Supplier $supplier): Response
-    {
-        Gate::authorize('recordInvoice', $supplier);
-
-        $projects = Project::query()->visibleTo($request->user())->orderBy('name')->get(['id', 'name']);
-
-        return Inertia::render('suppliers/RecordInvoice', [
-            'supplier' => ['id' => $supplier->id, 'reference' => $supplier->reference, 'name' => $supplier->name, 'payment_terms' => $supplier->payment_terms],
-            'projects' => $projects->map(fn (Project $project): array => ['value' => $project->id, 'label' => $project->name])->all(),
-            'sites' => Site::query()->whereIn('project_id', $projects->modelKeys())->orderBy('reference')->get(['id', 'project_id', 'name', 'reference'])
-                ->map(fn (Site $site): array => ['value' => $site->id, 'label' => "{$site->reference} · {$site->name}", 'project_id' => $site->project_id])->all(),
-            'categories' => CostCategory::query()->selectable()->ordered()->get(['id', 'name'])
-                ->map(fn (CostCategory $category): array => ['value' => $category->id, 'label' => $category->name])->all(),
-            'today' => today()->toDateString(),
+            'invoiceForm' => Inertia::optional(fn () => $this->formOptions->for($supplier, $request->user())),
         ]);
     }
 
@@ -92,25 +78,7 @@ class SupplierInvoiceController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Invoice {$invoice->invoice_number} recorded."]);
 
-        return to_route('suppliers.show', $supplier);
-    }
-
-    public function createCreditNote(Request $request, Supplier $supplier): Response
-    {
-        Gate::authorize('recordCredit', $supplier);
-
-        $open = $this->position->openInvoices(SupplierInvoice::query()->whereBelongsTo($supplier));
-
-        return Inertia::render('suppliers/RecordCreditNote', [
-            'supplier' => ['id' => $supplier->id, 'reference' => $supplier->reference, 'name' => $supplier->name],
-            'invoices' => $open->map(fn (array $invoice): array => [
-                'value' => $invoice['id'],
-                'label' => "{$invoice['invoice_number']} · {$invoice['owed']->format()} owed",
-                'owed' => $invoice['owed']->toInput(),
-            ])->all(),
-            'selected' => $request->integer('invoice') ?: null,
-            'today' => today()->toDateString(),
-        ]);
+        return back();
     }
 
     public function storeCreditNote(RecordSupplierCreditNoteRequest $request, Supplier $supplier): RedirectResponse
@@ -119,7 +87,7 @@ class SupplierInvoiceController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Credit note {$credit->credit_note_number} recorded."]);
 
-        return to_route('suppliers.show', $supplier);
+        return back();
     }
 
     /**

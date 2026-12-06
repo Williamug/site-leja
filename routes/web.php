@@ -43,9 +43,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::resource('suppliers', SupplierController::class)->except('destroy');
     Route::get('suppliers/{supplier}/invoices', [SupplierInvoiceController::class, 'index'])->name('suppliers.invoices.index');
-    Route::get('suppliers/{supplier}/invoices/create', [SupplierInvoiceController::class, 'create'])->name('suppliers.invoices.create');
     Route::post('suppliers/{supplier}/invoices', [SupplierInvoiceController::class, 'store'])->name('suppliers.invoices.store');
-    Route::get('suppliers/{supplier}/credit-notes/create', [SupplierInvoiceController::class, 'createCreditNote'])->name('suppliers.credit-notes.create');
     Route::post('suppliers/{supplier}/credit-notes', [SupplierInvoiceController::class, 'storeCreditNote'])->name('suppliers.credit-notes.store');
 
     Route::get('company/approval-rules', [ApprovalRuleController::class, 'edit'])->name('approval-rules.edit');

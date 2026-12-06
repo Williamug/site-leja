@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import SupplierController from '@/actions/App/Http/Controllers/Suppliers/SupplierController';
-import SupplierInvoiceController from '@/actions/App/Http/Controllers/Suppliers/SupplierInvoiceController';
 import EmptyState from '@/components/EmptyState.vue';
 import Money from '@/components/Money.vue';
 import PageContent from '@/components/PageContent.vue';
 import Panel from '@/components/Panel.vue';
 import StatementStrip from '@/components/StatementStrip.vue';
+import RecordInvoiceDialog from '@/components/suppliers/RecordInvoiceDialog.vue';
 import SupplierHeader from '@/components/suppliers/SupplierHeader.vue';
 import type { MoneyValue } from '@/types';
 
@@ -88,6 +89,8 @@ const strip = [
     { label: 'Balance owed', value: props.figures.balance },
     { label: 'Overdue', value: props.figures.overdue },
 ];
+
+const invoiceOpen = ref(false);
 </script>
 
 <template>
@@ -213,15 +216,17 @@ const strip = [
             <aside class="flex min-w-0 flex-[1_1_340px] flex-col gap-6">
                 <Panel title="Open invoices">
                     <template v-if="can.recordInvoice" #aside>
-                        <Link
-                            :href="
-                                SupplierInvoiceController.create.url(
-                                    supplier.id,
-                                )
-                            "
+                        <button
+                            type="button"
                             class="text-status-blue hover:underline"
-                            >Record invoice</Link
+                            @click="invoiceOpen = true"
                         >
+                            Record invoice
+                        </button>
+                        <RecordInvoiceDialog
+                            v-model:open="invoiceOpen"
+                            :supplier="supplier"
+                        />
                     </template>
                     <EmptyState v-if="openInvoices.rows.length === 0">
                         Nothing is owed to this supplier.
