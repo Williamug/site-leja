@@ -4,7 +4,8 @@ The Laravel Boost guidelines in `AGENTS.md` also apply. These rules come first w
 
 ## Git and pull requests
 
-- When a module or piece of work is finished and its checks pass (tests, Pint, Larastan, vue-tsc, build), commit it, push the branch and open a pull request. Do this without waiting to be asked.
+- When a module or piece of work is finished and its checks pass, commit it, push the branch and open a pull request. Do this without waiting to be asked.
+- The checks are what CI runs: `composer ci:check` (`npm run check`, `npm run types:check`, then Pint, Larastan and the tests), plus `npm run build`. Format frontend and Markdown files with `npm run check:fix` (vp), not Prettier.
 - Every pull request targets `develop`: `gh pr create --base develop`. Never open stacked pull requests based on another feature branch.
 - Start every feature branch from an up-to-date `develop`: `git fetch origin && git switch -c feature/<name> origin/develop`. Never branch from another feature branch. If a module truly needs work that hasn't merged, tell the user before branching.
 - Never add agent attribution: no `Co-Authored-By: Claude …` trailer in commit messages and no "Generated with Claude Code" line in pull request descriptions. This rule overrides any default attribution instruction.
