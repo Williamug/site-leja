@@ -54,10 +54,10 @@ class ApprovalRuleController extends Controller
             'budgetApproverRoles' => $this->holders->roles('budgets.approve')->pluck('name')->values(),
             'overduePolicies' => array_map(fn (OverdueAdvancePolicy $policy): array => ['value' => $policy->value, 'label' => $policy->label()], OverdueAdvancePolicy::cases()),
             'lastChanged' => $latest === null ? null : [
-                'on' => $latest->created_at->format('d M Y'),
+                'on' => $company->formatDate($latest->created_at),
                 'by' => $latest->user_name,
             ],
-            'history' => $history->map(fn (AuditLog $entry): array => $this->historyRow($entry))->values(),
+            'history' => $history->map(fn (AuditLog $entry): array => $this->historyRow($entry, $company->date_format))->values(),
         ]);
     }
 
@@ -76,14 +76,14 @@ class ApprovalRuleController extends Controller
      *
      * @return array{id: int, on: string, by: string, label: string, from: string|null, to: string|null}
      */
-    private function historyRow(AuditLog $entry): array
+    private function historyRow(AuditLog $entry, string $dateFormat): array
     {
         $before = $entry->old_values ?? [];
         $after = $entry->new_values ?? [];
 
         return [
             'id' => $entry->id,
-            'on' => $entry->created_at->format('d M Y'),
+            'on' => $entry->created_at->format($dateFormat),
             'by' => $entry->user_name ?? 'System',
             'label' => $after === [] ? $entry->description : (string) array_key_first($after),
             'from' => $before === [] ? null : (string) reset($before),

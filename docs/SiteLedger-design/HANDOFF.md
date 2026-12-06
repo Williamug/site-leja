@@ -106,6 +106,7 @@ Marker = 8px square before the label. "Hollow" = an outline square (state not re
 - Panels: white with a 1px `rule` border and 2px radius. Statement panels get a 3px ink top border.
 - Below 768px: the menu collapses into a drawer, filters stack, tables scroll sideways inside their panel, and two-column layouts become one column.
 - Site staff on mobile: bottom tab bar (Home, Requests, Advances, Site), touch targets at least 44px, one task per screen, camera capture for receipts.
+- **Addendum, D20 (06 Dec 2026): modules with more than one section use a sidebar.** The sections sit in a 224px sidebar left of the content, not as header tabs: the current one has a 2px ink rule on its left and the surface background. Below 768px it becomes a row of links above the content. Tabs remain for the views of one record (project, supplier) and for status filters. Built as `ModuleShell`. Where a screen here shows section tabs (`CompanySettings`, `ApprovalRules`, `UsersRoles`), the sidebar replaces them.
 
 ## Components to build (Vue)
 

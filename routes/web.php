@@ -13,7 +13,9 @@ use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\ProjectGuaranteeController;
 use App\Http\Controllers\Projects\ProjectSiteController;
 use App\Http\Controllers\Settings\ApprovalRuleController;
+use App\Http\Controllers\Settings\CompanySettingsController;
 use App\Http\Controllers\Settings\CostCategoryController;
+use App\Http\Controllers\Settings\PaymentMethodController;
 use App\Http\Controllers\Suppliers\SupplierController;
 use App\Http\Controllers\Suppliers\SupplierInvoiceController;
 use Illuminate\Support\Facades\Route;
@@ -54,6 +56,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('suppliers/{supplier}/invoices', [SupplierInvoiceController::class, 'store'])->name('suppliers.invoices.store');
     Route::post('suppliers/{supplier}/credit-notes', [SupplierInvoiceController::class, 'storeCreditNote'])->name('suppliers.credit-notes.store');
 
+    Route::get('company/settings', [CompanySettingsController::class, 'edit'])->name('company-settings.edit');
+    Route::put('company/settings', [CompanySettingsController::class, 'update'])->name('company-settings.update');
+    Route::post('company/settings/logo', [CompanySettingsController::class, 'storeLogo'])->name('company-settings.logo.store');
+    Route::delete('company/settings/logo', [CompanySettingsController::class, 'destroyLogo'])->name('company-settings.logo.destroy');
+    Route::get('company/settings/logo', [CompanySettingsController::class, 'logo'])->name('company-settings.logo');
+    Route::post('company/payment-methods', [PaymentMethodController::class, 'store'])->name('payment-methods.store');
+    Route::put('company/payment-methods/{paymentMethod}', [PaymentMethodController::class, 'update'])->name('payment-methods.update');
     Route::get('company/approval-rules', [ApprovalRuleController::class, 'edit'])->name('approval-rules.edit');
     Route::put('company/approval-rules', [ApprovalRuleController::class, 'update'])->name('approval-rules.update');
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');

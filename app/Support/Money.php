@@ -178,13 +178,13 @@ final class Money
      *     3450000.00 => "3,450,000"     -40500000.00 => "(40,500,000)"
      *
      * Cents are shown when present, because a figure is a fact and rounding it
-     * away for display would state a different one.
+     * away for display would state a different one. The company chooses
+     * (MoneyDisplay) whether whole amounts also show ".00", and whether
+     * negatives take brackets or a minus sign.
      */
     public function format(): string
     {
-        $grouped = $this->groupedMagnitude();
-
-        return $this->round()->isNegative() ? "({$grouped})" : $grouped;
+        return $this->signed($this->groupedMagnitude(), '');
     }
 
     /**
@@ -199,7 +199,7 @@ final class Money
             return '0';
         }
 
-        return $rounded->isNegative() ? "({$this->groupedMagnitude()})" : "+{$this->groupedMagnitude()}";
+        return $this->signed($this->groupedMagnitude(), '+');
     }
 
     /**
@@ -252,7 +252,20 @@ final class Money
 
         $grouped = ltrim(strrev(chunk_split(strrev($whole), 3, ',')), ',');
 
-        return $cents === '00' ? $grouped : "{$grouped}.{$cents}";
+        return $cents === '00' && ! MoneyDisplay::current()->decimals ? $grouped : "{$grouped}.{$cents}";
+    }
+
+    /**
+     * A grouped magnitude with its sign, in the company's style for
+     * negatives: "(40,500,000)" or "-40,500,000".
+     */
+    private function signed(string $magnitude, string $positivePrefix): string
+    {
+        if (! $this->round()->isNegative()) {
+            return $positivePrefix.$magnitude;
+        }
+
+        return MoneyDisplay::current()->brackets ? "({$magnitude})" : "-{$magnitude}";
     }
 
     /**

@@ -4,8 +4,7 @@ import { ref } from 'vue';
 import ApprovalRuleController from '@/actions/App/Http/Controllers/Settings/ApprovalRuleController';
 import AmountInput from '@/components/AmountInput.vue';
 import InputError from '@/components/InputError.vue';
-import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
+import ModuleShell from '@/components/ModuleShell.vue';
 import Panel from '@/components/Panel.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
@@ -13,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { companySettingsTabs } from '@/lib/companySettings';
+import { companySettingsSections } from '@/lib/companySettings';
 import type { Option } from '@/types';
 
 type Tier = { max: string | null; stages: string[] };
@@ -106,9 +105,10 @@ function discard(): void {
 <template>
     <Head title="Approval rules & policies" />
 
-    <PageHeader
-        title="Approval rules & policies"
-        :tabs="companySettingsTabs('approval-rules')"
+    <ModuleShell
+        label="Company settings"
+        title="Company settings"
+        :sections="companySettingsSections('approval-rules')"
     >
         <template #actions>
             <Button
@@ -121,14 +121,14 @@ function discard(): void {
                 >Save changes</Button
             >
         </template>
-        <template v-if="lastChanged"
-            >Last changed {{ lastChanged.on }} by
-            {{ lastChanged.by ?? 'the system' }}.
+        <template #intro>
+            <template v-if="lastChanged"
+                >Last changed {{ lastChanged.on }} by
+                {{ lastChanged.by ?? 'the system' }}.
+            </template>
+            Changes apply to requests submitted after you save.
         </template>
-        Changes apply to requests submitted after you save.
-    </PageHeader>
 
-    <PageContent>
         <Panel title="Financial requests: who approves what">
             <template #aside>
                 <button
@@ -555,5 +555,5 @@ function discard(): void {
                 No changes recorded yet.
             </p>
         </Panel>
-    </PageContent>
+    </ModuleShell>
 </template>

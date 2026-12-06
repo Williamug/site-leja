@@ -33,7 +33,9 @@ PRD §10.2 requires the database to be documented before implementation. This co
 | logo_path | string null | |
 | currency | char(3) | default `UGX` |
 | timezone | string | default `Africa/Kampala` |
-| date_format | string(20) | default `d M Y` |
+| date_format | string(20) | default `d M Y`; also `d/m/Y` or `Y-m-d` |
+| show_decimals | bool | default false: whole amounts show without `.00` (cents always show when present) |
+| negative_in_brackets | bool | default true: `(40,500,000)` rather than `-40,500,000` |
 | fiscal_year_start_month | tinyint | default 7 (Uganda's FY starts 1 July) |
 | accountability_days | smallint | default 7 (D8) |
 | budget_alert_percent | decimal(5,2) | default 90.00 (HANDOFF "Above 90%") |
@@ -41,7 +43,11 @@ PRD §10.2 requires the database to be documented before implementation. This co
 | is_active | bool | |
 | timestamps | | |
 
-Companies are created by a platform administrator only (D7).
+Companies are created by a platform administrator only (D7). Their own users edit everything else on Company & financial set-up (module 6). `MoneyDisplay`, bound per request by `ApplyCompanyPreferences`, makes `Money::format()` follow the two display columns; `Company::formatDate()` follows `date_format`. The logo lives on the private `local` disk under `companies/{id}/` and is served through a controller.
+
+### `payment_methods` (module 6)
+`id`, `company_id`, `name` (60, unique per company), `reference_label` (what a payment by it asks for: Transaction ID, Cheque number), `is_active`, `sort_order`, timestamps. Index (`company_id`, `is_active`, `sort_order`).
+Every company starts with MTN Mobile Money, Airtel Money, Bank transfer (EFT / RTGS), Cheque and Cash (`PaymentMethodProvisioningService`). Switched off, never deleted: payments (module 11) will refer to them.
 
 ### `users` (alters the starter table)
 Adds: `company_id` FK null (null only for platform admins; `restrictOnDelete`), `role_id` FK null, `phone`, `job_title`, `is_active` bool default true, `is_platform_admin` bool default false.

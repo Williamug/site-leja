@@ -46,6 +46,7 @@ A small second company that shows tenant isolation: none of Nile Crest's data is
 
 - **Projects:** 7 for Nile Crest, one in each status (active, planning, on hold, completed, cancelled, draft), with sites, assignments, contract terms and guarantees. Lakeside has 1. The main example is _Kira Heights Apartments — Block B_.
 - **Budgets:** original and revised budgets with history, including a draft, a submitted revision waiting for a decision, and a rejected one. Kira Heights went from 4.0bn (Rev 0) to 4.2bn (Rev 1) and has Rev 2 in draft.
+- **Company settings:** the five default payment methods, and the profile from the seeder.
 - **Users & roles:** the six system roles plus _Site Supervisor_, a role the company made itself, and an invitation waiting for _Esther Namata_ (Project Manager). Invitations are emailed; locally they go to the mail log.
 - **Suppliers:** 15 for Nile Crest and 2 for Lakeside, with contacts, TINs, terms and bank or mobile money details. Open invoices and credit notes make up 527,300,000 owed across 14 suppliers, of which 28,990,000 is overdue. _Lubega Steel & Hardware Ltd_ matches the design's supplier profile.
 
@@ -102,8 +103,9 @@ The build order and the scope of each module are in [`docs/ROADMAP.md`](docs/ROA
 | 3     | Suppliers, supplier invoices, credit notes and balances                                            | Done    |
 | 4     | Approval rules: amount tiers, approval steps and advance policies                                  | Done    |
 | 5     | User management: users, roles and permissions                                                      | Done    |
-| 6     | Company settings                                                                                   | Next    |
-| 7–8   | Audit trail, notifications and attachments                                                         | Planned |
+| 6     | Company settings                                                                                   | Done    |
+| 7     | Audit trail                                                                                        | Next    |
+| 8     | Notifications and attachments                                                                      | Planned |
 | 9     | Financial requests and approvals                                                                   | Planned |
 | 10    | Ledger foundations: chart of accounts, money accounts, periods, automatic posting                  | Planned |
 | 11–15 | Payments, advances, expense register, dashboards, reports                                          | Planned |
@@ -128,16 +130,16 @@ Parts of the design that depend on modules not built yet are shown in place, dis
 
 ## How the code is organised
 
-| Concern               | Where it lives                                                                                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Tenancy**           | Every company-owned table has `company_id`. Models use the `BelongsToCompany` trait, which adds a global scope and fills in `company_id`. `CompanyScopeCoverageTest` fails if a table is missed.                               |
-| **Permissions**       | Declared in code in `app/Support/PermissionCatalogue.php` as `module.verb`, for example `suppliers.view-bank-details`. System roles are built from that list, and policies combine an ability with project or site visibility. |
-| **Money**             | `App\Support\Money` uses BCMath and never floats. The backend formats every amount; Vue displays the formatted value and never calculates.                                                                                     |
-| **Figures**           | Derived in one place per area: `app/Services/Reporting/ProjectPosition.php` for budget positions, `SupplierPosition.php` for supplier balances, statements and overdue amounts.                                                |
-| **Business rules**    | `app/Services/` (for example `BudgetService` and `SupplierInvoiceService`). Workflow steps run in transactions with row locks.                                                                                                 |
-| **Reference numbers** | `ReferenceGenerator` issues numbers such as `PRJ-0001` and `SUP-0021` inside the same transaction as the record, so numbers are never skipped.                                                                                 |
-| **Audit trail**       | `AuditTrail::record()` plus the `Auditable` trait. Audit logs are append-only, and sensitive fields such as supplier bank details are never written to them.                                                                   |
-| **Pages**             | `resources/js/pages/`, built from shared components in `resources/js/components/` (`PageHeader`, `Panel`, `LedgerTable`, `StatementStrip`, `Money`, `SearchableSelect` and others).                                            |
+| Concern               | Where it lives                                                                                                                                                                                                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tenancy**           | Every company-owned table has `company_id`. Models use the `BelongsToCompany` trait, which adds a global scope and fills in `company_id`. `CompanyScopeCoverageTest` fails if a table is missed.                                                                                        |
+| **Permissions**       | Declared in code in `app/Support/PermissionCatalogue.php` as `module.verb`, for example `suppliers.view-bank-details`. System roles are built from that list, and policies combine an ability with project or site visibility.                                                          |
+| **Money**             | `App\Support\Money` uses BCMath and never floats. The backend formats every amount; Vue displays the formatted value and never calculates.                                                                                                                                              |
+| **Figures**           | Derived in one place per area: `app/Services/Reporting/ProjectPosition.php` for budget positions, `SupplierPosition.php` for supplier balances, statements and overdue amounts.                                                                                                         |
+| **Business rules**    | `app/Services/` (for example `BudgetService` and `SupplierInvoiceService`). Workflow steps run in transactions with row locks.                                                                                                                                                          |
+| **Reference numbers** | `ReferenceGenerator` issues numbers such as `PRJ-0001` and `SUP-0021` inside the same transaction as the record, so numbers are never skipped.                                                                                                                                          |
+| **Audit trail**       | `AuditTrail::record()` plus the `Auditable` trait. Audit logs are append-only, and sensitive fields such as supplier bank details are never written to them.                                                                                                                            |
+| **Pages**             | `resources/js/pages/`, built from shared components in `resources/js/components/` (`PageHeader`, `Panel`, `LedgerTable`, `StatementStrip`, `Money`, `SearchableSelect` and others). A module with more than one section uses `ModuleShell`, which puts its sections in a sidebar (D20). |
 
 ## Development
 

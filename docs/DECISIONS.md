@@ -248,3 +248,15 @@ The project cost accounts (51xx) match the default cost categories one for one. 
 - Every model uses `Auditable`, or carries a documented reason it doesn't. The usual reason is an append-only record that writes its own `AuditTrail` entry. A coverage test enforces this, as `CompanyScopeCoverageTest` does for tenancy.
 - The model stub includes `BelongsToCompany` and `Auditable`, so a generated model starts scoped and audited.
 - The log is append-only (D14), never holds sensitive values, and keeps entries for at least five years.
+
+## D20. A sidebar for every module with more than one section
+
+**Decision (06 Dec 2026):** a module with more than one section shows those sections in a **sidebar** to the left of the page content, not as tabs in the page header. The header keeps the module's name, its intro line and its actions. User management (Users; Roles & permissions) and Company settings (Company & financial set-up; Approval rules & policies; Cost categories; Notification defaults) are the first two; every module added from now on follows the same rule.
+
+- **Sidebar for sections, tabs for one record.** The sidebar lists the parts of a module, the places you go. Tabs stay for the views of one record: a project's Overview, Budget, Sites and Contract; a supplier's Profile and Invoices. A list with status tabs (`ProjectsList`) keeps them too.
+- **One component.** Pages use `ModuleShell` (`resources/js/components/ModuleShell.vue`) with the module's sections from a function in `resources/js/lib/` (`companySettingsSections()`, `userManagementSections()`). A section has a title, an optional one-line hint saying what it holds, and its link.
+- **Look.** 224px wide (`md:w-56`), sticky at the top. The current section has a 2px ink rule on its left and the surface background; the others are `ink-2` and take the hover tint. Below 768px the sidebar becomes a row of links above the content, with the rule underneath.
+- **Sections that wait for a module** are shown disabled, saying when they arrive (D15), like Notification defaults.
+- **Only the sections someone may open are offered**, gated on the same ability as the page.
+
+This changes the design bundle, whose `CompanySettings`, `ApprovalRules` and `UsersRoles` screens show the sections as header tabs. `HANDOFF.md` carries the rule as an addendum.
