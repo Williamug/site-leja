@@ -164,7 +164,7 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 - An invoice is charged to a project the recorder can see, optionally a site of it, and a cost category. Invoice and credit note numbers are the supplier's own, unique per supplier.
 - Overdue = still owed after the due date. Due soon = due within the next 14 days.
 - New abilities: `suppliers.record-invoice` and `suppliers.record-credit` (Director and Finance Manager). A switched-off supplier takes no new invoices, but its invoices can still be credited.
-- **Not yet:** payments against invoices arrive with module 7 (Payments), so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is settled by D18 (accrual).
+- **Not yet:** payments against invoices arrive with the Payments module (module 11), so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is settled by D18 (accrual).
 
 ## D18. Accounting ledger and financial statements (scope extension)
 
@@ -188,7 +188,7 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 5. Each control account equals its subledger, and each project's ledger cost equals its actual in `ProjectPosition`. A `ledger:check` command and tests verify both.
 6. Every entry links back to the record that created it, by that record's reference.
 
-**Where it sits in the build:** ledger foundations (module 6) come before Payments, so every money record posts from its first day and nothing has to be posted afterwards. Supplier invoices and credit notes already recorded are posted once by a command when module 6 lands. The statements, manual journals, period close and reconciliation come last (module 15), after income (module 14), so the income statement has revenue to show.
+**Where it sits in the build:** ledger foundations (module 10) come before Payments (module 11), so every money record posts from its first day and nothing has to be posted afterwards. Supplier invoices and credit notes already recorded are posted once by a command when the ledger lands. The statements, manual journals, period close and reconciliation come last (module 17), after income (module 16), so the income statement has revenue to show.
 
 **Boundaries:** Uganda shillings only; no payroll, tax filing, bank feeds, fixed asset register, inventory valuation or consolidation. VAT and withholding tax figures are reported, not filed.
 
@@ -228,3 +228,18 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 The project cost accounts (51xx) match the default cost categories one for one. When a company adds a cost category, a new 51xx account is created for it, or Finance points the category at an existing cost account. Overheads (6xxx) are head office costs and carry no project.
 
 **Screens (decided 06 Dec 2026).** The design bundle has no accounting screens, so they are designed from the existing design: the same shell, `PageHeader` with tabs, `FilterBar` with Reset, `StatementStrip`, `LedgerTable` with totals, `Panel`, `Money`, `StatusLabel` and dialogs for short forms. The statements follow the `Reports` screen's layout (filters, a printable report body, Excel and PDF export). Accounting gets its own sidebar entry, visible to Finance, the Director and the Auditor.
+
+## D19. Foundations before features
+
+**Decision (06 Dec 2026):** users, roles and permissions, company settings, the audit trail, and notifications and attachments are built before the money modules (roadmap modules 5–8), not after them as first planned. Every module from financial requests onwards is then guarded, audited and able to notify from its first commit, instead of having those added and checked afterwards.
+
+**Access (after leja-suite `ACCESS_CONTROL.md` and rentium `ARCHITECTURE.md` §4.4):**
+- Abilities stay declared in code (`PermissionCatalogue`); roles belong to the company and are edited on the Users & roles screen. The Director role always holds every ability, so an ability added in a later release is the Director's at once and nobody else's until the company gives it out.
+- Deny by default. Every signed-in route names a catalogue ability or is a listed exemption, and the catalogue lists only abilities something checks. Tests hold both directions, so a new page or a stray ability fails the build.
+- What the system refuses, whoever asks: losing the last active Director, switching yourself off, giving more than you hold, and handing out another company's roles, projects or sites. People are switched off, never deleted.
+- The screen offers only what the person may do. Hiding is honesty, not security: every action is still authorised on the server.
+
+**Audit (williamug/audited):**
+- Every model uses `Auditable`, or carries a documented reason it doesn't. The usual reason is an append-only record that writes its own `AuditTrail` entry. A coverage test enforces this, as `CompanyScopeCoverageTest` does for tenancy.
+- The model stub includes `BelongsToCompany` and `Auditable`, so a generated model starts scoped and audited.
+- The log is append-only (D14), never holds sensitive values, and keeps entries for at least five years.

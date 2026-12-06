@@ -389,7 +389,7 @@ Each figure is one grouped query per table. The service gives back strings at sc
 
 ## 7a. Ledger (D18) · *designed, not built*
 
-The double-entry books behind every money record (PRD §5.16). Built in module 6, read by the statements in module 15. Amounts are DECIMAL(18,2) in UGX.
+The double-entry books behind every money record (PRD §5.16). Built in module 10 (ledger foundations), read by the statements in module 17. Amounts are DECIMAL(18,2) in UGX.
 
 ### `accounts`
 Seeded per company with the default chart in D18; Finance adds more.
@@ -398,7 +398,7 @@ Seeded per company with the default chart in D18; Finance adds more.
 The normal balance comes from `type`, never stored. Only accounts without children take entries. An account with entries is switched off, never deleted. A control account takes entries only from its own records.
 
 ### `cost_categories.account_id`
-New column: the project cost account each category posts to. Required once module 6 lands; seeded for the default categories.
+New column: the project cost account each category posts to. Required once the ledger lands; seeded for the default categories.
 
 ### `money_accounts`
 `id`, `company_id`, `account_id` (one ledger account each, unique), `kind` (bank, cash, mobile_money), `name`, `bank_name`, `account_number`, `site_id` (nullable: petty cash held at a site), `is_active`, timestamps.

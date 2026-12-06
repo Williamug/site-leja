@@ -93,18 +93,20 @@ Open <http://localhost:8000> (or your Herd or Valet URL) and sign in with one of
 
 The build order and the scope of each module are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-| #    | Module                                                                                                        | Status  |
-| ---- | ------------------------------------------------------------------------------------------------------------- | ------- |
-| 0    | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell            | Done    |
-| 1    | Projects, sites, assignments, cost categories, contract terms and guarantees                                  | Done    |
-| 2    | Budgets and revisions, with approval and site allocations                                                     | Done    |
-| 3    | Suppliers, supplier invoices, credit notes and balances                                                       | Done    |
-| 4    | Approval rules: amount tiers, approval steps and advance policies                                             | Done    |
-| 5    | Financial requests and approvals                                                                              | Next    |
-| 6    | Ledger foundations: chart of accounts, money accounts, periods, automatic posting                             | Planned |
-| 7–13 | Payments, advances, expense register, dashboards, users and settings, audit screen and notifications, reports | Planned |
-| 14   | Income, variations and progress                                                                               | Planned |
-| 15   | Financial statements: trial balance, income statement, balance sheet, general ledger; period close            | Planned |
+| #     | Module                                                                                             | Status  |
+| ----- | -------------------------------------------------------------------------------------------------- | ------- |
+| 0     | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell | Done    |
+| 1     | Projects, sites, assignments, cost categories, contract terms and guarantees                       | Done    |
+| 2     | Budgets and revisions, with approval and site allocations                                          | Done    |
+| 3     | Suppliers, supplier invoices, credit notes and balances                                            | Done    |
+| 4     | Approval rules: amount tiers, approval steps and advance policies                                  | Done    |
+| 5     | Users, roles and permissions                                                                       | Next    |
+| 6–8   | Company settings, audit trail, notifications and attachments                                       | Planned |
+| 9     | Financial requests and approvals                                                                   | Planned |
+| 10    | Ledger foundations: chart of accounts, money accounts, periods, automatic posting                  | Planned |
+| 11–15 | Payments, advances, expense register, dashboards, reports                                          | Planned |
+| 16    | Income, variations and progress                                                                    | Planned |
+| 17    | Financial statements: trial balance, income statement, balance sheet, general ledger; period close | Planned |
 
 Parts of the design that depend on modules not built yet are shown in place, disabled or empty, with a note saying what will appear there (decision D15).
 
@@ -155,7 +157,7 @@ If a page change doesn't show up, or you see "Unable to locate file in Vite mani
 | Document                                                                                       | What it covers                                                                                                                |
 | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | [`docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md`](<docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md>) | What the system must do, its roles, and the acceptance scenarios                                                              |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md)                                                       | Settled questions (D1–D18), such as approval chains, site allocations and supplier invoices                                   |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md)                                                       | Settled questions (D1–D19), such as approval chains, site allocations and supplier invoices                                   |
 | [`docs/DATABASE.md`](docs/DATABASE.md)                                                         | Tables, columns and rules, as designed and as built                                                                           |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md)                                                           | Build order, module status and open questions                                                                                 |
 | [`docs/SiteLedger-design/`](docs/SiteLedger-design/)                                           | The UI design: every screen (`screens/`), static previews (`preview/`) and handoff notes (`HANDOFF.md`). Pages must match it. |

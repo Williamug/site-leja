@@ -17,21 +17,25 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 2 | Budgets and revisions | Done |
 | 3 | Suppliers, supplier invoices and credit notes | Done |
 | 4 | Approval rules | Done |
-| 5 | Financial requests and approvals | Next |
-| 6 | Ledger foundations: chart of accounts, money accounts, periods, posting (D18) | Planned |
-| 7 | Payments | Planned |
-| 8 | Advances and accountability | Planned |
-| 9 | Expense register and project figures | Planned |
-| 10 | Dashboards: company, project, site | Planned |
-| 11 | Users, roles and company settings | Planned |
-| 12 | Audit trail screen and notifications | Planned |
-| 13 | Reports and Excel export | Planned |
-| 14 | Income, variations and progress (D16 B–D) | Planned |
-| 15 | Financial statements and period close (D18) | Planned |
+| 5 | Users, roles and permissions | Next |
+| 6 | Company settings | Planned |
+| 7 | Audit trail | Planned |
+| 8 | Notifications and attachments | Planned |
+| 9 | Financial requests and approvals | Planned |
+| 10 | Ledger foundations: chart of accounts, money accounts, periods, posting (D18) | Planned |
+| 11 | Payments | Planned |
+| 12 | Advances and accountability | Planned |
+| 13 | Expense register and project figures | Planned |
+| 14 | Dashboards: company, project, site | Planned |
+| 15 | Reports and Excel export | Planned |
+| 16 | Income, variations and progress (D16 B–D) | Planned |
+| 17 | Financial statements and period close (D18) | Planned |
 
-Phase 1 (the MVP, PRD §11) is complete after module 15. Modules 14 and 15 come from the agreed extensions (D16, D18).
+Phase 1 (the MVP, PRD §11) is complete after module 17. Modules 16 and 17 come from the agreed extensions (D16, D18).
 
-The ledger (module 6) comes before payments on purpose: every payment, advance and invoice posts its journal entry from the first day, so there is never a backlog of past records to post later.
+Two rules shape the order:
+- **Foundations before features (D19).** Users, roles and permissions, company settings, the audit trail, notifications and attachments come before the money modules. Every module after them is guarded, audited and able to notify from its first commit, instead of having those added afterwards.
+- **The ledger before payments (D18).** Every payment, advance and invoice posts its journal entry from the first day, so there is never a backlog of past records to post later.
 
 ## Phase 1 modules
 
@@ -41,7 +45,7 @@ Revisions as full snapshots, Project Manager proposes, Director approves or reje
 
 ### 3. Suppliers · done
 Supplier register and profile (designs: `Suppliers`, `SupplierProfile`). Details, category, TIN, contact, payment details visible only with `suppliers.view-bank-details`, switched off rather than deleted.
-Supplier invoices and credit notes were brought forward from Phase 2 (D17): balances owed, overdue, due soon, the statement of account, open invoices and the Invoices tab are real. Payments against invoices arrive with module 6.
+Supplier invoices and credit notes were brought forward from Phase 2 (D17): balances owed, overdue, due soon, the statement of account, open invoices and the Invoices tab are real. Payments against invoices arrive with Payments (module 11).
 **Why now:** a request paid directly to a supplier (D2) needs a supplier to pick.
 **Done when:** suppliers can be added, edited, searched and switched off; bank details are hidden without the ability; invoices and credit notes can be recorded but never edited; balances match the statement; another company's suppliers can't be reached.
 
@@ -50,47 +54,71 @@ Company amount bands and their ordered approval steps (design: `ApprovalRules`),
 **Why now:** a request copies its approval chain from these rules when it is submitted.
 **Done when:** a Director can change the bands and steps, and invalid bands are refused.
 
-### 5. Financial requests and approvals · next
+### 5. Users, roles and permissions · next
+The `UsersRoles` design. Invite people and resend or cancel an invitation; give each a role and the projects and sites they work on; switch them off and back on, never delete them. Roles: the six system roles plus any the company makes, each edited through a permission matrix; the Director role always holds every ability, including ones added later; a role someone holds can't be deleted. The user menu shows each person's role.
+Guards borrowed from leja-suite and rentium, held in services and tests:
+- The company can't lose its last active Director. Nobody switches themselves off.
+- Nobody gives more than they hold: a role, or an ability on a role, that their own role lacks.
+- Roles, projects and sites of another company can't be given.
+- **Every route is guarded.** A test fails when a signed-in route has no catalogue ability and isn't a listed exemption, or names an ability the catalogue doesn't define.
+- **The catalogue matches the code.** Every ability is checked somewhere, and every ability checked is in the catalogue.
+- Sidebar links gate on the same ability as the page they open, so nobody is offered a page that refuses them.
+- Denials are tested through the real HTTP stack, role by role.
+
+**Why now:** every later module adds its abilities to the catalogue and its routes to the coverage test in the same change, so nothing ships unguarded, and a company can be run without a developer seeding users (D19).
+**Done when:** PRD Scenario 6 holds in full, and the guard tests fail when a route or ability is missed.
+
+### 6. Company settings
+The `CompanySettings` design: company profile and logo; currency (locked once transactions exist), time zone, fiscal year start, date format and how amounts show; reference number formats and next numbers; payment methods and the reference each asks for; cost categories (already built, moved under these tabs); notification defaults. Approval rules is already one of the tabs.
+**Done when:** a new company can be set up from the screens alone.
+
+### 7. Audit trail
+Every model is audited from the day it is created (D19):
+- A coverage test fails when a model has neither the `Auditable` trait nor a documented reason. Append-only records that write their own `AuditTrail` entry are the documented case.
+- The model stub is published with `BelongsToCompany` and `Auditable`, so `make:model` starts audited and scoped.
+- The models built so far that lack it get it, or a reason.
+
+The `AuditTrail` screen: filters by user, action, record type, project and date; an entry's before and after values, reason and device; CSV export; read-only. Sensitive fields (passwords, tokens, supplier bank details) never reach the log. Entries are kept at least five years.
+**Done when:** PRD Scenario 7 can be checked from the screen, and a new model without auditing fails the build.
+
+### 8. Notifications and attachments
+In-app and email notifications with each person's preferences over the company defaults (design: `Notifications`), and the scheduler that sends reminders. The attachments service (`DATABASE.md` §8): private disk, downloads checked against the parent record's policy, a warning when the same file is attached twice.
+**Why now:** requests notify their approvers and carry quotations; accountability carries receipts.
+**Done when:** an event reaches in-app and email as each person's preferences say, and an attachment opens only for people allowed to see its record.
+
+### 9. Financial requests and approvals
 Raise, submit, approve (or reduce), return, reject and cancel requests (designs: `Requests`, `RequestDetail`, `MobileNewRequest`). The chain is copied at submission; a requester who holds a step skips it; nobody approves their own request (D4, D12). "Waiting for me" list. Budget check from `ProjectPosition`.
 **Done when:** PRD Scenario 2 holds up to approval, and Scenario 6's "cannot approve own request".
 
-### 6. Ledger foundations (D18)
+### 10. Ledger foundations (D18)
 The double-entry ledger that every later money module posts to. The default chart of accounts in D18 (accounts common to construction companies; Finance adds more), with each cost category mapped to a project cost account. Chart of accounts and money account screens, designed from the existing design (D18). Money accounts (bank, cash, mobile money) with opening balances and transfers. Financial years and monthly periods. One `PostingService` writes balanced journal entries inside the caller's transaction, refuses closed periods and keeps control accounts for their subledgers. Supplier invoices and credit notes (module 3) start posting here; the ones already recorded are posted once by a command. A `ledger:check` command proves the books balance and that each control account equals its subledger.
-**Why now:** payments (module 7) must name the money account they came from and post as they are recorded.
+**Why now:** payments (module 11) must name the money account they came from and post as they are recorded.
 **Done when:** a supplier invoice and a credit note post the right entries; an unbalanced entry or one in a closed period is refused; accounts payable equals what `SupplierPosition` says is owed; another company's ledger can't be reached.
 
-### 7. Payments
+### 11. Payments
 Record one payment per approved request, for the approved amount, from a money account (D10); correct by reversal only. A staff payee opens an advance; a supplier payee writes an expense register row (D2). Payments to a supplier can settle its invoices (D17), with withholding tax, filling the "Paid" figures on the supplier pages. Each payment posts its journal entry (D18).
 **Done when:** Scenario 2 holds end to end, two simultaneous payments on one request can't both succeed, and each payment's entry is in the ledger.
 
-### 8. Advances and accountability
-Advance register and detail (designs: `AdvancesList`, `AdvanceDetail`, `MobileReceipts`). Expense lines submitted with receipts, reviewed line by line, returned lines resubmitted; cash returns to a money account; write-offs with Director approval (D6); due dates and overdue (D8); closing. Accepted lines, returns and write-offs post to the ledger.
+### 12. Advances and accountability
+Advance register and detail (designs: `AdvancesList`, `AdvanceDetail`, `MobileReceipts`). Expense lines submitted with receipts (attachments, module 8), reviewed line by line, returned lines resubmitted; cash returns to a money account; write-offs with Director approval (D6); due dates and overdue (D8); closing. Accepted lines, returns and write-offs post to the ledger.
 **Done when:** PRD Scenarios 3 and 4 hold, and staff advances in the ledger equal what is outstanding on advances.
 
-### 9. Expense register and project figures
+### 13. Expense register and project figures
 The central register (design: `Expenses`) with its source for every row; no manual entry (D13). `ProjectPosition` gains actual and committed, so the Budget tab and Overview show real figures.
 **Done when:** Scenario 3's "project expenditure reflects 800,000, not 1,800,000" holds, Scenario 5 holds in full, and each project's actual equals its project cost in the ledger.
 
-### 10. Dashboards
+### 14. Dashboards
 Company dashboard (`Main`), the rest of the project dashboard (`ProjectDashboard`: cost vs cash, open requests, open advances) and the site dashboard (`SiteDashboard`, `MobileSiteHome`).
 **Done when:** every figure on them comes from `ProjectPosition` and matches the Budget tab.
 
-### 11. Users, roles and company settings
-Invite and deactivate users, assign roles and project scope, permission matrix (`UsersRoles`); company profile, fiscal year, date format, categories, numbering (`CompanySettings`).
-**Done when:** a company can be run without a developer seeding users, and Scenario 6 holds in full.
-
-### 12. Audit trail screen and notifications
-Filterable audit log with before and after values (`AuditTrail`); in-app and email notifications with preferences (`Notifications`); scheduled overdue-advance reminders.
-**Done when:** PRD Scenario 7 can be checked from the screen, and the PRD §5.14 events notify the right people.
-
-### 13. Reports and Excel export
+### 15. Reports and Excel export
 The PRD §5.13 company, project and employee reports on screen, filtered, exported to Excel (D13). PDF export comes later.
 **Done when:** the MVP success condition in PRD §11 is met.
 
-### 14. Income, variations and progress (D16 B–D)
+### 16. Income, variations and progress (D16 B–D)
 Client certificates and receipts, variations, and progress updates, as designed in `DATABASE.md` §3a–3c. Certificates and receipts post revenue, retention, client advance recovery, VAT and withholding tax to the ledger (D18).
 
-### 15. Financial statements and period close (D18)
+### 17. Financial statements and period close (D18)
 Trial balance, income statement (company and per project), balance sheet, general ledger, cash book per money account, aged payables and receivables, withholding tax and VAT summaries (PRD §5.16). Manual journals, prepared and posted under different permissions, never to a control account. Period close, and year-end close to retained earnings. Bank reconciliation.
 Screens are designed from the existing design, with the statements following the `Reports` layout (D18).
 **Done when:** PRD Scenario 8 holds, the trial balance and balance sheet balance on the demo data, and every statement figure opens the entries behind it.
