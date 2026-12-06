@@ -44,6 +44,8 @@ export type PendingRevision = {
     allocations_changed: boolean;
     net_change: MoneyValue;
     total: MoneyValue;
+    /** Who could decide it: holders of budgets.approve who can see the project, except the proposer. */
+    approvers: string[];
     can: { edit: boolean; decide: boolean };
 };
 

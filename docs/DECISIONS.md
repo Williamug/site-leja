@@ -55,7 +55,8 @@ Each company configures amount bands that build a sequential approval chain. Def
 
 ## D5. Budget revisions and site allocations
 
-- The Project Manager proposes a budget revision. The Director approves it.
+- The Project Manager proposes a budget revision. **Anyone whose role holds `budgets.approve`** and who can see the project approves or rejects it, never the person who proposed it (decided 06 Dec 2026). Out of the box only the Director role holds it; a company gives it to other roles in Users & roles. The budget page names who can approve the revision in progress, and Approval rules lists the roles that hold it.
+- The New Project form has no budget. The original budget (Rev 0) is proposed on the project's Budget tab like any revision (decided 06 Dec 2026).
 - Every revision keeps its author, reason, approver and date. Budgets are never overwritten.
 - Site allocations are optional.
 - The sum of site allocations cannot exceed the project's revised budget. Any unallocated remainder stays at project level.

@@ -159,7 +159,22 @@ const draftEditUrl = computed(() =>
         : null,
 );
 
-/** The Director's decision: one comment, approve or reject. */
+/**
+ * Who can decide the revision in progress, as "Grace Namuli or Peter
+ * Okello". The names come from the server; null when nobody can.
+ */
+const approvers = computed(() => {
+    const names = props.pending?.approvers ?? [];
+
+    return names.length === 0
+        ? null
+        : new Intl.ListFormat('en', { type: 'disjunction' }).format(names);
+});
+
+const nobodyCanApprove =
+    'Nobody else can approve it yet: give someone the Approve budgets permission for this project.';
+
+/** The approver's decision: one comment, approve or reject. */
 const decision = useForm({ comment: '' });
 
 /** Errors the service raises against the revision itself. */
@@ -228,18 +243,19 @@ function decide(verb: 'approve' | 'reject'): void {
             <StatementStrip v-if="hasApprovedBudget" :figures="figures" />
             <EmptyState v-else-if="pending">
                 No approved budget yet. {{ pending.reference }} proposes the
-                original budget and needs a Director's approval.
+                original budget and is waiting for approval.
             </EmptyState>
             <EmptyState v-else>
                 No budget yet. The Project Manager proposes the original budget
-                by cost category, and a Director approves it.
+                by cost category, and someone who can approve budgets approves
+                it.
             </EmptyState>
         </Panel>
 
         <Panel v-if="selected" title="Budget by cost category">
             <template v-if="categories.pending_label" #aside>
                 The italic column shows {{ pending?.reference }}. It has no
-                effect until a Director approves it.
+                effect until it is approved.
             </template>
             <LedgerTable
                 :columns="categoryColumns"
@@ -433,10 +449,15 @@ function decide(verb: 'approve' | 'reject'): void {
                             <InputError :message="errors.revision" />
                         </div>
                         <p class="text-small text-ink-2">
-                            Approval needed:
-                            <b class="font-semibold text-ink">Director</b>.
-                            Every budget, and every change to it, is approved by
-                            a Director.
+                            <template v-if="approvers"
+                                >Approval needed:
+                                <b class="font-semibold text-ink">{{
+                                    approvers
+                                }}</b
+                                >. Nobody approves a budget they
+                                proposed.</template
+                            >
+                            <template v-else>{{ nobodyCanApprove }}</template>
                         </p>
                         <div class="flex flex-wrap gap-2">
                             <Button type="submit" :disabled="processing"
@@ -455,7 +476,7 @@ function decide(verb: 'approve' | 'reject'): void {
                         Being prepared by {{ pending.proposed_by }}.
                     </p>
 
-                    <!-- Submitted: the reason, then the Director's decision. -->
+                    <!-- Submitted: the reason, then the approver's decision. -->
                     <template v-else>
                         <p class="text-small">
                             {{ pending.reason ?? 'No reason given.' }}
@@ -509,7 +530,11 @@ function decide(verb: 'approve' | 'reject'): void {
                             </div>
                         </form>
                         <p v-else class="text-small text-ink-2">
-                            Waiting for a Director's decision.
+                            {{
+                                approvers
+                                    ? `Waiting for a decision from ${approvers}.`
+                                    : nobodyCanApprove
+                            }}
                         </p>
                     </template>
                 </div>

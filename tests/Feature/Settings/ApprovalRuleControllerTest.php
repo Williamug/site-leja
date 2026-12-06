@@ -63,6 +63,8 @@ test('a request\'s chain comes from the tier its amount falls in', function (str
 ]);
 
 test('the page shows the tiers and policies', function () {
+    User::factory()->withSystemRole('Director')->create(['company_id' => $this->director->company_id]);
+
     $this->actingAs($this->director)
         ->get(route('approval-rules.edit'))
         ->assertOk()
@@ -74,6 +76,7 @@ test('the page shows the tiers and policies', function () {
             ->where('tiers.2.max', null)
             ->where('tiers.2.stages', ['project_manager', 'finance_manager', 'director'])
             ->where('policies.accountability_days', '7')
+            ->where('budgetApproverRoles', ['Director'])
             ->has('history', 1));
 });
 

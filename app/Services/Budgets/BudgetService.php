@@ -16,7 +16,8 @@ use Illuminate\Validation\ValidationException;
  *
  * The Project Manager opens a draft revision, which starts as a copy of the
  * budget in force, changes its lines and site allocations, and submits it
- * with a reason. The Director approves or rejects it. Approved revisions are
+ * with a reason. Someone holding budgets.approve (by default the Director),
+ * other than the proposer, approves or rejects it. Approved revisions are
  * never changed again, so the original budget, every revision and the
  * budget in force can always be read back.
  *
@@ -110,7 +111,7 @@ class BudgetService
     }
 
     /**
-     * Send a draft to the Director. A reason is required for every revision
+     * Send a draft for approval. A reason is required for every revision
      * after the original budget, and the revision must budget something.
      */
     public function submit(BudgetRevision $revision, ?string $reason): BudgetRevision

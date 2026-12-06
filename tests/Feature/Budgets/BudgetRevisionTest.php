@@ -4,9 +4,12 @@ use App\Enums\BudgetRevisionStatus;
 use App\Models\AuditLog;
 use App\Models\BudgetRevision;
 use App\Models\CostCategory;
+use App\Models\Permission;
 use App\Models\Project;
 use App\Models\Site;
 use App\Models\User;
+use App\Support\AccessCache;
+use Inertia\Testing\AssertableInertia as Assert;
 
 const PROPOSER_ABILITIES = ['projects.view', 'budgets.view', 'budgets.propose'];
 const DIRECTOR_ABILITIES = ['projects.view', 'projects.view-all', 'budgets.view', 'budgets.approve'];
@@ -289,4 +292,42 @@ test('a project manager cannot propose a budget for a project they cannot see', 
     $this->actingAs($manager)
         ->post(route('projects.budget.revisions.store', $notTheirs))
         ->assertForbidden();
+});
+
+test('anyone whose role holds budgets.approve can decide, not only a Director', function () {
+    [$manager, $project, $materials] = budgetedProject();
+    $revision = proposeBudget($manager, $project, [$materials->id => '4000000000']);
+    $finance = User::factory()->withSystemRole('Finance Manager')->create(['company_id' => $manager->company_id]);
+
+    $this->actingAs($finance)
+        ->post(route('projects.budget.revisions.approve', [$project, $revision]))
+        ->assertForbidden();
+
+    $finance->role->permissions()->attach(Permission::query()->where('name', 'budgets.approve')->sole());
+    AccessCache::bump($finance->company_id);
+
+    $this->actingAs($finance)
+        ->post(route('projects.budget.revisions.approve', [$project, $revision]))
+        ->assertRedirect(route('projects.budget', $project));
+
+    expect($revision->refresh())
+        ->status->toBe(BudgetRevisionStatus::Approved)
+        ->decided_by->toBe($finance->id);
+});
+
+test('the revision in progress names who can approve it', function () {
+    [$manager, $project, $materials] = budgetedProject();
+    $manager->role->permissions()->attach(Permission::query()->where('name', 'budgets.approve')->sole());
+    AccessCache::bump($manager->company_id);
+    $approver = User::factory()->withAbilities(DIRECTOR_ABILITIES)->create(['company_id' => $manager->company_id, 'name' => 'Grace Namuli']);
+    User::factory()->withAbilities(DIRECTOR_ABILITIES)->create(['company_id' => $manager->company_id, 'is_active' => false]);
+    User::factory()->withAbilities(['projects.view', 'budgets.view', 'budgets.approve'])->create(['company_id' => $manager->company_id]);
+    User::factory()->withAbilities(DIRECTOR_ABILITIES)->create();
+    proposeBudget($manager, $project, [$materials->id => '4000000000']);
+
+    $this->actingAs($approver)
+        ->get(route('projects.budget', $project))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('pending.approvers', ['Grace Namuli'])
+            ->where('pending.can.decide', true));
 });
