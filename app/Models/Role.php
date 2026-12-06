@@ -19,11 +19,12 @@ use Williamug\Audited\Traits\Auditable;
  * @property string $name
  * @property string|null $description
  * @property bool $is_system
+ * @property bool $grants_everything
  * @property bool $is_active
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['company_id', 'name', 'description', 'is_system', 'is_active'])]
+#[Fillable(['company_id', 'name', 'description', 'is_system', 'grants_everything', 'is_active'])]
 class Role extends Model
 {
     /** @use HasFactory<RoleFactory> */
@@ -39,6 +40,7 @@ class Role extends Model
      */
     protected $attributes = [
         'is_system' => false,
+        'grants_everything' => false,
         'is_active' => true,
     ];
 
@@ -71,6 +73,7 @@ class Role extends Model
     {
         return [
             'is_system' => 'boolean',
+            'grants_everything' => 'boolean',
             'is_active' => 'boolean',
         ];
     }

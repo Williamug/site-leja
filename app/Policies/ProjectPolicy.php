@@ -44,6 +44,14 @@ class ProjectPolicy
         return $user->can('sites.create') && $project->isVisibleTo($user);
     }
 
+    /**
+     * The project's Sites tab.
+     */
+    public function viewSites(User $user, Project $project): bool
+    {
+        return $user->can('sites.view') && $project->isVisibleTo($user);
+    }
+
     public function viewBudget(User $user, Project $project): bool
     {
         return $user->can('budgets.view') && $project->isVisibleTo($user);

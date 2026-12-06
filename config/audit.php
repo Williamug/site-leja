@@ -143,6 +143,8 @@ return [
     */
     'api_routes' => env('AUDIT_API_ROUTES', false),
     'api_prefix' => 'audited/api',
-    'api_middleware' => ['web', 'auth'],
+    // Only people who may see the audit trail reach its data (D19). The
+    // AuditLog model keeps them inside their own company.
+    'api_middleware' => ['web', 'auth', 'can:audit.view'],
 
 ];

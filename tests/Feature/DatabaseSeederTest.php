@@ -8,10 +8,12 @@ use App\Models\BudgetRevision;
 use App\Models\Company;
 use App\Models\Project;
 use App\Models\ProjectGuarantee;
+use App\Models\Role;
 use App\Models\Scopes\CompanyContext;
 use App\Models\Site;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Models\UserInvitation;
 use App\Services\Reporting\SupplierPosition;
 use Database\Seeders\DemoCompanySeeder;
 
@@ -126,4 +128,18 @@ test('each company gets the default approval tiers, and Nile Crest has a change 
         ->and(CompanyContext::runFor($secondCompany->id, fn () => ApprovalRule::query()->count()))->toBe(3)
         ->and($mainCompany->budget_alert_percent)->toBe('85.00')
         ->and(CompanyContext::runFor($mainCompany->id, fn () => AuditLog::query()->where('tags->area', 'approval-rules')->where('user_name', 'Grace Namuli')->count()))->toBe(2);
+});
+
+test('the sample data has a company-made role and an invitation waiting', function () {
+    $this->seed();
+
+    $company = Company::query()->where('name', DemoCompanySeeder::MAIN_COMPANY)->sole();
+    $supervisor = Role::query()->acrossAllCompanies()->where('company_id', $company->id)->where('name', 'Site Supervisor')->sole();
+    $invitation = UserInvitation::query()->acrossAllCompanies()->where('company_id', $company->id)->sole();
+
+    expect($supervisor->is_system)->toBeFalse()
+        ->and($supervisor->permissions()->pluck('name'))->toContain('requests.create')->not->toContain('requests.approve')
+        ->and($invitation->isPending())->toBeTrue()
+        ->and($invitation->hasExpired())->toBeFalse()
+        ->and(User::query()->where('email', 'director@example.com')->value('last_active_at'))->not->toBeNull();
 });

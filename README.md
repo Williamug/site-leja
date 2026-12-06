@@ -46,6 +46,7 @@ A small second company that shows tenant isolation: none of Nile Crest's data is
 
 - **Projects:** 7 for Nile Crest, one in each status (active, planning, on hold, completed, cancelled, draft), with sites, assignments, contract terms and guarantees. Lakeside has 1. The main example is _Kira Heights Apartments — Block B_.
 - **Budgets:** original and revised budgets with history, including a draft, a submitted revision waiting for a decision, and a rejected one. Kira Heights went from 4.0bn (Rev 0) to 4.2bn (Rev 1) and has Rev 2 in draft.
+- **Users & roles:** the six system roles plus _Site Supervisor_, a role the company made itself, and an invitation waiting for _Esther Namata_ (Project Manager). Invitations are emailed; locally they go to the mail log.
 - **Suppliers:** 15 for Nile Crest and 2 for Lakeside, with contacts, TINs, terms and bank or mobile money details. Open invoices and credit notes make up 527,300,000 owed across 14 suppliers, of which 28,990,000 is overdue. _Lubega Steel & Hardware Ltd_ matches the design's supplier profile.
 
 Supplier invoice dates are set relative to the day you seed, so the overdue and due-soon figures look the same whenever you reseed.

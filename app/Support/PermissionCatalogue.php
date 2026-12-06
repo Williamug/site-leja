@@ -150,6 +150,33 @@ class PermissionCatalogue
     }
 
     /**
+     * Modules whose abilities are declared before their pages exist, and the
+     * roadmap module that brings them. Their abilities can be given out now,
+     * so roles are ready, but nothing checks them yet: the role editor says
+     * so (D15), and the catalogue coverage test lets them go unchecked until
+     * their module lands, when the entry is removed.
+     *
+     * @var array<string, string>
+     */
+    public const PENDING_MODULES = [
+        'requests' => 'Financial requests',
+        'payments' => 'Payments',
+        'advances' => 'Advances and accountability',
+        'expenses' => 'Expense register',
+        'reports' => 'Reports',
+        'audit' => 'Audit trail',
+    ];
+
+    /**
+     * The module that will bring a pending module's pages, or null when its
+     * abilities are already enforced.
+     */
+    public static function pendingModule(string $module): ?string
+    {
+        return self::PENDING_MODULES[$module] ?? null;
+    }
+
+    /**
      * Every ability name, `module.verb`.
      *
      * @return array<int, string>
@@ -179,7 +206,10 @@ class PermissionCatalogue
      * administrator is not a business approver (PRD §4.8). Procurement Officer
      * and Storekeeper are added with their modules in Phase 2.
      *
-     * @return array<string, array{description: string, abilities: array<int, string>}>
+     * The Director grants everything: it holds every ability, including ones a
+     * later release adds, and can't be edited down (D19).
+     *
+     * @return array<string, array{description: string, abilities: array<int, string>, grants_everything?: bool}>
      */
     public static function systemRoles(): array
     {
@@ -192,6 +222,7 @@ class PermissionCatalogue
             'Director' => [
                 'description' => 'Owner or director. Sees everything and gives final approval.',
                 'abilities' => self::names(),
+                'grants_everything' => true,
             ],
             'Finance Manager' => [
                 'description' => 'Reviews requests, records payments and reviews accountabilities.',

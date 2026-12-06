@@ -1,5 +1,6 @@
 import ApprovalRuleController from '@/actions/App/Http/Controllers/Settings/ApprovalRuleController';
 import CostCategoryController from '@/actions/App/Http/Controllers/Settings/CostCategoryController';
+import UserController from '@/actions/App/Http/Controllers/Access/UserController';
 import type { TabItem } from '@/types';
 
 /**
@@ -7,20 +8,19 @@ import type { TabItem } from '@/types';
  * ApprovalRules). Sections whose module is not built are shown, disabled.
  */
 export function companySettingsTabs(
-    current: 'approval-rules' | 'cost-categories',
+    current: 'approval-rules' | 'cost-categories' | 'users',
 ): TabItem[] {
     return [
         {
             title: 'Company & financial set-up',
             href: '#',
             disabled: true,
-            hint: 'Available with the Users, roles and settings module',
+            hint: 'Available with the Company settings module',
         },
         {
             title: 'Users & roles',
-            href: '#',
-            disabled: true,
-            hint: 'Available with the Users, roles and settings module',
+            href: UserController.index.url(),
+            current: current === 'users',
         },
         {
             title: 'Approval rules & policies',

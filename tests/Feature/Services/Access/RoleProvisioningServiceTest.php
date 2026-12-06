@@ -85,3 +85,24 @@ test('the auditor holds no ability that changes records', function () {
 
     expect($changing)->each->toEndWith('.view');
 });
+
+test('running again leaves a system role as the company edited it', function () {
+    $company = Company::factory()->create();
+    $service = app(RoleProvisioningService::class);
+    $service->provisionSystemRoles($company);
+    $siteManager = Role::query()->acrossAllCompanies()->where('company_id', $company->id)->where('name', 'Site Manager')->sole();
+    $siteManager->permissions()->sync(Permission::query()->where('name', 'dashboard.view')->pluck('id'));
+
+    $service->provisionSystemRoles($company);
+
+    expect($siteManager->permissions()->pluck('name')->all())->toBe(['dashboard.view']);
+});
+
+test('the Director role grants everything', function () {
+    $company = Company::factory()->create();
+
+    app(RoleProvisioningService::class)->provisionSystemRoles($company);
+
+    expect(Role::query()->acrossAllCompanies()->where('company_id', $company->id)->where('grants_everything', true)->pluck('name')->all())
+        ->toBe(['Director']);
+});

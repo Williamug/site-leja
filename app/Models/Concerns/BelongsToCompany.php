@@ -38,8 +38,9 @@ trait BelongsToCompany
     }
 
     /**
-     * Query across every company. For console commands and tests only, never
-     * reachable from a user request.
+     * Query across every company. For console commands and tests, and for a
+     * lookup that is itself the proof of access (an invitation token, whose
+     * holder has no company yet). Never for anything a user browses.
      *
      * @param  Builder<static>  $query
      * @return Builder<static>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link, router } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { LogOut, Settings } from '@lucide/vue';
 import {
     DropdownMenuGroup,
@@ -21,12 +21,23 @@ const handleLogout = () => {
 };
 
 defineProps<Props>();
+
+// Show people what they are: the role under their name (D19).
+const page = usePage();
 </script>
 
 <template>
     <DropdownMenuLabel class="p-0 font-normal">
         <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
             <UserInfo :user="user" :show-email="true" />
+        </div>
+        <div class="px-1 pb-1.5 text-xs">
+            <span v-if="page.props.auth.role" class="text-muted-foreground">{{
+                page.props.auth.role
+            }}</span>
+            <span v-else class="text-status-amber"
+                >No role · can do nothing</span
+            >
         </div>
     </DropdownMenuLabel>
     <DropdownMenuSeparator />
