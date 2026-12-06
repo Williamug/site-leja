@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import SupplierController from '@/actions/App/Http/Controllers/Suppliers/SupplierController';
 import ComingSoonButton from '@/components/ComingSoonButton.vue';
 import EmptyState from '@/components/EmptyState.vue';
@@ -76,6 +76,24 @@ const statuses: Option[] = [
     { value: 'inactive', label: 'Switched off' },
     { value: 'all', label: 'All' },
 ];
+
+const hasFilters = computed(
+    () =>
+        !!props.filters.search ||
+        !!props.filters.category ||
+        !!props.filters.project ||
+        !!props.filters.balance ||
+        props.filters.status !== 'active',
+);
+
+function resetFilters(): void {
+    category.value = null;
+    project.value = null;
+    balance.value = null;
+    status.value = 'active';
+    search.value = '';
+    router.get(SupplierController.index.url(), {}, { replace: true });
+}
 
 function applyFilters(): void {
     router.get(
@@ -196,8 +214,16 @@ const columns: LedgerColumn[] = [
                 placeholder="Search suppliers"
                 aria-label="Search suppliers by name, reference, TIN or contact"
                 title="Name, reference, TIN or contact. Press Enter to search."
-                class="h-10 w-56"
+                class="h-10 w-48"
             />
+            <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                :disabled="!hasFilters"
+                @click="resetFilters"
+                >Reset</Button
+            >
         </form>
     </FilterBar>
 

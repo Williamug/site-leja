@@ -13,3 +13,5 @@ The Laravel Boost guidelines in `AGENTS.md` also apply. These rules come first w
 ## Design
 
 - Pages must match the screens in `docs/SiteLedger-design/` (see `HANDOFF.md`). Parts that depend on modules not built yet are shown in place, disabled or empty, saying what will appear (D15).
+- Every filter bar has a **Reset** button after the filters. It clears every filter back to the page's defaults and is disabled when nothing is filtered.
+- Dropdowns are always `SearchableSelect`, never a native select. Size one in a filter bar with a width class, such as `class="w-48"`.

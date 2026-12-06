@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import ProjectController from '@/actions/App/Http/Controllers/Projects/ProjectController';
 import EmptyState from '@/components/EmptyState.vue';
 import FilterBar from '@/components/FilterBar.vue';
@@ -25,6 +25,16 @@ const props = defineProps<{
 
 const status = ref<string | number | null>(props.filters.status);
 const search = ref(props.filters.search ?? '');
+
+const hasFilters = computed(
+    () => !!props.filters.status || !!props.filters.search,
+);
+
+function resetFilters(): void {
+    status.value = null;
+    search.value = '';
+    router.get(ProjectController.index.url(), {}, { replace: true });
+}
 
 function applyFilters(): void {
     router.get(
@@ -97,6 +107,14 @@ const columns: LedgerColumn[] = [
                 class="h-9 w-64"
             />
             <Button type="submit" variant="outline" size="sm">Search</Button>
+            <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                :disabled="!hasFilters"
+                @click="resetFilters"
+                >Reset</Button
+            >
         </form>
     </FilterBar>
 
