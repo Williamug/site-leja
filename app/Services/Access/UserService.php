@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\UserInvitation;
 use App\Notifications\UserInvited;
 use App\Support\AccessCache;
+use App\Support\AuditTrail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -155,8 +156,20 @@ class UserService
             }
         }
 
-        return DB::transaction(function () use ($user, $role, $assignments, $phone, $jobTitle, $actor): User {
+        $oldRole = $user->role;
+
+        return DB::transaction(function () use ($user, $role, $oldRole, $assignments, $phone, $jobTitle, $actor): User {
             $user->forceFill(['role_id' => $role->id, 'phone' => $phone, 'job_title' => $jobTitle])->save();
+
+            if ($oldRole?->id !== $role->id) {
+                AuditTrail::record(
+                    'users.edit',
+                    "Moved {$user->name} from ".($oldRole->name ?? 'no role')." to {$role->name}.",
+                    $user,
+                    before: ['role' => $oldRole?->name],
+                    after: ['role' => $role->name],
+                );
+            }
 
             if ($assignments !== null) {
                 $this->syncAssignments($user, $assignments, $actor);
@@ -176,12 +189,14 @@ class UserService
         $this->assertNotLastWithEverything($user);
 
         $user->forceFill(['is_active' => false])->save();
+        AuditTrail::record('users.edit', "Switched off {$user->name}.", $user, before: ['is_active' => true], after: ['is_active' => false]);
     }
 
     public function reactivate(User $user, User $actor): void
     {
         $this->assertCanGive($actor, $user->role);
         $user->forceFill(['is_active' => true])->save();
+        AuditTrail::record('users.edit', "Switched {$user->name} back on.", $user, before: ['is_active' => false], after: ['is_active' => true]);
     }
 
     /**

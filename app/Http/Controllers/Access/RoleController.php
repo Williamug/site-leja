@@ -15,12 +15,39 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * The role editor (D19): a role's name and the abilities it grants, ticked
- * by module. A page rather than a dialog, because it has one box per ability.
+ * User management › Roles & permissions (D19): the company's roles, what
+ * each can do, and the role editor, where a role's permissions are ticked by
+ * module. The editor is a page rather than a dialog, because it has one box
+ * per permission.
  */
 class RoleController extends Controller
 {
     public function __construct(private RoleService $roles, private PermissionRegistry $registry) {}
+
+    public function index(Request $request): Response
+    {
+        Gate::authorize('users.view');
+
+        $roles = Role::query()->with('permissions:id,name')->withCount('users')
+            ->orderByDesc('grants_everything')->orderByDesc('is_system')->orderBy('name')->get();
+        $total = count(PermissionCatalogue::names());
+
+        return Inertia::render('access/Roles', [
+            'roles' => $roles->map(fn (Role $role): array => [
+                'id' => $role->id,
+                'name' => $role->name,
+                'description' => $role->description,
+                'is_system' => $role->is_system,
+                'grants_everything' => $role->grants_everything,
+                'is_active' => $role->is_active,
+                'users' => $role->users_count,
+                'permissions' => count(RoleSummary::abilitiesOf($role)),
+            ])->values(),
+            'totalPermissions' => $total,
+            'matrix' => RoleSummary::rows($roles),
+            'can' => ['manage' => $request->user()->can('roles.manage')],
+        ]);
+    }
 
     public function create(Request $request): Response
     {
@@ -35,7 +62,7 @@ class RoleController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$role->name} created."]);
 
-        return to_route('users.index');
+        return to_route('roles.index');
     }
 
     public function edit(Request $request, Role $role): Response
@@ -51,7 +78,7 @@ class RoleController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$role->name} saved. It applies from each person's next click."]);
 
-        return to_route('users.index');
+        return to_route('roles.index');
     }
 
     public function destroy(Role $role): RedirectResponse
@@ -61,7 +88,7 @@ class RoleController extends Controller
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "{$role->name} deleted."]);
 
-        return to_route('users.index');
+        return to_route('roles.index');
     }
 
     private function form(Request $request, ?Role $role): Response
@@ -69,7 +96,7 @@ class RoleController extends Controller
         $held = $this->registry->permissionsFor($request->user());
         $granted = $role === null ? [] : RoleSummary::abilitiesOf($role->load('permissions:id,name'));
 
-        return Inertia::render('company/RoleForm', [
+        return Inertia::render('access/RoleForm', [
             'role' => $role === null ? null : [
                 'id' => $role->id,
                 'name' => $role->name,

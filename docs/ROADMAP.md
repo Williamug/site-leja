@@ -17,8 +17,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 2 | Budgets and revisions | Done |
 | 3 | Suppliers, supplier invoices and credit notes | Done |
 | 4 | Approval rules | Done |
-| 5 | Users, roles and permissions | Next |
-| 6 | Company settings | Planned |
+| 5 | User management: users, roles and permissions | Done |
+| 6 | Company settings | Next |
 | 7 | Audit trail | Planned |
 | 8 | Notifications and attachments | Planned |
 | 9 | Financial requests and approvals | Planned |
@@ -54,11 +54,11 @@ Company amount bands and their ordered approval steps (design: `ApprovalRules`),
 **Why now:** a request copies its approval chain from these rules when it is submitted.
 **Done when:** a Director can change the bands and steps, and invalid bands are refused.
 
-### 5. Users, roles and permissions · next
-The `UsersRoles` design. Invite people by email (phone invitations wait for an SMS provider, D19) and resend or cancel an invitation; give each a role and the projects and sites they work on; switch them off and back on, never delete them. Roles: the six system roles plus any the company makes, each edited through a permission matrix; the Director role always holds every ability, including ones added later; a role someone holds can't be deleted. The user menu shows each person's role.
+### 5. User management: users, roles and permissions · done
+The `UsersRoles` design, as its own module in the header with a sidebar for **Users** and **Roles & permissions** (D19). Invite people by email (phone invitations wait for an SMS provider, D19) and resend or cancel an invitation; give each a role and the projects and sites they work on; switch them off and back on, never delete them. Roles: the six system roles plus any the company makes, each edited through a permission matrix; the Director role always holds every ability, including ones added later; a role someone holds can't be deleted. The user menu shows each person's role.
 Guards borrowed from leja-suite and rentium, held in services and tests:
 - The company can't lose its last active Director. Nobody switches themselves off.
-- Nobody gives more than they hold: a role, or an ability on a role, that their own role lacks.
+- Anyone who manages users may give any role except the Director's, which only a Director gives or manages. Nobody adds a permission to a role unless they hold it.
 - Roles, projects and sites of another company can't be given.
 - **Every route is guarded.** A test fails when a signed-in route has no catalogue ability and isn't a listed exemption, or names an ability the catalogue doesn't define.
 - **The catalogue matches the code.** Every ability is checked somewhere, and every ability checked is in the catalogue.
@@ -68,8 +68,8 @@ Guards borrowed from leja-suite and rentium, held in services and tests:
 **Why now:** every later module adds its abilities to the catalogue and its routes to the coverage test in the same change, so nothing ships unguarded, and a company can be run without a developer seeding users (D19).
 **Done when:** PRD Scenario 6 holds in full, and the guard tests fail when a route or ability is missed.
 
-### 6. Company settings
-The `CompanySettings` design: company profile and logo; currency (locked once transactions exist), time zone, fiscal year start, date format and how amounts show; reference number formats and next numbers; payment methods and the reference each asks for; cost categories (already built, moved under these tabs); notification defaults. Approval rules is already one of the tabs.
+### 6. Company settings · next
+The `CompanySettings` design: company profile and logo; currency (locked once transactions exist), time zone, fiscal year start, date format and how amounts show; reference number formats and next numbers; payment methods and the reference each asks for; cost categories (already built, moved under these tabs); notification defaults. Approval rules is already one of the tabs. Users and roles are not a tab here: they live in User management (D19). Every change is written to the audit trail with before and after values.
 **Done when:** a new company can be set up from the screens alone.
 
 ### 7. Audit trail

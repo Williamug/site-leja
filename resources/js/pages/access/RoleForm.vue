@@ -2,16 +2,13 @@
 import { Form, Head, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import RoleController from '@/actions/App/Http/Controllers/Access/RoleController';
-import UserController from '@/actions/App/Http/Controllers/Access/UserController';
+import UserManagementShell from '@/components/access/UserManagementShell.vue';
 import InputError from '@/components/InputError.vue';
-import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import Panel from '@/components/Panel.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { companySettingsTabs } from '@/lib/companySettings';
 
 type Ability = { name: string; description: string; held: boolean };
 type Module = {
@@ -39,9 +36,9 @@ const selected = ref<string[]>([...props.granted]);
 const locked = computed(() => props.role?.grants_everything ?? false);
 
 /**
- * A box can be ticked only for an ability the editor holds, unless the role
- * already has it (D19: nobody gives more than they hold). The server checks
- * again.
+ * A box can be ticked only for a permission the editor holds, unless the
+ * role already has it (D19: nobody gives a permission they don't hold). The
+ * server checks again.
  */
 function canTick(ability: Ability): boolean {
     return (
@@ -63,19 +60,24 @@ function allTicked(module: Module): boolean {
 <template>
     <Head :title="role ? role.name : 'New role'" />
 
-    <PageHeader
-        width="form"
+    <UserManagementShell
+        section="roles"
         :title="role ? role.name : 'New role'"
-        :tabs="companySettingsTabs('users')"
+        :breadcrumbs="[
+            { title: 'Roles & permissions', href: RoleController.index.url() },
+            { title: role ? role.name : 'New role', href: '#' },
+        ]"
     >
-        <template v-if="role">
-            {{ role.users }}
-            {{ role.users === 1 ? 'person holds' : 'people hold' }}
-            this role. A change applies from each person's next click.
-        </template>
-        <template v-else>
-            Name the role and tick what it may do. You can only give abilities
-            you hold yourself.
+        <template #intro>
+            <template v-if="role">
+                {{ role.users }}
+                {{ role.users === 1 ? 'person holds' : 'people hold' }}
+                this role. A change applies from each person's next click.
+            </template>
+            <template v-else>
+                Name the role and tick the permissions it gives. You can only
+                give permissions you hold yourself.
+            </template>
         </template>
         <template v-if="role" #status>
             <StatusLabel v-if="role.grants_everything" tone="ink"
@@ -85,9 +87,7 @@ function allTicked(module: Module): boolean {
                 >System role</StatusLabel
             >
         </template>
-    </PageHeader>
 
-    <PageContent width="form">
         <Form
             v-bind="
                 role
@@ -126,10 +126,10 @@ function allTicked(module: Module): boolean {
                 </div>
             </Panel>
 
-            <Panel title="What it may do">
+            <Panel title="Permissions">
                 <template #aside>
                     <template v-if="locked"
-                        >The {{ role?.name }} role holds every ability,
+                        >The {{ role?.name }} role holds every permission,
                         including new ones, so the company can always be
                         run.</template
                     >
@@ -196,8 +196,8 @@ function allTicked(module: Module): boolean {
                                 <span
                                     v-if="!ability.held && !locked"
                                     class="block text-small"
-                                    >You don't hold this, so you can't give
-                                    it.</span
+                                    >You don't hold this permission, so you
+                                    can't give it.</span
                                 >
                             </span>
                         </label>
@@ -211,7 +211,7 @@ function allTicked(module: Module): boolean {
                     role ? 'Save role' : 'Create role'
                 }}</Button>
                 <Button variant="outline" as-child>
-                    <Link :href="UserController.index.url()">{{
+                    <Link :href="RoleController.index.url()">{{
                         locked ? 'Back' : 'Cancel'
                     }}</Link>
                 </Button>
@@ -237,5 +237,5 @@ function allTicked(module: Module): boolean {
             >
             <InputError :message="errors.role" />
         </Form>
-    </PageContent>
+    </UserManagementShell>
 </template>

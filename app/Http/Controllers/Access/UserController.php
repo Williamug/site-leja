@@ -21,9 +21,9 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Settings › Users & roles (design: UsersRoles): who works in the company,
- * their role and the projects they reach, pending invitations, and what each
- * role can do.
+ * User management › Users (design: UsersRoles): who works in the company,
+ * their role and the projects they reach, and pending invitations. What each
+ * role can do lives on Roles & permissions (RoleController).
  */
 class UserController extends Controller
 {
@@ -34,7 +34,7 @@ class UserController extends Controller
         Gate::authorize('users.view');
 
         $actor = $request->user();
-        $roles = Role::query()->with('permissions:id,name')->withCount('users')->orderByDesc('grants_everything')->orderByDesc('is_system')->orderBy('name')->get();
+        $roles = Role::query()->with('permissions:id,name')->orderByDesc('grants_everything')->orderByDesc('is_system')->orderBy('name')->get();
         $abilitiesByRole = $roles->mapWithKeys(fn (Role $role) => [$role->id => RoleSummary::abilitiesOf($role)]);
 
         $people = User::query()->inCompany()->with('role:id,name')->orderByDesc('is_active')->orderBy('name')->get();
@@ -53,7 +53,7 @@ class UserController extends Controller
         $actorIsDirector = (bool) $actor->role?->grants_everything;
         $givable = $roles->filter(fn (Role $role) => $role->is_active && (! $role->grants_everything || $actorIsDirector));
 
-        return Inertia::render('company/Users', [
+        return Inertia::render('access/Users', [
             'people' => $people->map(fn (User $user): array => [
                 'id' => $user->id,
                 'name' => $user->name,
@@ -81,17 +81,8 @@ class UserController extends Controller
                 'active' => $people->where('is_active', true)->count(),
                 'invited' => $invitations->count(),
             ],
-            'roles' => $roles->map(fn (Role $role): array => [
-                'id' => $role->id,
-                'name' => $role->name,
-                'description' => $role->description,
-                'is_system' => $role->is_system,
-                'grants_everything' => $role->grants_everything,
-                'is_active' => $role->is_active,
-                'users' => $role->users_count,
-                'sees_all_projects' => in_array('projects.view-all', $abilitiesByRole[$role->id], true),
-            ])->values(),
-            'matrix' => RoleSummary::rows($roles),
+            // Roles that see every project, so the dialogs skip the project picker.
+            'rolesSeeingAllProjects' => $roles->filter(fn (Role $role) => in_array('projects.view-all', $abilitiesByRole[$role->id], true))->modelKeys(),
             'roleOptions' => $givable->map(fn (Role $role): array => ['value' => $role->id, 'label' => $role->name])->values(),
             'projects' => $projects->map(fn (Project $project): array => [
                 'id' => $project->id,
@@ -101,7 +92,6 @@ class UserController extends Controller
             'can' => [
                 'invite' => $actor->can('users.invite'),
                 'edit' => $actor->can('users.edit'),
-                'manageRoles' => $actor->can('roles.manage'),
             ],
         ]);
     }

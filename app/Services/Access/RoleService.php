@@ -7,7 +7,10 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\UserInvitation;
 use App\Support\AccessCache;
+use App\Support\AuditTrail;
+use App\Support\PermissionCatalogue;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -20,7 +23,8 @@ use Illuminate\Validation\ValidationException;
  * - deleting a role someone holds or is invited into.
  *
  * Syncing a pivot fires no model event, so every change to a role's
- * abilities bumps the company's access cache here.
+ * abilities bumps the company's access cache here, and is written to the
+ * audit trail by name ("Gave Site Manager: Propose budgets"), not as ids.
  */
 class RoleService
 {
@@ -36,6 +40,13 @@ class RoleService
         return DB::transaction(function () use ($name, $description, $abilities): Role {
             $role = Role::query()->create(['name' => $name, 'description' => $description]);
             $this->syncAbilities($role, $abilities);
+
+            AuditTrail::record(
+                'roles.manage',
+                "Created the {$role->name} role with ".count($abilities).' '.Str::plural('permission', count($abilities)).'.',
+                $role,
+                after: ['permissions' => array_values($abilities)],
+            );
 
             return $role;
         });
@@ -56,11 +67,28 @@ class RoleService
             throw ValidationException::withMessages(['name' => 'A system role keeps its name.']);
         }
 
-        $this->assertHeldBy($actor, $abilities, $role->permissions()->pluck('name')->all());
+        $before = $role->permissions()->pluck('name')->all();
+        $this->assertHeldBy($actor, $abilities, $before);
 
-        return DB::transaction(function () use ($role, $name, $description, $abilities): Role {
+        return DB::transaction(function () use ($role, $name, $description, $abilities, $before): Role {
             $role->update(['name' => $name, 'description' => $description]);
             $this->syncAbilities($role, $abilities);
+
+            $gave = array_values(array_diff($abilities, $before));
+            $tookAway = array_values(array_diff($before, $abilities));
+
+            if ($gave !== [] || $tookAway !== []) {
+                AuditTrail::record(
+                    'roles.manage',
+                    "Changed the {$role->name} role's permissions. ".collect([
+                        $gave === [] ? null : 'Gave: '.$this->describe($gave).'.',
+                        $tookAway === [] ? null : 'Took away: '.$this->describe($tookAway).'.',
+                    ])->filter()->implode(' '),
+                    $role,
+                    before: ['permissions' => array_values($before)],
+                    after: ['permissions' => array_values($abilities)],
+                );
+            }
 
             return $role;
         });
@@ -81,8 +109,11 @@ class RoleService
         }
 
         DB::transaction(function () use ($role): void {
+            $before = $role->permissions()->pluck('name')->all();
             $role->permissions()->detach();
             $role->delete();
+
+            AuditTrail::record('roles.manage', "Deleted the {$role->name} role.", $role, before: ['permissions' => $before]);
         });
 
         AccessCache::bump($role->company_id);
@@ -106,6 +137,20 @@ class RoleService
                 'abilities' => 'You can only give abilities you hold yourself. Not yours: '.implode(', ', $beyond).'.',
             ]);
         }
+    }
+
+    /**
+     * Permissions in plain words, as the role editor shows them.
+     *
+     * @param  array<int, string>  $abilities
+     */
+    private function describe(array $abilities): string
+    {
+        return collect($abilities)->map(function (string $ability): string {
+            [$module, $verb] = explode('.', $ability, 2);
+
+            return rtrim(PermissionCatalogue::modules()[$module]['verbs'][$verb] ?? $ability, '.');
+        })->implode('; ');
     }
 
     /**

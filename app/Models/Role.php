@@ -45,13 +45,6 @@ class Role extends Model
     ];
 
     /**
-     * The package audits attach, detach and sync on these relations itself.
-     *
-     * @var array<int, string>
-     */
-    public array $auditRelationships = ['permissions'];
-
-    /**
      * Saving or deleting a role invalidates the company's cached permissions.
      * Syncing its permissions fires no model event, so whoever syncs them
      * calls AccessCache::bump() as well.

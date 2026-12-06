@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\AuditLog;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
+use App\Models\Scopes\CompanyContext;
 use App\Models\User;
 use App\Support\PermissionCatalogue;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -13,7 +15,7 @@ beforeEach(function () {
     $this->director = memberOf($this->company, 'Director', ['name' => 'Grace Namuli']);
 });
 
-test('the page lists people, their role, access and status, and what each role can do', function () {
+test('the Users page lists people, their role, access and status', function () {
     $project = Project::factory()->create(['company_id' => $this->company->id, 'name' => 'Kira Heights', 'created_by' => $this->director->id]);
     $site = memberOf($this->company, 'Site Manager', ['name' => 'Joseph Okello']);
     ProjectAssignment::factory()->create(['project_id' => $project->id, 'user_id' => $site->id, 'assigned_by' => $this->director->id]);
@@ -24,7 +26,7 @@ test('the page lists people, their role, access and status, and what each role c
         ->get(route('users.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('company/Users')
+            ->component('access/Users')
             ->has('people', 3)
             ->where('summary.active', 2)
             ->where('people.0.name', 'Grace Namuli')
@@ -33,9 +35,7 @@ test('the page lists people, their role, access and status, and what each role c
             ->where('people.1.name', 'Joseph Okello')
             ->where('people.1.access', 'Kira Heights')
             ->where('people.2.is_active', false)
-            ->where('matrix.6.label', 'Approve budgets')
-            ->where('matrix.6.cells.'.roleNamed($this->company, 'Director')->id, '✓')
-            ->where('matrix.6.cells.'.roleNamed($this->company, 'Site Manager')->id, '—'));
+            ->missing('matrix'));
 });
 
 test('a role and projects can be changed, and assignments follow exactly', function () {
@@ -160,4 +160,20 @@ test('a switched-off user is refused at sign-in and signed out mid-session', fun
     $this->post(route('login.store'), ['email' => 'joseph@example.com', 'password' => 'password'])
         ->assertSessionHasErrors('email');
     $this->assertGuest();
+});
+
+test('role changes and switching off are written to the audit trail by name', function () {
+    $person = memberOf($this->company, 'Site Manager', ['name' => 'Joseph Okello']);
+
+    $this->actingAs($this->director)->put(route('users.update', $person), ['role_id' => roleNamed($this->company, 'Project Manager')->id]);
+    $this->actingAs($this->director)->post(route('users.deactivate', $person));
+    $this->actingAs($this->director)->post(route('users.reactivate', $person));
+
+    $entries = CompanyContext::runFor($this->company->id, fn () => AuditLog::query()->where('module', 'Users')->where('action', 'edit')->orderBy('id')->pluck('description')->all());
+
+    expect($entries)->toBe([
+        'Moved Joseph Okello from Site Manager to Project Manager.',
+        'Switched off Joseph Okello.',
+        'Switched Joseph Okello back on.',
+    ]);
 });

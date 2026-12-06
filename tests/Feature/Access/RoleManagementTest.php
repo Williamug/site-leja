@@ -1,8 +1,11 @@
 <?php
 
+use App\Models\AuditLog;
 use App\Models\Role;
+use App\Models\Scopes\CompanyContext;
 use App\Models\User;
 use App\Models\UserInvitation;
+use App\Support\PermissionCatalogue;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -20,7 +23,7 @@ test('a company can make its own role from abilities', function () {
             'description' => 'Checks site stores',
             'abilities' => ['dashboard.view', 'projects.view', 'sites.view'],
         ])
-        ->assertRedirect(route('users.index'));
+        ->assertRedirect(route('roles.index'));
 
     $role = Role::query()->acrossAllCompanies()->where('name', 'Site Supervisor')->sole();
 
@@ -89,7 +92,7 @@ test('a role can be deleted only when it is the company\'s own and nobody holds 
     $this->actingAs($this->director)->delete(route('roles.destroy', roleNamed($this->company, 'Auditor')))->assertSessionHasErrors('role');
     $this->actingAs($this->director)->delete(route('roles.destroy', $held))->assertSessionHasErrors('role');
     $this->actingAs($this->director)->delete(route('roles.destroy', $invited))->assertSessionHasErrors('role');
-    $this->actingAs($this->director)->delete(route('roles.destroy', $custom))->assertRedirect(route('users.index'));
+    $this->actingAs($this->director)->delete(route('roles.destroy', $custom))->assertRedirect(route('roles.index'));
 
     expect(Role::query()->acrossAllCompanies()->whereKey($custom->id)->exists())->toBeFalse()
         ->and(Role::query()->acrossAllCompanies()->whereKey($held->id)->exists())->toBeTrue();
@@ -102,7 +105,7 @@ test('the editor shows which abilities the editor may give', function () {
         ->get(route('roles.edit', roleNamed($this->company, 'Site Manager')))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('company/RoleForm')
+            ->component('access/RoleForm')
             ->where('modules.0.abilities.0.name', 'dashboard.view')
             ->where('modules.0.abilities.0.held', true)
             ->where('modules.1.abilities.0.name', 'projects.view')
@@ -113,4 +116,56 @@ test('the editor shows which abilities the editor may give', function () {
 test('roles need roles.manage, and another company\'s roles are not found', function () {
     $this->actingAs(memberOf($this->company, 'Finance Manager'))->get(route('roles.create'))->assertForbidden();
     $this->actingAs($this->director)->get(route('roles.edit', roleNamed(companyWithRoles(), 'Site Manager')))->assertNotFound();
+});
+
+test('Roles & permissions lists every role with its people and permissions, and what each can do', function () {
+    $custom = Role::factory()->withAbilities(['dashboard.view', 'projects.view'])->create(['company_id' => $this->company->id, 'name' => 'Storeman']);
+    User::factory()->count(2)->create(['company_id' => $this->company->id, 'role_id' => $custom->id]);
+    Role::factory()->create(['company_id' => companyWithRoles()->id, 'name' => 'Elsewhere']);
+
+    $this->actingAs($this->director)
+        ->get(route('roles.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('access/Roles')
+            ->has('roles', 7)
+            ->where('roles.0.name', 'Director')
+            ->where('roles.0.grants_everything', true)
+            ->where('roles.0.permissions', count(PermissionCatalogue::names()))
+            ->where('roles.6.name', 'Storeman')
+            ->where('roles.6.is_system', false)
+            ->where('roles.6.users', 2)
+            ->where('roles.6.permissions', 2)
+            ->where('totalPermissions', count(PermissionCatalogue::names()))
+            ->where('matrix.6.label', 'Approve budgets')
+            ->where('matrix.6.cells.'.roleNamed($this->company, 'Director')->id, '✓')
+            ->where('matrix.6.cells.'.roleNamed($this->company, 'Site Manager')->id, '—')
+            ->where('can.manage', true));
+});
+
+test('people who may see users see the roles, but only roles.manage changes them', function () {
+    $auditorLike = User::factory()->withAbilities(['users.view'])->create(['company_id' => $this->company->id]);
+
+    $this->actingAs($auditorLike)->get(route('roles.index'))->assertOk()->assertInertia(fn (Assert $page) => $page->where('can.manage', false));
+    $this->actingAs($auditorLike)->get(route('roles.edit', roleNamed($this->company, 'Site Manager')))->assertForbidden();
+    $this->actingAs(memberOf($this->company, 'Site Manager'))->get(route('roles.index'))->assertForbidden();
+});
+
+test('creating, changing and deleting a role is written to the audit trail by permission name', function () {
+    $this->actingAs($this->director)->post(route('roles.store'), ['name' => 'Storeman', 'abilities' => ['dashboard.view']]);
+    $role = Role::query()->acrossAllCompanies()->where('name', 'Storeman')->sole();
+
+    $this->actingAs($this->director)->put(route('roles.update', $role), ['name' => 'Storeman', 'abilities' => ['projects.view']]);
+    $this->actingAs($this->director)->delete(route('roles.destroy', $role));
+
+    $entries = CompanyContext::runFor($this->company->id, fn () => AuditLog::query()->where('module', 'Roles')->where('action', 'manage')->orderBy('id')->get());
+    [$dashboard, $projects] = [rtrim(PermissionCatalogue::modules()['dashboard']['verbs']['view'], '.'), rtrim(PermissionCatalogue::modules()['projects']['verbs']['view'], '.')];
+
+    expect($entries->pluck('description')->all())->toBe([
+        'Created the Storeman role with 1 permission.',
+        "Changed the Storeman role's permissions. Gave: {$projects}. Took away: {$dashboard}.",
+        'Deleted the Storeman role.',
+    ])
+        ->and($entries[1]->old_values)->toBe(['permissions' => ['dashboard.view']])
+        ->and($entries[1]->new_values)->toBe(['permissions' => ['projects.view']]);
 });

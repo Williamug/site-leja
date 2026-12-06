@@ -100,6 +100,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     }
 
     /**
+     * How the audit trail names a user: by name, not "User #12".
+     */
+    public function auditLabel(): string
+    {
+        return $this->name;
+    }
+
+    /**
      * @return BelongsTo<Company, $this>
      */
     public function company(): BelongsTo

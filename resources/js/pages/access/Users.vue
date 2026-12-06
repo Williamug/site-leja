@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import RoleController from '@/actions/App/Http/Controllers/Access/RoleController';
 import UserController from '@/actions/App/Http/Controllers/Access/UserController';
 import UserInvitationController from '@/actions/App/Http/Controllers/Access/UserInvitationController';
 import type {
@@ -9,11 +8,10 @@ import type {
     Assignment,
 } from '@/components/access/ProjectAccessPicker.vue';
 import ProjectAccessPicker from '@/components/access/ProjectAccessPicker.vue';
+import UserManagementShell from '@/components/access/UserManagementShell.vue';
 import InputError from '@/components/InputError.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
-import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
 import Panel from '@/components/Panel.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
@@ -28,7 +26,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { companySettingsTabs } from '@/lib/companySettings';
 
 type RoleOption = { value: number; label: string };
 
@@ -57,26 +54,14 @@ type Invitation = {
     expired: boolean;
 };
 
-type RoleRow = {
-    id: number;
-    name: string;
-    description: string | null;
-    is_system: boolean;
-    grants_everything: boolean;
-    is_active: boolean;
-    users: number;
-    sees_all_projects: boolean;
-};
-
 const props = defineProps<{
     people: Person[];
     invitations: Invitation[];
     summary: { active: number; invited: number };
-    roles: RoleRow[];
-    matrix: { label: string; cells: Record<number, string> }[];
+    rolesSeeingAllProjects: number[];
     roleOptions: RoleOption[];
     projects: AccessProject[];
-    can: { invite: boolean; edit: boolean; manageRoles: boolean };
+    can: { invite: boolean; edit: boolean };
 }>();
 
 type Row =
@@ -112,8 +97,8 @@ const subtitle = computed(() => {
 });
 
 function seesAllProjects(roleId: number | string | null): boolean {
-    return props.roles.some(
-        (role) => role.id === Number(roleId) && role.sees_all_projects,
+    return (
+        roleId !== null && props.rolesSeeingAllProjects.includes(Number(roleId))
     );
 }
 
@@ -162,17 +147,17 @@ const editRoleOptions = computed<RoleOption[]>(() => {
 </script>
 
 <template>
-    <Head title="Users & roles" />
+    <Head title="Users" />
 
-    <PageHeader title="Company settings" :tabs="companySettingsTabs('users')">
-        {{ subtitle }} People only see the projects and sites they're given.
+    <UserManagementShell section="users">
+        <template #intro>
+            {{ subtitle }} People only see the projects and sites they're given.
+        </template>
         <template v-if="can.invite" #actions>
             <Button @click="openInvite">Invite user</Button>
         </template>
-    </PageHeader>
 
-    <PageContent>
-        <Panel title="Users & roles">
+        <Panel title="Users">
             <LedgerTable
                 :columns="columns"
                 :rows="rows"
@@ -267,78 +252,7 @@ const editRoleOptions = computed<RoleOption[]>(() => {
                 Invitations go by email and work once, for 7 days.
             </p>
         </Panel>
-
-        <Panel title="What each role can do">
-            <template #aside
-                >Enforced on the server, not only in the interface</template
-            >
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[44rem] border-collapse">
-                    <thead>
-                        <tr>
-                            <th
-                                class="border-b border-ink bg-surface px-2.5 py-2 text-left font-narrow text-[12px] font-semibold tracking-[.05em] text-ink-2 uppercase"
-                            >
-                                Permission
-                            </th>
-                            <th
-                                v-for="role in roles"
-                                :key="role.id"
-                                class="border-b border-ink bg-surface px-2.5 py-2 text-center font-narrow text-[12px] font-semibold tracking-[.05em] text-ink-2 uppercase"
-                            >
-                                <Link
-                                    v-if="can.manageRoles"
-                                    :href="RoleController.edit.url(role.id)"
-                                    class="hover:text-ink hover:underline"
-                                    >{{ role.name }}</Link
-                                >
-                                <template v-else>{{ role.name }}</template>
-                                <span
-                                    v-if="!role.is_active"
-                                    class="block font-normal normal-case"
-                                    >switched off</span
-                                >
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="row in matrix"
-                            :key="row.label"
-                            class="hover:bg-surface-hover"
-                        >
-                            <td class="border-b border-rule-2 px-2.5 py-2">
-                                {{ row.label }}
-                            </td>
-                            <td
-                                v-for="role in roles"
-                                :key="role.id"
-                                class="border-b border-rule-2 px-2.5 py-2 text-center"
-                                :class="
-                                    row.cells[role.id] === '—'
-                                        ? 'text-ink-2'
-                                        : 'text-ink'
-                                "
-                            >
-                                {{ row.cells[role.id] }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div
-                class="flex flex-wrap items-center justify-between gap-3 border-t border-rule-2 px-4 py-2.5 text-small text-ink-2"
-            >
-                <span
-                    >No one can approve their own request. Procurement Officer
-                    and Storekeeper roles arrive in Phase 2.</span
-                >
-                <Button v-if="can.manageRoles" variant="outline" as-child>
-                    <Link :href="RoleController.create.url()">New role</Link>
-                </Button>
-            </div>
-        </Panel>
-    </PageContent>
+    </UserManagementShell>
 
     <Dialog v-model:open="inviteOpen">
         <DialogContent class="sm:max-w-lg">
