@@ -9,6 +9,8 @@ use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\ProjectGuaranteeController;
 use App\Http\Controllers\Projects\ProjectSiteController;
 use App\Http\Controllers\Settings\CostCategoryController;
+use App\Http\Controllers\Suppliers\SupplierController;
+use App\Http\Controllers\Suppliers\SupplierInvoiceController;
 use Illuminate\Support\Facades\Route;
 
 // SiteLedger has no public landing page: guests are sent on to sign in.
@@ -37,6 +39,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('projects/{project}/budget/revisions/{budgetRevision}/approve', [BudgetRevisionController::class, 'approve'])->name('projects.budget.revisions.approve');
         Route::post('projects/{project}/budget/revisions/{budgetRevision}/reject', [BudgetRevisionController::class, 'reject'])->name('projects.budget.revisions.reject');
     });
+
+    Route::resource('suppliers', SupplierController::class)->except('destroy');
+    Route::get('suppliers/{supplier}/invoices', [SupplierInvoiceController::class, 'index'])->name('suppliers.invoices.index');
+    Route::get('suppliers/{supplier}/invoices/create', [SupplierInvoiceController::class, 'create'])->name('suppliers.invoices.create');
+    Route::post('suppliers/{supplier}/invoices', [SupplierInvoiceController::class, 'store'])->name('suppliers.invoices.store');
+    Route::get('suppliers/{supplier}/credit-notes/create', [SupplierInvoiceController::class, 'createCreditNote'])->name('suppliers.credit-notes.create');
+    Route::post('suppliers/{supplier}/credit-notes', [SupplierInvoiceController::class, 'storeCreditNote'])->name('suppliers.credit-notes.store');
 
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
     Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');

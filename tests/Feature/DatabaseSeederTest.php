@@ -3,11 +3,14 @@
 use App\Enums\BudgetRevisionStatus;
 use App\Enums\ProjectStatus;
 use App\Models\BudgetRevision;
+use App\Models\Company;
 use App\Models\Project;
 use App\Models\ProjectGuarantee;
 use App\Models\Scopes\CompanyContext;
 use App\Models\Site;
+use App\Models\Supplier;
 use App\Models\User;
+use App\Services\Reporting\SupplierPosition;
 use Database\Seeders\DemoCompanySeeder;
 
 test('the sample data covers every project status in the main company', function () {
@@ -76,4 +79,37 @@ test('the sample budgets cover approved, rejected and submitted revisions in bot
         ->and($project('Entebbe')->budgetRevisions()->exists())->toBeFalse()
         ->and(CompanyContext::runFor($project('Masaka')->company_id, fn () => $project('Masaka')->budgetInForce()->total_amount))
         ->toBe('1090000000.00');
+});
+
+test('the sample suppliers are numbered per company, with one switched off', function () {
+    $this->seed();
+
+    $lubega = Supplier::query()->where('name', 'Lubega Steel & Hardware Ltd')->sole();
+
+    expect($lubega->reference)->toBe('SUP-0002')
+        ->and($lubega->maskedPaymentDetails())->toBe(['Stanbic Bank · ••••4471'])
+        ->and($lubega->created_at->format('M Y'))->toBe('Mar 2024')
+        ->and(Supplier::query()->where('is_active', false)->count())->toBe(1)
+        ->and(Supplier::query()->where('name', 'Masaka Hardware Centre')->sole()->reference)->toBe('SUP-0001');
+});
+
+test('the sample supplier invoices give the design\'s balances', function () {
+    $this->seed();
+
+    $position = app(SupplierPosition::class);
+    $lubega = Supplier::query()->where('name', 'Lubega Steel & Hardware Ltd')->sole();
+    $mainCompany = Company::query()->where('name', DemoCompanySeeder::MAIN_COMPANY)->sole();
+
+    $totals = CompanyContext::runFor($mainCompany->id, fn () => $position->companyTotals());
+    $lubegaFigures = CompanyContext::runFor($mainCompany->id, fn () => $position->figures($lubega, $mainCompany->fiscalYear()['start']));
+
+    expect($totals['owed']->toDecimal())->toBe('527300000.00')
+        ->and($totals['owed_suppliers'])->toBe(14)
+        ->and($totals['overdue']->toDecimal())->toBe('28990000.00')
+        ->and($totals['overdue_invoices'])->toBe(3)
+        ->and($totals['due_soon']->toDecimal())->toBe('74450000.00')
+        ->and($lubegaFigures['balance']->toDecimal())->toBe('107540000.00')
+        ->and($lubegaFigures['overdue']->toDecimal())->toBe('6290000.00')
+        ->and($lubegaFigures['credited']->toDecimal())->toBe('1440000.00')
+        ->and($lubegaFigures['open_invoices'])->toBe(4);
 });

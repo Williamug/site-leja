@@ -104,12 +104,14 @@ class PermissionCatalogue
             ],
             'suppliers' => [
                 'label' => 'Suppliers',
-                'description' => 'Suppliers and payees.',
+                'description' => 'Suppliers, payees and the invoices and credit notes they send.',
                 'verbs' => [
                     'view' => 'See suppliers.',
                     'create' => 'Add a supplier.',
                     'edit' => 'Change supplier details.',
                     'view-bank-details' => 'See a supplier\'s bank and payment details.',
+                    'record-invoice' => 'Record an invoice received from a supplier.',
+                    'record-credit' => 'Record a credit note against a supplier invoice.',
                 ],
             ],
             'reports' => [
@@ -204,6 +206,7 @@ class PermissionCatalogue
                     'advances.extend-due', 'advances.close',
                     'expenses.view', 'expenses.reverse',
                     'suppliers.view', 'suppliers.create', 'suppliers.edit', 'suppliers.view-bank-details',
+                    'suppliers.record-invoice', 'suppliers.record-credit',
                     'reports.view', 'reports.export',
                     'audit.view',
                 ],

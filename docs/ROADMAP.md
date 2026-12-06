@@ -15,8 +15,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 0 | Foundations: tenancy, permissions, money, audit trail, references, design system, app shell | Done |
 | 1 | Projects, sites, assignments, cost categories, contract terms and guarantees (D16 A) | Done |
 | 2 | Budgets and revisions | In review |
-| 3 | Suppliers | Next |
-| 4 | Approval rules | Planned |
+| 3 | Suppliers | Built, awaiting review |
+| 4 | Approval rules | Next |
 | 5 | Financial requests and approvals | Planned |
 | 6 | Payments | Planned |
 | 7 | Advances and accountability | Planned |
@@ -35,13 +35,13 @@ Phase 1 (the MVP, PRD §11) is complete after module 12. Module 13 is the agreed
 Revisions as full snapshots, Project Manager proposes, Director approves or rejects, site allocations within the budget (D5). Budget tab and budget figures on the project Overview.
 **Done when:** PRD Scenario 5 holds for budgets (original, revised and history visible; nothing overwritten).
 
-### 3. Suppliers · next
+### 3. Suppliers · built, awaiting review
 Supplier register and profile (designs: `Suppliers`, `SupplierProfile`). Details, category, TIN, contact, payment details visible only with `suppliers.view-bank-details`, switched off rather than deleted.
-Phase 1 shows payments and accepted expenses on the profile. Balances owed, invoices and the statement of account need supplier invoices (Phase 2, D13): shown in place, empty, saying what will appear.
+Supplier invoices and credit notes were brought forward from Phase 2 (D17): balances owed, overdue, due soon, the statement of account, open invoices and the Invoices tab are real. Payments against invoices arrive with module 6.
 **Why now:** a request paid directly to a supplier (D2) needs a supplier to pick.
-**Done when:** suppliers can be added, edited, searched and switched off; bank details are hidden without the ability; another company's suppliers can't be reached.
+**Done when:** suppliers can be added, edited, searched and switched off; bank details are hidden without the ability; invoices and credit notes can be recorded but never edited; balances match the statement; another company's suppliers can't be reached.
 
-### 4. Approval rules
+### 4. Approval rules · next
 Company amount bands and their ordered approval steps (design: `ApprovalRules`), seeded with the D4 defaults. Bands can't overlap or leave gaps. Also the accountability due days (D8) and the budget alert percentage.
 **Why now:** a request copies its approval chain from these rules when it is submitted.
 **Done when:** a Director can change the bands and steps, and invalid bands are refused.
@@ -51,7 +51,7 @@ Raise, submit, approve (or reduce), return, reject and cancel requests (designs:
 **Done when:** PRD Scenario 2 holds up to approval, and Scenario 6's "cannot approve own request".
 
 ### 6. Payments
-Record one payment per approved request, for the approved amount (D10); correct by reversal only. A staff payee opens an advance; a supplier payee writes an expense register row (D2).
+Record one payment per approved request, for the approved amount (D10); correct by reversal only. A staff payee opens an advance; a supplier payee writes an expense register row (D2). Payments to a supplier can settle its invoices (D17), filling the "Paid" figures on the supplier pages; decide here how invoice costs reach the expense register without being counted twice.
 **Done when:** Scenario 2 holds end to end, and two simultaneous payments on one request can't both succeed.
 
 ### 7. Advances and accountability
@@ -83,10 +83,11 @@ Client certificates and receipts, variations, and progress updates, as designed 
 
 ## Later phases
 
-- **Phase 2 — procurement and materials:** purchase requests and orders, goods received, supplier invoices (unlocking supplier balances and statements), material inventory, transfers, issues, stock adjustments, movement reports.
+- **Phase 2 — procurement and materials:** purchase requests and orders, goods received matched to supplier invoices, material inventory, transfers, issues, stock adjustments, movement reports.
 - **Phase 3 — advanced cost control:** labour and subcontractors, cost forecasting, advanced variance analysis, multi-site comparison, offline site workflows, integrations.
 
 ## Open questions
 
 - **New Project form:** should it include the design's original budget by category and submit it as Rev 0, or stay as it is with the budget entered on the Budget tab?
+- **Supplier invoices and the expense register (D17):** when an invoice is recorded, is it a project cost straight away (accrual), or only when paid? Decide with module 6.
 - **Budget approver:** fixed to the Director for now; `ApprovalRules` shows it as a setting (module 4).

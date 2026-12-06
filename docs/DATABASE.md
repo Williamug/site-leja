@@ -391,8 +391,18 @@ Each figure is one grouped query per table. The service gives back strings at sc
 Files live on a private disk and are served through a controller that checks the parent record's policy. If the same `sha256` is already attached anywhere in the company, the user is warned, because the same receipt photo used twice is a classic duplicate claim. An attachment can't be removed once its parent has taken effect.
 
 ### `suppliers`
-`id`, `company_id`, `name`, `contact_person`, `phone`, `email`, `address`, `tin`, `category`, `payment_details` (encrypted cast, visible only with `suppliers.view-bank-details`), `is_active`, `created_by`, timestamps. Unique (`company_id`, `name`).
+`id`, `company_id`, `reference` (`SUP-0021`, unique per company), `name`, `category` (free text), `contact_person`, `phone` (E.164), `email`, `address`, `tin` (10 digits), `payment_terms`, `payment_details` (encrypted array: `bank_name`, `account_name`, `account_number`, `mobile_money_number`; visible only with `suppliers.view-bank-details`), `is_active`, `created_by`, timestamps. Unique (`company_id`, `name`); index (`company_id`, `is_active`, `name`).
+`reference` and `payment_terms` come from the SupplierProfile design. Payment details are excluded from the field-by-field audit (`$auditExclude`); a change to them is recorded by name only, never with values, because auditors may not see them. People without `suppliers.view-bank-details` never receive them, and their edits leave them untouched. The profile shows them masked to the last four digits. Suppliers are never deleted (the model refuses).
 In Phase 1 the supplier profile shows payments and accepted expenses from the register. **Supplier balances** (invoices − payments) need supplier invoices, which come in Phase 2 (D13).
+
+
+### `supplier_invoices` (D17)
+`id`, `company_id`, `supplier_id`, `project_id`, `site_id` (nullable), `cost_category_id`, `invoice_number` (the supplier's own), `description`, `invoice_date`, `due_date`, `amount` DECIMAL(18,2), `recorded_by`, `created_at`. Unique (`supplier_id`, `invoice_number`); indexes (`company_id`, `supplier_id`, `invoice_date`), (`company_id`, `project_id`), (`company_id`, `due_date`).
+Append-only: the model refuses updates and deletes. What is still owed is derived (`SupplierPosition`), never stored.
+
+### `supplier_credit_notes` (D17)
+`id`, `company_id`, `supplier_id`, `supplier_invoice_id`, `credit_note_number`, `reason`, `credit_date`, `amount` DECIMAL(18,2), `recorded_by`, `created_at`. Unique (`supplier_id`, `credit_note_number`); index (`company_id`, `supplier_id`, `credit_date`).
+Append-only. A credit note never exceeds what is still owed on its invoice (checked with the invoice row locked).
 
 ### `audit_logs` (williamug/audited)
 The package's migration, plus `company_id` (null for platform-level and failed-login events) and an index on (`company_id`, `created_at`). Three things are borrowed from leja:
