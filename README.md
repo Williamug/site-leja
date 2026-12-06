@@ -21,32 +21,32 @@ Run `php artisan migrate:fresh --seed` to load the demo data. **Every password i
 
 ### Nile Crest Builders (main demo company)
 
-| Role | Name | Email | What they can do |
-|---|---|---|---|
-| Director | Grace Namuli | `director@example.com` | Sees everything and gives final approval, including budgets |
-| Finance Manager | Peter Okello | `finance@example.com` | Reviews requests, records payments, sees supplier bank details, records supplier invoices and credit notes |
-| Project Manager | Sarah Achieng | `pm@example.com` | Manages assigned projects and proposes budgets |
-| Project Manager | Daniel Wasswa | `pm2@example.com` | As above, with different projects |
-| Site Manager | Joseph Mugisha | `site@example.com` | Raises requests and accounts for advances on assigned sites |
-| Site Manager | Agnes Akello | `agnes@example.com` | As above, with different sites |
-| Site Manager | Fred Kasozi | `fred@example.com` | As above, with different sites |
-| Auditor | Ruth Nakato | `auditor@example.com` | Read-only access to every record |
-| Administrator | David Ssempijja | `admin@example.com` | Manages users, roles and settings; cannot approve or pay |
+| Role            | Name            | Email                  | What they can do                                                                                           |
+| --------------- | --------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Director        | Grace Namuli    | `director@example.com` | Sees everything and gives final approval, including budgets                                                |
+| Finance Manager | Peter Okello    | `finance@example.com`  | Reviews requests, records payments, sees supplier bank details, records supplier invoices and credit notes |
+| Project Manager | Sarah Achieng   | `pm@example.com`       | Manages assigned projects and proposes budgets                                                             |
+| Project Manager | Daniel Wasswa   | `pm2@example.com`      | As above, with different projects                                                                          |
+| Site Manager    | Joseph Mugisha  | `site@example.com`     | Raises requests and accounts for advances on assigned sites                                                |
+| Site Manager    | Agnes Akello    | `agnes@example.com`    | As above, with different sites                                                                             |
+| Site Manager    | Fred Kasozi     | `fred@example.com`     | As above, with different sites                                                                             |
+| Auditor         | Ruth Nakato     | `auditor@example.com`  | Read-only access to every record                                                                           |
+| Administrator   | David Ssempijja | `admin@example.com`    | Manages users, roles and settings; cannot approve or pay                                                   |
 
 ### Lakeside Contractors (second company)
 
 A small second company that shows tenant isolation: none of Nile Crest's data is visible to it.
 
-| Role | Name | Email |
-|---|---|---|
-| Director | Moses Kato | `director@lakeside.example.com` |
-| Project Manager | Esther Nabirye | `pm@lakeside.example.com` |
+| Role            | Name           | Email                           |
+| --------------- | -------------- | ------------------------------- |
+| Director        | Moses Kato     | `director@lakeside.example.com` |
+| Project Manager | Esther Nabirye | `pm@lakeside.example.com`       |
 
 ### What the demo data contains
 
-- **Projects:** 7 for Nile Crest, one in each status (active, planning, on hold, completed, cancelled, draft), with sites, assignments, contract terms and guarantees. Lakeside has 1. The main example is *Kira Heights Apartments — Block B*.
+- **Projects:** 7 for Nile Crest, one in each status (active, planning, on hold, completed, cancelled, draft), with sites, assignments, contract terms and guarantees. Lakeside has 1. The main example is _Kira Heights Apartments — Block B_.
 - **Budgets:** original and revised budgets with history, including a draft, a submitted revision waiting for a decision, and a rejected one. Kira Heights went from 4.0bn (Rev 0) to 4.2bn (Rev 1) and has Rev 2 in draft.
-- **Suppliers:** 15 for Nile Crest and 2 for Lakeside, with contacts, TINs, terms and bank or mobile money details. Open invoices and credit notes make up 527,300,000 owed across 14 suppliers, of which 28,990,000 is overdue. *Lubega Steel & Hardware Ltd* matches the design's supplier profile.
+- **Suppliers:** 15 for Nile Crest and 2 for Lakeside, with contacts, TINs, terms and bank or mobile money details. Open invoices and credit notes make up 527,300,000 owed across 14 suppliers, of which 28,990,000 is overdue. _Lubega Steel & Hardware Ltd_ matches the design's supplier profile.
 
 Supplier invoice dates are set relative to the day you seed, so the overdue and due-soon figures look the same whenever you reseed.
 
@@ -93,43 +93,43 @@ Open <http://localhost:8000> (or your Herd or Valet URL) and sign in with one of
 
 The build order and the scope of each module are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-| # | Module | Status |
-|---|---|---|
-| 0 | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell | Done |
-| 1 | Projects, sites, assignments, cost categories, contract terms and guarantees | Done |
-| 2 | Budgets and revisions, with approval and site allocations | Done |
-| 3 | Suppliers, supplier invoices, credit notes and balances | Done |
-| 4 | Approval rules | Next |
+| #    | Module                                                                                                                  | Status  |
+| ---- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
+| 0    | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell                      | Done    |
+| 1    | Projects, sites, assignments, cost categories, contract terms and guarantees                                            | Done    |
+| 2    | Budgets and revisions, with approval and site allocations                                                               | Done    |
+| 3    | Suppliers, supplier invoices, credit notes and balances                                                                 | Done    |
+| 4    | Approval rules                                                                                                          | Next    |
 | 5–12 | Requests, payments, advances, expense register, dashboards, users and settings, audit screen and notifications, reports | Planned |
 
 Parts of the design that depend on modules not built yet are shown in place, disabled or empty, with a note saying what will appear there (decision D15).
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | Laravel 13, PHP 8.4 |
-| Frontend | Vue 3, Inertia v3, TypeScript |
-| Styling | Tailwind CSS v4, shadcn-vue components |
-| Routes in TypeScript | Laravel Wayfinder (`@/actions`, `@/routes`) |
-| Authentication | Laravel Fortify |
-| Database | MySQL; money stored as `DECIMAL(18,2)` |
-| Audit trail | `williamug/audited` plus an explicit `AuditTrail` service |
-| Tests | Pest |
-| Quality | Pint, Larastan (PHPStan), vue-tsc, Prettier |
+| Layer                | Technology                                                |
+| -------------------- | --------------------------------------------------------- |
+| Backend              | Laravel 13, PHP 8.4                                       |
+| Frontend             | Vue 3, Inertia v3, TypeScript                             |
+| Styling              | Tailwind CSS v4, shadcn-vue components                    |
+| Routes in TypeScript | Laravel Wayfinder (`@/actions`, `@/routes`)               |
+| Authentication       | Laravel Fortify                                           |
+| Database             | MySQL; money stored as `DECIMAL(18,2)`                    |
+| Audit trail          | `williamug/audited` plus an explicit `AuditTrail` service |
+| Tests                | Pest                                                      |
+| Quality              | Pint, Larastan (PHPStan), vue-tsc, Prettier               |
 
 ## How the code is organised
 
-| Concern | Where it lives |
-|---|---|
-| **Tenancy** | Every company-owned table has `company_id`. Models use the `BelongsToCompany` trait, which adds a global scope and fills in `company_id`. `CompanyScopeCoverageTest` fails if a table is missed. |
-| **Permissions** | Declared in code in `app/Support/PermissionCatalogue.php` as `module.verb`, for example `suppliers.view-bank-details`. System roles are built from that list, and policies combine an ability with project or site visibility. |
-| **Money** | `App\Support\Money` uses BCMath and never floats. The backend formats every amount; Vue displays the formatted value and never calculates. |
-| **Figures** | Derived in one place per area: `app/Services/Reporting/ProjectPosition.php` for budget positions, `SupplierPosition.php` for supplier balances, statements and overdue amounts. |
-| **Business rules** | `app/Services/` (for example `BudgetService` and `SupplierInvoiceService`). Workflow steps run in transactions with row locks. |
-| **Reference numbers** | `ReferenceGenerator` issues numbers such as `PRJ-0001` and `SUP-0021` inside the same transaction as the record, so numbers are never skipped. |
-| **Audit trail** | `AuditTrail::record()` plus the `Auditable` trait. Audit logs are append-only, and sensitive fields such as supplier bank details are never written to them. |
-| **Pages** | `resources/js/pages/`, built from shared components in `resources/js/components/` (`PageHeader`, `Panel`, `LedgerTable`, `StatementStrip`, `Money`, `SearchableSelect` and others). |
+| Concern               | Where it lives                                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tenancy**           | Every company-owned table has `company_id`. Models use the `BelongsToCompany` trait, which adds a global scope and fills in `company_id`. `CompanyScopeCoverageTest` fails if a table is missed.                               |
+| **Permissions**       | Declared in code in `app/Support/PermissionCatalogue.php` as `module.verb`, for example `suppliers.view-bank-details`. System roles are built from that list, and policies combine an ability with project or site visibility. |
+| **Money**             | `App\Support\Money` uses BCMath and never floats. The backend formats every amount; Vue displays the formatted value and never calculates.                                                                                     |
+| **Figures**           | Derived in one place per area: `app/Services/Reporting/ProjectPosition.php` for budget positions, `SupplierPosition.php` for supplier balances, statements and overdue amounts.                                                |
+| **Business rules**    | `app/Services/` (for example `BudgetService` and `SupplierInvoiceService`). Workflow steps run in transactions with row locks.                                                                                                 |
+| **Reference numbers** | `ReferenceGenerator` issues numbers such as `PRJ-0001` and `SUP-0021` inside the same transaction as the record, so numbers are never skipped.                                                                                 |
+| **Audit trail**       | `AuditTrail::record()` plus the `Auditable` trait. Audit logs are append-only, and sensitive fields such as supplier bank details are never written to them.                                                                   |
+| **Pages**             | `resources/js/pages/`, built from shared components in `resources/js/components/` (`PageHeader`, `Panel`, `LedgerTable`, `StatementStrip`, `Money`, `SearchableSelect` and others).                                            |
 
 ## Development
 
@@ -148,14 +148,14 @@ If a page change doesn't show up, or you see "Unable to locate file in Vite mani
 
 ## Documentation
 
-| Document | What it covers |
-|---|---|
-| [`docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md`](<docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md>) | What the system must do, its roles, and the acceptance scenarios |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Settled questions (D1–D17), such as approval chains, site allocations and supplier invoices |
-| [`docs/DATABASE.md`](docs/DATABASE.md) | Tables, columns and rules, as designed and as built |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Build order, module status and open questions |
-| [`docs/SiteLedger-design/`](docs/SiteLedger-design/) | The UI design: every screen (`screens/`), static previews (`preview/`) and handoff notes (`HANDOFF.md`). Pages must match it. |
-| [`CLAUDE.md`](CLAUDE.md) | Working rules for AI coding agents |
+| Document                                                                                       | What it covers                                                                                                                |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [`docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md`](<docs/PRODUCT REQUIREMENTS DOCUMENT (PRD).md>) | What the system must do, its roles, and the acceptance scenarios                                                              |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md)                                                       | Settled questions (D1–D17), such as approval chains, site allocations and supplier invoices                                   |
+| [`docs/DATABASE.md`](docs/DATABASE.md)                                                         | Tables, columns and rules, as designed and as built                                                                           |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md)                                                           | Build order, module status and open questions                                                                                 |
+| [`docs/SiteLedger-design/`](docs/SiteLedger-design/)                                           | The UI design: every screen (`screens/`), static previews (`preview/`) and handoff notes (`HANDOFF.md`). Pages must match it. |
+| [`CLAUDE.md`](CLAUDE.md)                                                                       | Working rules for AI coding agents                                                                                            |
 
 ## Contributing
 
