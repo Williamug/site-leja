@@ -93,14 +93,15 @@ Open <http://localhost:8000> (or your Herd or Valet URL) and sign in with one of
 
 The build order and the scope of each module are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-| #    | Module                                                                                                                  | Status  |
-| ---- | ----------------------------------------------------------------------------------------------------------------------- | ------- |
-| 0    | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell                      | Done    |
-| 1    | Projects, sites, assignments, cost categories, contract terms and guarantees                                            | Done    |
-| 2    | Budgets and revisions, with approval and site allocations                                                               | Done    |
-| 3    | Suppliers, supplier invoices, credit notes and balances                                                                 | Done    |
-| 4    | Approval rules                                                                                                          | Next    |
-| 5–12 | Requests, payments, advances, expense register, dashboards, users and settings, audit screen and notifications, reports | Planned |
+| #    | Module                                                                                                        | Status  |
+| ---- | ------------------------------------------------------------------------------------------------------------- | ------- |
+| 0    | Foundations: tenancy, permissions, money, audit trail, reference numbers, design system, app shell            | Done    |
+| 1    | Projects, sites, assignments, cost categories, contract terms and guarantees                                  | Done    |
+| 2    | Budgets and revisions, with approval and site allocations                                                     | Done    |
+| 3    | Suppliers, supplier invoices, credit notes and balances                                                       | Done    |
+| 4    | Approval rules: amount tiers, approval steps and advance policies                                             | Done    |
+| 5    | Financial requests and approvals                                                                              | Next    |
+| 6–12 | Payments, advances, expense register, dashboards, users and settings, audit screen and notifications, reports | Planned |
 
 Parts of the design that depend on modules not built yet are shown in place, disabled or empty, with a note saying what will appear there (decision D15).
 

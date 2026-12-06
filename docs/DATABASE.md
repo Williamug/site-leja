@@ -215,10 +215,17 @@ Index (`company_id`, `expires_on`) for the expiry worklist. Never deleted: a ret
 ## 5. Requests and approvals (D2, D4)
 
 ### `approval_rules` · `approval_rule_steps`
-- `approval_rules`: `company_id`, `min_amount` decimal(18,2), `max_amount` decimal(18,2) null (open-ended), `is_active`. Bands must not overlap or leave gaps. The settings service validates this.
-- `approval_rule_steps`: `approval_rule_id`, `position`, `stage` (project_manager, finance_manager, director).
+- `approval_rules`: `company_id`, `min_amount` decimal(18,2), `max_amount` decimal(18,2) null (open-ended), timestamps. Unique (`company_id`, `min_amount`). Bands must not overlap or leave gaps. The settings service validates this.
+- `approval_rule_steps`: `approval_rule_id` (cascade), `position`, `stage` (project_manager, finance_manager, director). Unique (`approval_rule_id`, `position`) and (`approval_rule_id`, `stage`).
 
-Seeded with the D4 defaults.
+Seeded with the D4 defaults for every new company (`CompanyProvisioningService`).
+
+**As built (module 4):**
+- No `is_active`: the tiers are saved as a whole set and replaced on each save. Requests copy their chain when submitted (D12), so replacing rules never touches a request in flight.
+- People enter each tier's upper limit in whole shillings; the lower limit is the previous limit + 1 and the last tier has no limit, so gaps and overlaps can't be entered. `ApprovalRuleService::chainFor()` picks the first tier whose limit the amount does not exceed.
+- Steps always run Project Manager → Finance Manager → Director; a tier uses any of them, in that order.
+- Each change is audited in plain words ("Tier 2 limit changed from 3,000,000 to 5,000,000") with the tag `area: approval-rules`, which the page's change history reads back.
+- `companies` gained `accountability_reminder_days` (default 2) and `overdue_advance_policy` (`warn` or `block`, default `warn`), shown on the same page with `accountability_days` and `budget_alert_percent`.
 
 ### `financial_requests`
 | column | type | notes |

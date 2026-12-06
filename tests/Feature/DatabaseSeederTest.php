@@ -2,6 +2,8 @@
 
 use App\Enums\BudgetRevisionStatus;
 use App\Enums\ProjectStatus;
+use App\Models\ApprovalRule;
+use App\Models\AuditLog;
 use App\Models\BudgetRevision;
 use App\Models\Company;
 use App\Models\Project;
@@ -112,4 +114,16 @@ test('the sample supplier invoices give the design\'s balances', function () {
         ->and($lubegaFigures['overdue']->toDecimal())->toBe('6290000.00')
         ->and($lubegaFigures['credited']->toDecimal())->toBe('1440000.00')
         ->and($lubegaFigures['open_invoices'])->toBe(4);
+});
+
+test('each company gets the default approval tiers, and Nile Crest has a change on record', function () {
+    $this->seed();
+
+    $mainCompany = Company::query()->where('name', DemoCompanySeeder::MAIN_COMPANY)->sole();
+    $secondCompany = Company::query()->where('name', DemoCompanySeeder::SECOND_COMPANY)->sole();
+
+    expect(CompanyContext::runFor($mainCompany->id, fn () => ApprovalRule::query()->count()))->toBe(3)
+        ->and(CompanyContext::runFor($secondCompany->id, fn () => ApprovalRule::query()->count()))->toBe(3)
+        ->and($mainCompany->budget_alert_percent)->toBe('85.00')
+        ->and(CompanyContext::runFor($mainCompany->id, fn () => AuditLog::query()->where('tags->area', 'approval-rules')->where('user_name', 'Grace Namuli')->count()))->toBe(2);
 });

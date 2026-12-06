@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { companySettingsTabs } from '@/lib/companySettings';
 
 type Category = {
     id: number;
@@ -54,13 +55,7 @@ const columns: LedgerColumn[] = [
     <PageHeader
         width="form"
         title="Company settings"
-        :tabs="[
-            {
-                title: 'Cost categories',
-                href: CostCategoryController.index.url(),
-                current: true,
-            },
-        ]"
+        :tabs="companySettingsTabs('cost-categories')"
     >
         One list for budgets, requests and expenses, so every figure adds up
         along the same lines.

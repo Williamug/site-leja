@@ -16,8 +16,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 1 | Projects, sites, assignments, cost categories, contract terms and guarantees (D16 A) | Done |
 | 2 | Budgets and revisions | Done |
 | 3 | Suppliers, supplier invoices and credit notes | Done |
-| 4 | Approval rules | Next |
-| 5 | Financial requests and approvals | Planned |
+| 4 | Approval rules | Done |
+| 5 | Financial requests and approvals | Next |
 | 6 | Payments | Planned |
 | 7 | Advances and accountability | Planned |
 | 8 | Expense register and project figures | Planned |
@@ -41,12 +41,12 @@ Supplier invoices and credit notes were brought forward from Phase 2 (D17): bala
 **Why now:** a request paid directly to a supplier (D2) needs a supplier to pick.
 **Done when:** suppliers can be added, edited, searched and switched off; bank details are hidden without the ability; invoices and credit notes can be recorded but never edited; balances match the statement; another company's suppliers can't be reached.
 
-### 4. Approval rules · next
+### 4. Approval rules · done
 Company amount bands and their ordered approval steps (design: `ApprovalRules`), seeded with the D4 defaults. Bands can't overlap or leave gaps. Also the accountability due days (D8) and the budget alert percentage.
 **Why now:** a request copies its approval chain from these rules when it is submitted.
 **Done when:** a Director can change the bands and steps, and invalid bands are refused.
 
-### 5. Financial requests and approvals
+### 5. Financial requests and approvals · next
 Raise, submit, approve (or reduce), return, reject and cancel requests (designs: `Requests`, `RequestDetail`, `MobileNewRequest`). The chain is copied at submission; a requester who holds a step skips it; nobody approves their own request (D4, D12). "Waiting for me" list. Budget check from `ProjectPosition`.
 **Done when:** PRD Scenario 2 holds up to approval, and Scenario 6's "cannot approve own request".
 

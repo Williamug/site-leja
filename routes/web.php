@@ -8,6 +8,7 @@ use App\Http\Controllers\Projects\ProjectContractController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\ProjectGuaranteeController;
 use App\Http\Controllers\Projects\ProjectSiteController;
+use App\Http\Controllers\Settings\ApprovalRuleController;
 use App\Http\Controllers\Settings\CostCategoryController;
 use App\Http\Controllers\Suppliers\SupplierController;
 use App\Http\Controllers\Suppliers\SupplierInvoiceController;
@@ -47,6 +48,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('suppliers/{supplier}/credit-notes/create', [SupplierInvoiceController::class, 'createCreditNote'])->name('suppliers.credit-notes.create');
     Route::post('suppliers/{supplier}/credit-notes', [SupplierInvoiceController::class, 'storeCreditNote'])->name('suppliers.credit-notes.store');
 
+    Route::get('company/approval-rules', [ApprovalRuleController::class, 'edit'])->name('approval-rules.edit');
+    Route::put('company/approval-rules', [ApprovalRuleController::class, 'update'])->name('approval-rules.update');
     Route::get('company/cost-categories', [CostCategoryController::class, 'index'])->name('cost-categories.index');
     Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');
     Route::put('company/cost-categories/{costCategory}', [CostCategoryController::class, 'update'])->name('cost-categories.update');
