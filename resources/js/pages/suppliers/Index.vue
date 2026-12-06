@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import SupplierController from '@/actions/App/Http/Controllers/Suppliers/SupplierController';
 import ComingSoonButton from '@/components/ComingSoonButton.vue';
 import EmptyState from '@/components/EmptyState.vue';
@@ -72,10 +72,28 @@ const balances: Option[] = [
 const search = ref(props.filters.search ?? '');
 
 const statuses: Option[] = [
-    { value: 'active', label: 'Active suppliers' },
+    { value: 'active', label: 'Active' },
     { value: 'inactive', label: 'Switched off' },
-    { value: 'all', label: 'All suppliers' },
+    { value: 'all', label: 'All' },
 ];
+
+const hasFilters = computed(
+    () =>
+        !!props.filters.search ||
+        !!props.filters.category ||
+        !!props.filters.project ||
+        !!props.filters.balance ||
+        props.filters.status !== 'active',
+);
+
+function resetFilters(): void {
+    category.value = null;
+    project.value = null;
+    balance.value = null;
+    status.value = 'active';
+    search.value = '';
+    router.get(SupplierController.index.url(), {}, { replace: true });
+}
 
 function applyFilters(): void {
     router.get(
@@ -149,42 +167,63 @@ const columns: LedgerColumn[] = [
             class="flex flex-wrap items-center gap-3"
             @submit.prevent="applyFilters"
         >
-            <SearchableSelect
-                v-model="category"
-                :options="categories"
-                placeholder="All categories"
-                search-placeholder="Search categories…"
-                aria-label="Category"
-                class="w-52"
-                @update:model-value="applyFilters"
-            />
-            <span
-                title="Available with the Payments module"
-                class="inline-flex"
-            >
+            <label class="caption flex items-center gap-2">
+                Category
                 <SearchableSelect
-                    :options="[]"
-                    placeholder="All projects"
-                    aria-label="Project"
-                    class="w-44"
-                    disabled
+                    v-model="category"
+                    :options="categories"
+                    placeholder="All categories"
+                    search-placeholder="Search categories…"
+                    class="w-44 font-sans tracking-normal normal-case"
+                    @update:model-value="applyFilters"
                 />
-            </span>
-            <SearchableSelect
-                v-model="status"
-                :options="statuses"
-                aria-label="Status"
-                class="w-44"
-                @update:model-value="applyFilters"
-            />
+            </label>
+            <label class="caption flex items-center gap-2">
+                Project
+                <SearchableSelect
+                    v-model="project"
+                    :options="projects"
+                    placeholder="All projects"
+                    search-placeholder="Search projects…"
+                    class="w-48 font-sans tracking-normal normal-case"
+                    @update:model-value="applyFilters"
+                />
+            </label>
+            <label class="caption flex items-center gap-2">
+                Balance
+                <SearchableSelect
+                    v-model="balance"
+                    :options="balances"
+                    placeholder="Any balance"
+                    class="w-48 font-sans tracking-normal normal-case"
+                    @update:model-value="applyFilters"
+                />
+            </label>
+            <label class="caption flex items-center gap-2">
+                Show
+                <SearchableSelect
+                    v-model="status"
+                    :options="statuses"
+                    class="w-36 font-sans tracking-normal normal-case"
+                    @update:model-value="applyFilters"
+                />
+            </label>
             <Input
                 v-model="search"
                 type="search"
-                placeholder="Name, reference, TIN or contact"
-                aria-label="Search suppliers"
-                class="h-9 w-64"
+                placeholder="Search suppliers"
+                aria-label="Search suppliers by name, reference, TIN or contact"
+                title="Name, reference, TIN or contact. Press Enter to search."
+                class="h-10 w-48"
             />
-            <Button type="submit" variant="outline" size="sm">Search</Button>
+            <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                :disabled="!hasFilters"
+                @click="resetFilters"
+                >Reset</Button
+            >
         </form>
     </FilterBar>
 
