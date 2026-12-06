@@ -3,6 +3,7 @@ import { dashboard } from '@/routes';
 import { index as costCategories } from '@/routes/cost-categories';
 import { index as projects } from '@/routes/projects';
 import { index as suppliers } from '@/routes/suppliers';
+import { index as users } from '@/routes/users';
 
 export type ModuleNavItem = {
     title: string;
@@ -14,11 +15,13 @@ export type ModuleNavItem = {
 /**
  * The module menu in the ink header, in the design's order: Dashboard,
  * Projects, Budgets, Requests, Advances, Expenses, Suppliers, Reports, Audit,
+ * then User management (D19, its own module rather than a settings tab) and
  * Settings. Each module adds its entry here when its pages exist.
  */
 export const moduleNavigation: ModuleNavItem[] = [
     { title: 'Dashboard', href: dashboard() },
     { title: 'Projects', href: projects(), ability: 'projects.view' },
     { title: 'Suppliers', href: suppliers(), ability: 'suppliers.view' },
+    { title: 'User management', href: users(), ability: 'users.view' },
     { title: 'Settings', href: costCategories(), ability: 'settings.manage' },
 ];

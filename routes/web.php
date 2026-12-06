@@ -60,18 +60,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('company/cost-categories', [CostCategoryController::class, 'store'])->name('cost-categories.store');
     Route::put('company/cost-categories/{costCategory}', [CostCategoryController::class, 'update'])->name('cost-categories.update');
 
-    Route::get('company/users', [UserController::class, 'index'])->name('users.index');
-    Route::put('company/users/{member}', [UserController::class, 'update'])->name('users.update');
-    Route::post('company/users/{member}/deactivate', [UserController::class, 'deactivate'])->name('users.deactivate');
-    Route::post('company/users/{member}/reactivate', [UserController::class, 'reactivate'])->name('users.reactivate');
-    Route::post('company/invitations', [UserInvitationController::class, 'store'])->name('invitations.store');
-    Route::post('company/invitations/{invitation}/resend', [UserInvitationController::class, 'resend'])->name('invitations.resend');
-    Route::delete('company/invitations/{invitation}', [UserInvitationController::class, 'destroy'])->name('invitations.destroy');
-    Route::get('company/roles/create', [RoleController::class, 'create'])->name('roles.create');
-    Route::post('company/roles', [RoleController::class, 'store'])->name('roles.store');
-    Route::get('company/roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit');
-    Route::put('company/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
-    Route::delete('company/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
+    // User management (D19): Users, and Roles & permissions.
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::put('users/{member}', [UserController::class, 'update'])->name('users.update');
+    Route::post('users/{member}/deactivate', [UserController::class, 'deactivate'])->name('users.deactivate');
+    Route::post('users/{member}/reactivate', [UserController::class, 'reactivate'])->name('users.reactivate');
+    Route::post('users/invitations', [UserInvitationController::class, 'store'])->name('invitations.store');
+    Route::post('users/invitations/{invitation}/resend', [UserInvitationController::class, 'resend'])->name('invitations.resend');
+    Route::delete('users/invitations/{invitation}', [UserInvitationController::class, 'destroy'])->name('invitations.destroy');
+    Route::get('users/roles', [RoleController::class, 'index'])->name('roles.index');
+    Route::get('users/roles/create', [RoleController::class, 'create'])->name('roles.create');
+    Route::post('users/roles', [RoleController::class, 'store'])->name('roles.store');
+    Route::get('users/roles/{role}/edit', [RoleController::class, 'edit'])->name('roles.edit');
+    Route::put('users/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
+    Route::delete('users/roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
 });
 
 if (app()->environment('local')) {

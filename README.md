@@ -101,8 +101,9 @@ The build order and the scope of each module are in [`docs/ROADMAP.md`](docs/ROA
 | 2     | Budgets and revisions, with approval and site allocations                                          | Done    |
 | 3     | Suppliers, supplier invoices, credit notes and balances                                            | Done    |
 | 4     | Approval rules: amount tiers, approval steps and advance policies                                  | Done    |
-| 5     | Users, roles and permissions                                                                       | Next    |
-| 6–8   | Company settings, audit trail, notifications and attachments                                       | Planned |
+| 5     | User management: users, roles and permissions                                                      | Done    |
+| 6     | Company settings                                                                                   | Next    |
+| 7–8   | Audit trail, notifications and attachments                                                         | Planned |
 | 9     | Financial requests and approvals                                                                   | Planned |
 | 10    | Ledger foundations: chart of accounts, money accounts, periods, automatic posting                  | Planned |
 | 11–15 | Payments, advances, expense register, dashboards, reports                                          | Planned |
