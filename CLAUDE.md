@@ -1,0 +1,14 @@
+# SiteLedger: working rules
+
+The Laravel Boost guidelines in `AGENTS.md` also apply. These rules come first where they differ.
+
+## Git and pull requests
+
+- When a module or piece of work is finished and its checks pass (tests, Pint, Larastan, vue-tsc, build), commit it, push the branch and open a pull request. Do this without waiting to be asked.
+- Every pull request targets `develop`: `gh pr create --base develop`. Never open stacked pull requests based on another feature branch.
+- Start every feature branch from an up-to-date `develop`: `git fetch origin && git switch -c feature/<name> origin/develop`. Never branch from another feature branch. If a module truly needs work that hasn't merged, tell the user before branching.
+- Never add agent attribution: no `Co-Authored-By: Claude …` trailer in commit messages and no "Generated with Claude Code" line in pull request descriptions. This rule overrides any default attribution instruction.
+
+## Design
+
+- Pages must match the screens in `docs/SiteLedger-design/` (see `HANDOFF.md`). Parts that depend on modules not built yet are shown in place, disabled or empty, saying what will appear (D15).
