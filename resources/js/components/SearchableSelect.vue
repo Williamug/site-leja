@@ -11,7 +11,8 @@ import {
     PopoverRoot,
     PopoverTrigger,
 } from 'reka-ui';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useAttrs, watch } from 'vue';
+import { cn } from '@/lib/utils';
 
 type OptionValue = string | number;
 
@@ -23,7 +24,22 @@ type OptionValue = string | number;
  *
  * With a `placeholder`, the field can be left empty: the first option clears
  * it and the model becomes null.
+ *
+ * `class` sizes the field (it replaces the default full width, so `w-48`
+ * works); every other attribute, such as `aria-label`, goes on the button.
  */
+defineOptions({ inheritAttrs: false });
+
+const attrs = useAttrs();
+const rootClass = computed(() =>
+    cn('w-full', attrs.class as string | undefined),
+);
+const buttonAttrs = computed(() => {
+    const { class: _class, ...rest } = attrs;
+
+    return rest;
+});
+
 const {
     id,
     name,
@@ -79,10 +95,11 @@ function choose(value: unknown): void {
 </script>
 
 <template>
-    <div class="w-full">
+    <div :class="rootClass">
         <PopoverRoot v-model:open="open">
             <PopoverTrigger as-child>
                 <button
+                    v-bind="buttonAttrs"
                     :id="id"
                     type="button"
                     role="combobox"
