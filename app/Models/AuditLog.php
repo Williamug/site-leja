@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Scopes\CompanyContext;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
@@ -20,6 +21,15 @@ use Williamug\Audited\Models\AuditLog as BaseAuditLog;
  *    are confined to the company in scope.
  * 2. It is append-only. Updates and deletes throw here, and database triggers
  *    reject them for every other path too (D14).
+ *
+ * @property int $id
+ * @property int|null $company_id
+ * @property string|null $user_name
+ * @property string $description
+ * @property array<string, mixed>|null $old_values
+ * @property array<string, mixed>|null $new_values
+ * @property array<string, mixed>|null $tags
+ * @property Carbon $created_at
  */
 class AuditLog extends BaseAuditLog
 {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OverdueAdvancePolicy;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\CompanyFactory;
@@ -28,6 +29,8 @@ use Williamug\Audited\Traits\Auditable;
  * @property string $date_format
  * @property int $fiscal_year_start_month
  * @property int $accountability_days
+ * @property int $accountability_reminder_days
+ * @property OverdueAdvancePolicy $overdue_advance_policy
  * @property string $budget_alert_percent
  * @property bool $allow_self_approval
  * @property bool $is_active
@@ -36,7 +39,8 @@ use Williamug\Audited\Traits\Auditable;
  */
 #[Fillable([
     'name', 'legal_name', 'tin', 'phone', 'email', 'address', 'logo_path', 'currency', 'timezone',
-    'date_format', 'fiscal_year_start_month', 'accountability_days', 'budget_alert_percent', 'is_active',
+    'date_format', 'fiscal_year_start_month', 'accountability_days', 'accountability_reminder_days',
+    'overdue_advance_policy', 'budget_alert_percent', 'is_active',
 ])]
 class Company extends Model
 {
@@ -55,6 +59,8 @@ class Company extends Model
         return [
             'fiscal_year_start_month' => 'integer',
             'accountability_days' => 'integer',
+            'accountability_reminder_days' => 'integer',
+            'overdue_advance_policy' => OverdueAdvancePolicy::class,
             'budget_alert_percent' => 'decimal:2',
             'allow_self_approval' => 'boolean',
             'is_active' => 'boolean',
@@ -67,6 +73,14 @@ class Company extends Model
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
+    }
+
+    /**
+     * @return HasMany<ApprovalRule, $this>
+     */
+    public function approvalRules(): HasMany
+    {
+        return $this->hasMany(ApprovalRule::class);
     }
 
     /**
