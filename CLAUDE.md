@@ -20,4 +20,5 @@ The Laravel Boost guidelines in `AGENTS.md` also apply. These rules come first w
 - Pages must match the screens in `docs/SiteLedger-design/` (see `HANDOFF.md`). Parts that depend on modules not built yet are shown in place, disabled or empty, saying what will appear (D15).
 - A page with no screen in the bundle (the accounting pages, D18) is designed from the existing design: the same shell, shared components, spacing and type, and the closest existing screen as its model (`Reports` for financial statements).
 - Every filter bar has a **Reset** button after the filters. It clears every filter back to the page's defaults and is disabled when nothing is filtered.
+- A module with more than one section shows them in a sidebar (`ModuleShell`, with the sections from a function in `resources/js/lib/`), never as header tabs. Tabs are only for the views of one record (a project, a supplier) and status filters (D20).
 - Dropdowns are always `SearchableSelect`, never a native select. Size one in a filter bar with a width class, such as `class="w-48"`.

@@ -27,6 +27,8 @@ use Williamug\Audited\Traits\Auditable;
  * @property string $currency
  * @property string $timezone
  * @property string $date_format
+ * @property bool $show_decimals
+ * @property bool $negative_in_brackets
  * @property int $fiscal_year_start_month
  * @property int $accountability_days
  * @property int $accountability_reminder_days
@@ -39,7 +41,7 @@ use Williamug\Audited\Traits\Auditable;
  */
 #[Fillable([
     'name', 'legal_name', 'tin', 'phone', 'email', 'address', 'logo_path', 'currency', 'timezone',
-    'date_format', 'fiscal_year_start_month', 'accountability_days', 'accountability_reminder_days',
+    'date_format', 'show_decimals', 'negative_in_brackets', 'fiscal_year_start_month', 'accountability_days', 'accountability_reminder_days',
     'overdue_advance_policy', 'budget_alert_percent', 'is_active',
 ])]
 class Company extends Model
@@ -63,8 +65,30 @@ class Company extends Model
             'overdue_advance_policy' => OverdueAdvancePolicy::class,
             'budget_alert_percent' => 'decimal:2',
             'allow_self_approval' => 'boolean',
+            'show_decimals' => 'boolean',
+            'negative_in_brackets' => 'boolean',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * The default column values, so a fresh company reads its display
+     * settings before it is reloaded.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'date_format' => 'd M Y',
+        'show_decimals' => false,
+        'negative_in_brackets' => true,
+    ];
+
+    /**
+     * A date in the company's chosen format (design: CompanySettings).
+     */
+    public function formatDate(?CarbonInterface $date): ?string
+    {
+        return $date?->format($this->date_format);
     }
 
     /**

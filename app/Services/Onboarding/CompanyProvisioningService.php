@@ -20,6 +20,7 @@ class CompanyProvisioningService
         private RoleProvisioningService $roles,
         private CostCategoryProvisioningService $costCategories,
         private ApprovalRuleService $approvalRules,
+        private PaymentMethodProvisioningService $paymentMethods,
     ) {}
 
     /**
@@ -36,6 +37,7 @@ class CompanyProvisioningService
             CompanyContext::runFor($company->id, fn () => $this->roles->provisionSystemRoles($company));
             $this->costCategories->provision($company);
             CompanyContext::runFor($company->id, fn () => $this->approvalRules->provisionDefaults($company));
+            $this->paymentMethods->provision($company);
 
             return $company;
         });

@@ -8,10 +8,10 @@ import type {
     Assignment,
 } from '@/components/access/ProjectAccessPicker.vue';
 import ProjectAccessPicker from '@/components/access/ProjectAccessPicker.vue';
-import UserManagementShell from '@/components/access/UserManagementShell.vue';
 import InputError from '@/components/InputError.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
+import ModuleShell from '@/components/ModuleShell.vue';
 import Panel from '@/components/Panel.vue';
 import SearchableSelect from '@/components/SearchableSelect.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { userManagementSections } from '@/lib/userManagement';
 
 type RoleOption = { value: number; label: string };
 
@@ -149,7 +150,11 @@ const editRoleOptions = computed<RoleOption[]>(() => {
 <template>
     <Head title="Users" />
 
-    <UserManagementShell section="users">
+    <ModuleShell
+        label="User management"
+        title="User management"
+        :sections="userManagementSections('users')"
+    >
         <template #intro>
             {{ subtitle }} People only see the projects and sites they're given.
         </template>
@@ -252,7 +257,7 @@ const editRoleOptions = computed<RoleOption[]>(() => {
                 Invitations go by email and work once, for 7 days.
             </p>
         </Panel>
-    </UserManagementShell>
+    </ModuleShell>
 
     <Dialog v-model:open="inviteOpen">
         <DialogContent class="sm:max-w-lg">

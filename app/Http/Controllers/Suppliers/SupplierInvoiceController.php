@@ -39,6 +39,7 @@ class SupplierInvoiceController extends Controller
 
         $open = $this->position->openInvoices(SupplierInvoice::query()->whereBelongsTo($supplier))->keyBy('id');
         $today = CarbonImmutable::today();
+        $dateFormat = $request->user()->company->date_format;
 
         $invoices = SupplierInvoice::query()
             ->whereBelongsTo($supplier)
@@ -50,11 +51,11 @@ class SupplierInvoiceController extends Controller
             ->map(fn (SupplierInvoice $invoice): array => [
                 'id' => $invoice->id,
                 'invoice_number' => $invoice->invoice_number,
-                'invoice_date' => $invoice->invoice_date->format('d M Y'),
+                'invoice_date' => $invoice->invoice_date->format($dateFormat),
                 'description' => $invoice->description,
                 'project' => $invoice->project->name,
                 'category' => $invoice->costCategory->name,
-                'due' => $invoice->due_date->format('d M Y'),
+                'due' => $invoice->due_date->format($dateFormat),
                 'amount' => Money::of($invoice->amount)->toDisplay(),
                 'credited' => $invoice->getAttribute('credit_notes_sum_amount') === null ? null : Money::of((string) $invoice->getAttribute('credit_notes_sum_amount'))->toDisplay(),
                 'owed' => isset($open[$invoice->id]) ? $open[$invoice->id]['owed']->toDisplay() : Money::zero()->toDisplay(),

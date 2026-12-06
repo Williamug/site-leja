@@ -5,8 +5,7 @@ import CostCategoryController from '@/actions/App/Http/Controllers/Settings/Cost
 import InputError from '@/components/InputError.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
-import PageContent from '@/components/PageContent.vue';
-import PageHeader from '@/components/PageHeader.vue';
+import ModuleShell from '@/components/ModuleShell.vue';
 import Panel from '@/components/Panel.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
 import { Button } from '@/components/ui/button';
@@ -19,7 +18,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { companySettingsTabs } from '@/lib/companySettings';
+import { companySettingsSections } from '@/lib/companySettings';
 
 type Category = {
     id: number;
@@ -52,16 +51,16 @@ const columns: LedgerColumn[] = [
 <template>
     <Head title="Cost categories" />
 
-    <PageHeader
-        width="form"
+    <ModuleShell
+        label="Company settings"
         title="Company settings"
-        :tabs="companySettingsTabs('cost-categories')"
+        :sections="companySettingsSections('cost-categories')"
     >
-        One list for budgets, requests and expenses, so every figure adds up
-        along the same lines.
-    </PageHeader>
+        <template #intro>
+            One list for budgets, requests and expenses, so every figure adds up
+            along the same lines.
+        </template>
 
-    <PageContent width="form">
         <Panel title="Add a category" padded>
             <Form
                 v-bind="CostCategoryController.store.form()"
@@ -127,7 +126,7 @@ const columns: LedgerColumn[] = [
                 </template>
             </LedgerTable>
         </Panel>
-    </PageContent>
+    </ModuleShell>
 
     <Dialog v-model:open="editOpen">
         <DialogContent v-if="editing" class="sm:max-w-md">

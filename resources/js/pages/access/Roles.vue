@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import RoleController from '@/actions/App/Http/Controllers/Access/RoleController';
-import UserManagementShell from '@/components/access/UserManagementShell.vue';
 import type { LedgerColumn } from '@/components/LedgerTable.vue';
 import LedgerTable from '@/components/LedgerTable.vue';
+import ModuleShell from '@/components/ModuleShell.vue';
 import Panel from '@/components/Panel.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
 import { Button } from '@/components/ui/button';
+import { userManagementSections } from '@/lib/userManagement';
 
 type RoleRow = {
     id: number;
@@ -38,7 +39,11 @@ const columns: LedgerColumn[] = [
 <template>
     <Head title="Roles & permissions" />
 
-    <UserManagementShell section="roles">
+    <ModuleShell
+        label="User management"
+        title="User management"
+        :sections="userManagementSections('roles')"
+    >
         <template #intro>
             Each person holds one role, and a role is a set of permissions.
             Change a role's permissions and everyone holding it gets the change
@@ -168,5 +173,5 @@ const columns: LedgerColumn[] = [
                 Storekeeper roles arrive in Phase 2.
             </p>
         </Panel>
-    </UserManagementShell>
+    </ModuleShell>
 </template>

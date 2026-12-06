@@ -1,6 +1,6 @@
 import type { InertiaLinkProps } from '@inertiajs/vue3';
 import { dashboard } from '@/routes';
-import { index as costCategories } from '@/routes/cost-categories';
+import { edit as companySettings } from '@/routes/company-settings';
 import { index as projects } from '@/routes/projects';
 import { index as suppliers } from '@/routes/suppliers';
 import { index as users } from '@/routes/users';
@@ -23,5 +23,5 @@ export const moduleNavigation: ModuleNavItem[] = [
     { title: 'Projects', href: projects(), ability: 'projects.view' },
     { title: 'Suppliers', href: suppliers(), ability: 'suppliers.view' },
     { title: 'User management', href: users(), ability: 'users.view' },
-    { title: 'Settings', href: costCategories(), ability: 'settings.manage' },
+    { title: 'Settings', href: companySettings(), ability: 'settings.manage' },
 ];

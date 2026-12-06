@@ -18,8 +18,8 @@ A module is done when it meets PRD §15.7: tables migrated, business rules in se
 | 3 | Suppliers, supplier invoices and credit notes | Done |
 | 4 | Approval rules | Done |
 | 5 | User management: users, roles and permissions | Done |
-| 6 | Company settings | Next |
-| 7 | Audit trail | Planned |
+| 6 | Company settings | Done |
+| 7 | Audit trail | Next |
 | 8 | Notifications and attachments | Planned |
 | 9 | Financial requests and approvals | Planned |
 | 10 | Ledger foundations: chart of accounts, money accounts, periods, posting (D18) | Planned |
@@ -68,11 +68,17 @@ Guards borrowed from leja-suite and rentium, held in services and tests:
 **Why now:** every later module adds its abilities to the catalogue and its routes to the coverage test in the same change, so nothing ships unguarded, and a company can be run without a developer seeding users (D19).
 **Done when:** PRD Scenario 6 holds in full, and the guard tests fail when a route or ability is missed.
 
-### 6. Company settings · next
-The `CompanySettings` design: company profile and logo; currency (locked once transactions exist), time zone, fiscal year start, date format and how amounts show; reference number formats and next numbers; payment methods and the reference each asks for; cost categories (already built, moved under these tabs); notification defaults. Approval rules is already one of the tabs. Users and roles are not a tab here: they live in User management (D19). Every change is written to the audit trail with before and after values.
+### 6. Company settings · done
+The `CompanySettings` design, with its sections in a sidebar (D20): **Company & financial set-up**, **Approval rules & policies**, **Cost categories**, and **Notification defaults** (shown disabled until module 8). Users and roles live in User management (D19).
+- Company profile (trading and registered name, TIN, phone, email, address) and logo, kept on a private disk. PNG or JPEG only: SVG can carry script.
+- How amounts show (two decimals or whole shillings; negatives in brackets or with a minus) and the date format apply to every page. Cents always show when an amount has them. Currency is fixed to UGX (D18). Fiscal year starts 1 January or 1 July. The time zone is stored; reminders follow it from module 8.
+- Payment methods, each with the reference a payment by it asks for, added and changed in a dialog and switched off rather than deleted. Every company starts with the design's five.
+- Reference numbers: each record's format and next number, read-only, because a number is never chosen or re-used by hand.
+- Every change reaches the audit trail: the company and its payment methods field by field, the logo by name.
+
 **Done when:** a new company can be set up from the screens alone.
 
-### 7. Audit trail
+### 7. Audit trail · next
 Every model is audited from the day it is created (D19):
 - A coverage test fails when a model has neither the `Auditable` trait nor a documented reason. Append-only records that write their own `AuditTrail` entry are the documented case.
 - The model stub is published with `BelongsToCompany` and `Auditable`, so `make:model` starts audited and scoped.

@@ -2,13 +2,14 @@
 import { Form, Head, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import RoleController from '@/actions/App/Http/Controllers/Access/RoleController';
-import UserManagementShell from '@/components/access/UserManagementShell.vue';
 import InputError from '@/components/InputError.vue';
+import ModuleShell from '@/components/ModuleShell.vue';
 import Panel from '@/components/Panel.vue';
 import StatusLabel from '@/components/StatusLabel.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { userManagementSections } from '@/lib/userManagement';
 
 type Ability = { name: string; description: string; held: boolean };
 type Module = {
@@ -60,8 +61,9 @@ function allTicked(module: Module): boolean {
 <template>
     <Head :title="role ? role.name : 'New role'" />
 
-    <UserManagementShell
-        section="roles"
+    <ModuleShell
+        label="User management"
+        :sections="userManagementSections('roles')"
         :title="role ? role.name : 'New role'"
         :breadcrumbs="[
             { title: 'Roles & permissions', href: RoleController.index.url() },
@@ -237,5 +239,5 @@ function allTicked(module: Module): boolean {
             >
             <InputError :message="errors.role" />
         </Form>
-    </UserManagementShell>
+    </ModuleShell>
 </template>

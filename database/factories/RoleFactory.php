@@ -23,7 +23,7 @@ class RoleFactory extends Factory
     {
         return [
             'company_id' => Company::factory(),
-            'name' => fake()->unique()->jobTitle(),
+            'name' => $this->nameClearOfSystemRoles(fake()->unique()->jobTitle()),
         ];
     }
 
@@ -63,5 +63,14 @@ class RoleFactory extends Factory
                 'grants_everything' => PermissionCatalogue::systemRoles()[$name]['grants_everything'] ?? false,
             ])
             ->withAbilities(PermissionCatalogue::systemRoles()[$name]['abilities']);
+    }
+
+    /**
+     * A random job title can be "Auditor" or "Director", which a provisioned
+     * company already has, so those get a suffix to stay unique.
+     */
+    private function nameClearOfSystemRoles(string $title): string
+    {
+        return array_key_exists($title, PermissionCatalogue::systemRoles()) ? "{$title} (custom)" : $title;
     }
 }

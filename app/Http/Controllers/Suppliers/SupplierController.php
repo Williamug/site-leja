@@ -191,8 +191,8 @@ class SupplierController extends Controller
             ],
             'openInvoiceCount' => $figures['open_invoices'],
             'statement' => [
-                'period' => $from->format('d M Y').' – '.$to->format('d M Y'),
-                'closingLabel' => 'Closing balance · '.$to->format('d M Y'),
+                'period' => $user->company->formatDate($from).' – '.$user->company->formatDate($to),
+                'closingLabel' => 'Closing balance · '.$user->company->formatDate($to),
                 'opening' => $statement['opening']->toDisplay(),
                 'rows' => array_map(fn (array $row): array => [
                     'date' => $row['date']->format('d M'),

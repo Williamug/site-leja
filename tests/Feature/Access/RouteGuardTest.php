@@ -2,6 +2,7 @@
 
 use App\Models\BudgetRevision;
 use App\Models\CostCategory;
+use App\Models\PaymentMethod;
 use App\Models\Project;
 use App\Models\ProjectAssignment;
 use App\Models\ProjectGuarantee;
@@ -82,6 +83,7 @@ test('every signed-in route refuses a user whose role grants nothing', function 
         'invitation' => UserInvitation::factory()->create(['company_id' => $company->id, 'role_id' => roleNamed($company, 'Site Manager')->id, 'invited_by' => $director->id])->id,
         'role' => roleNamed($company, 'Site Manager')->id,
         'member' => memberOf($company, 'Site Manager')->id,
+        'paymentMethod' => PaymentMethod::factory()->create(['company_id' => $company->id])->id,
     ];
 
     $open = [];
