@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ApprovalStage;
+use App\Models\Attributes\AuditedElsewhere;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $position
  * @property ApprovalStage $stage
  */
+#[AuditedElsewhere('Part of its approval rule: ApprovalRuleService records changes to the rules as a whole.')]
 #[Fillable(['position', 'stage'])]
 class ApprovalRuleStep extends Model
 {

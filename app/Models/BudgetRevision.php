@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BudgetRevisionStatus;
+use App\Models\Attributes\AuditedElsewhere;
 use App\Models\Concerns\BelongsToCompany;
 use Database\Factories\BudgetRevisionFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -38,6 +39,7 @@ use LogicException;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
+#[AuditedElsewhere('BudgetService records every step (opened, saved, submitted, approved, rejected) by name.')]
 class BudgetRevision extends Model
 {
     /** @use HasFactory<BudgetRevisionFactory> */

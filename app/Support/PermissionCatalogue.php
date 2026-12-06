@@ -164,7 +164,6 @@ class PermissionCatalogue
         'advances' => 'Advances and accountability',
         'expenses' => 'Expense register',
         'reports' => 'Reports',
-        'audit' => 'Audit trail',
     ];
 
     /**

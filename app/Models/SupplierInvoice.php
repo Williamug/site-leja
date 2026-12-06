@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use App\Models\Concerns\BelongsToCompany;
 use Database\Factories\SupplierInvoiceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -33,6 +34,7 @@ use LogicException;
  * @property int $recorded_by
  * @property Carbon|null $created_at
  */
+#[AuditedElsewhere('Append-only: SupplierInvoiceService records each invoice when it is written, and it never changes.')]
 #[Fillable(['project_id', 'site_id', 'cost_category_id', 'invoice_number', 'description', 'invoice_date', 'due_date', 'amount'])]
 class SupplierInvoice extends Model
 {

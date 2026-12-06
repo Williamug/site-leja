@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $site_id
  * @property numeric-string $amount
  */
+#[AuditedElsewhere('Part of its revision\'s snapshot: BudgetService records each change to a draft\'s allocations as one entry on the revision.')]
 #[Fillable(['site_id', 'amount'])]
 class BudgetRevisionSiteAllocation extends Model
 {

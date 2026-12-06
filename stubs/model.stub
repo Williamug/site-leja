@@ -1,0 +1,25 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Models\Concerns\BelongsToCompany;
+{{ factoryImport }}
+use Illuminate\Database\Eloquent\Model;
+use Williamug\Audited\Traits\Auditable;
+
+/**
+ * Scoped to its company and audited from the first commit (D19). Remove
+ * BelongsToCompany only for a table without company_id, and Auditable only
+ * with #[AuditedElsewhere(reason)] saying what records its changes.
+ */
+class {{ class }} extends Model
+{
+    use Auditable, BelongsToCompany;
+
+    {{ factory }}
+
+    public function auditLabel(): string
+    {
+        return '{{ class }} '.$this->getKey();
+    }
+}

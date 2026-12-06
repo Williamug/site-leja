@@ -36,7 +36,9 @@ return [
     |                      Set to null if your app has no such concept.
     */
     'user_name_field' => 'name',
-    'user_level_field' => null,
+    // The person's role when they acted (User::auditRole), so the trail reads
+    // "Robert Kato · Finance Manager" even after their role changes.
+    'user_level_field' => 'audit_role',
 
     /*
     |--------------------------------------------------------------------------

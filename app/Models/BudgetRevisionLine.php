@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property numeric-string $amount
  * @property string|null $note
  */
+#[AuditedElsewhere('Part of its revision\'s snapshot: BudgetService records each change to a draft\'s lines as one entry on the revision, with the total before and after.')]
 #[Fillable(['cost_category_id', 'amount', 'note'])]
 class BudgetRevisionLine extends Model
 {

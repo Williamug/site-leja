@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -97,6 +98,17 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'is_platform_admin' => 'boolean',
             'last_active_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The role a person held when they acted, snapshotted on each audit entry
+     * (config audit.user_level_field).
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function auditRole(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->role?->name);
     }
 
     /**

@@ -471,8 +471,14 @@ The package's migration, plus `company_id` (null for platform-level and failed-l
 3. **`config/audit.php` → `'prune_after_months' => null`.** The package default (3 months) would delete financial history, which PRD rule 18 forbids.
 
 Two layers record into it:
-- **The `Auditable` trait** on master data, so field-level before/after is captured automatically: companies, users, roles, projects, sites, suppliers, cost categories, approval rules, budget revisions (drafts).
+- **The `Auditable` trait** on master data, so field-level before/after is captured automatically: companies, users, roles, invitations, projects, sites, assignments, guarantees, suppliers, cost categories, payment methods. Approval rules and budget revisions are recorded by their services instead (`#[AuditedElsewhere]`).
 - **`App\Support\AuditTrail::record($ability, $description, $subject, $before, $after)`** for workflow acts, named by the permission that allows them: `requests.approve`, `payments.record`, `advances.review`. An unknown ability throws an exception. This is leja's seam: "who may" and "who did" use the same vocabulary, and nothing in `app/Services` refers to the package directly.
+
+**As built (module 7):**
+- **Who, as they were.** `user_name` and `user_level` are snapshots: `user_level` is the person's role when they acted (`config('audit.user_level_field')` → `User::auditRole`), so the trail still reads "Peter Okello · Finance Manager" after his role changes.
+- **Every model is accounted for.** A model uses `Auditable`, or carries `#[AuditedElsewhere(reason)]` naming what records its changes: the append-only records whose services write their own entries (budget revisions, supplier invoices and credit notes, approval rules), the `Permission` mirror of the catalogue, and `AuditLog` itself. `AuditableCoverageTest` fails for a model with neither. The published `stubs/model.stub` starts every new model with `Auditable` and `BelongsToCompany`.
+- **Kept.** `prune_after_months` is null, so `audit:prune` deletes nothing, and the triggers above would refuse it anyway. That keeps every entry well past the five years D19 asks for.
+- **The screen** (`/audit`, `audit.view`) filters by date, user, action, record type, project and reference, and exports the same entries as CSV with formula-looking cells escaped. The project filter matches entries about the project and about any record with that `project_id`; times show in the company's time zone.
 
 ### `notifications`
 Laravel's standard `notifications` table, for in-app notifications. Email goes through queued notifications. The overdue-advance check is a scheduled command run per company (`CompanyContext::runFor`).

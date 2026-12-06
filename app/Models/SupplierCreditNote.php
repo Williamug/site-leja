@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Attributes\AuditedElsewhere;
 use App\Models\Concerns\BelongsToCompany;
 use Database\Factories\SupplierCreditNoteFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -27,6 +28,7 @@ use LogicException;
  * @property int $recorded_by
  * @property Carbon|null $created_at
  */
+#[AuditedElsewhere('Append-only: SupplierInvoiceService records each credit note when it is written, and it never changes.')]
 #[Fillable(['supplier_invoice_id', 'credit_note_number', 'reason', 'credit_date', 'amount'])]
 class SupplierCreditNote extends Model
 {
