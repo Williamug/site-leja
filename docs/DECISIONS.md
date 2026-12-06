@@ -164,7 +164,7 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 - An invoice is charged to a project the recorder can see, optionally a site of it, and a cost category. Invoice and credit note numbers are the supplier's own, unique per supplier.
 - Overdue = still owed after the due date. Due soon = due within the next 14 days.
 - New abilities: `suppliers.record-invoice` and `suppliers.record-credit` (Director and Finance Manager). A switched-off supplier takes no new invoices, but its invoices can still be credited.
-- **Not yet:** payments against invoices arrive with module 7 (Payments), so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is proposed in D18 (accrual).
+- **Not yet:** payments against invoices arrive with module 7 (Payments), so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is settled by D18 (accrual).
 
 ## D18. Accounting ledger and financial statements (scope extension)
 
@@ -172,7 +172,7 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 
 **The ledger follows the records; nobody types journal entries for them.** Payments, supplier invoices and credit notes, advances, accepted accountability lines, cash returns, write-offs, client certificates and receipts, and transfers each post their own journal entry through one `PostingService`, inside the same database transaction as the record. Manual journals exist only for what no record covers (depreciation, accruals, loan interest, corrections between accounts).
 
-**Accrual basis, which settles D17's open question.** A supplier invoice is a project cost when it is recorded: it posts Dr project cost / Cr accounts payable and writes its expense register row then. Paying it posts Dr accounts payable / Cr bank and writes no expense row, so the cost is counted once. A payment to a supplier with no invoice behind it is the cost itself (Dr project cost / Cr bank) and writes the expense row at payment, as D2 already says. *Proposed: confirm before Payments is built.*
+**Accrual basis, which settles D17's open question.** A supplier invoice is a project cost when it is recorded: it posts Dr project cost / Cr accounts payable and writes its expense register row then. Paying it posts Dr accounts payable / Cr bank and writes no expense row, so the cost is counted once. A payment to a supplier with no invoice behind it is the cost itself (Dr project cost / Cr bank) and writes the expense row at payment, as D2 already says. *Confirmed 06 Dec 2026.*
 
 **Advances are not costs (PRD §5.12), and the ledger says so.** Money issued: Dr staff advances / Cr bank. Accepted line: Dr project cost / Cr staff advances. Cash returned: Dr bank / Cr staff advances. Write-off: Dr advance write-offs / Cr staff advances. Scenario 3's "800,000, not 1,800,000" holds in the ledger as it does in the expense register.
 
@@ -192,4 +192,39 @@ Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppl
 
 **Boundaries:** Uganda shillings only; no payroll, tax filing, bank feeds, fixed asset register, inventory valuation or consolidation. VAT and withholding tax figures are reported, not filed.
 
-**Still to settle:** the default chart of accounts (to confirm with an accountant), and the screens, which the design bundle doesn't have yet.
+**Default chart of accounts (confirmed 06 Dec 2026).** Every company starts with the accounts common to construction companies below, and Finance can add as many more as it needs, rename any account and switch off the ones it doesn't use. Codes are four digits: the first digit is the type, the second the group. System accounts (marked ●) are what posting relies on: they can be renamed but not switched off. Control accounts (marked ◆) are moved only by their own records.
+
+| Code | Account | | Code | Account |
+|---|---|---|---|---|
+| **1 Assets** | | | **4 Income** | |
+| 1110 | Bank ● | | 4110 | Contract revenue ● |
+| 1120 | Petty cash ● | | 4120 | Other income |
+| 1130 | Mobile money ● | | 4130 | Interest income |
+| 1210 | Accounts receivable: clients ●◆ | | **5 Project costs** | |
+| 1220 | Retention receivable ●◆ | | 5110 | Cement & construction materials ● |
+| 1230 | Staff advances ●◆ | | 5120 | Steel & reinforcement ● |
+| 1240 | Supplier prepayments | | 5130 | Labour ● |
+| 1250 | Withholding tax recoverable ●◆ | | 5140 | Transportation ● |
+| 1260 | VAT recoverable ●◆ | | 5150 | Equipment hire ● |
+| 1510 | Plant and machinery | | 5160 | Subcontractors ● |
+| 1520 | Motor vehicles | | 5170 | Fuel ● |
+| 1530 | Office equipment | | 5180 | Site administration ● |
+| 1590 | Accumulated depreciation | | 5190 | Professional services ● |
+| **2 Liabilities** | | | 5199 | Miscellaneous ● |
+| 2110 | Accounts payable: suppliers ●◆ | | **6 Overheads** | |
+| 2120 | Retention payable: subcontractors ●◆ | | 6110 | Head office salaries |
+| 2130 | Client advances received ●◆ | | 6120 | Office rent |
+| 2140 | Accrued expenses | | 6130 | Utilities and communication |
+| 2210 | VAT payable ●◆ | | 6140 | Bank charges ● |
+| 2220 | Withholding tax payable ●◆ | | 6150 | Advance write-offs ● |
+| 2230 | PAYE payable | | 6160 | Depreciation |
+| 2240 | NSSF payable | | 6170 | Insurance, bonds and guarantee fees |
+| 2310 | Loans | | 6180 | Audit and legal fees |
+| **3 Equity** | | | 6190 | Interest on loans |
+| 3110 | Owner's capital | | | |
+| 3120 | Retained earnings ● | | | |
+| 3130 | Opening balance equity ● | | | |
+
+The project cost accounts (51xx) match the default cost categories one for one. When a company adds a cost category, a new 51xx account is created for it, or Finance points the category at an existing cost account. Overheads (6xxx) are head office costs and carry no project.
+
+**Screens (decided 06 Dec 2026).** The design bundle has no accounting screens, so they are designed from the existing design: the same shell, `PageHeader` with tabs, `FilterBar` with Reset, `StatementStrip`, `LedgerTable` with totals, `Panel`, `Money`, `StatusLabel` and dialogs for short forms. The statements follow the `Reports` screen's layout (filters, a printable report body, Excel and PDF export). Accounting gets its own sidebar entry, visible to Finance, the Director and the Auditor.

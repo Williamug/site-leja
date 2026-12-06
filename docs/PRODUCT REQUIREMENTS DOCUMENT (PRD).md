@@ -1826,11 +1826,11 @@ Overheads (head office costs not charged to a project).
 
 Retained earnings and owner's capital.
 
-Finance users may add, rename and switch off accounts. An account that has entries cannot be deleted.
+Finance users may add as many further accounts as the company needs, and rename or switch off accounts. An account that has entries cannot be deleted. Accounts that posting relies on cannot be switched off.
 
 Accounts that a subledger maintains (accounts payable, accounts receivable, staff advances, retention, tax accounts) are control accounts. They can only be changed through their own records, never by a manual journal.
 
-Each cost category must map to a project cost account, so that every project cost lands in the right account without the user choosing one.
+Each cost category must map to a project cost account, so that every project cost lands in the right account without the user choosing one. Adding a cost category creates its project cost account, unless Finance points it at an existing one.
 
  
 

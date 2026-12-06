@@ -55,7 +55,7 @@ Raise, submit, approve (or reduce), return, reject and cancel requests (designs:
 **Done when:** PRD Scenario 2 holds up to approval, and Scenario 6's "cannot approve own request".
 
 ### 6. Ledger foundations (D18)
-The double-entry ledger that every later money module posts to. A default chart of accounts for a Ugandan contractor, with each cost category mapped to a project cost account. Money accounts (bank, cash, mobile money) with opening balances and transfers. Financial years and monthly periods. One `PostingService` writes balanced journal entries inside the caller's transaction, refuses closed periods and keeps control accounts for their subledgers. Supplier invoices and credit notes (module 3) start posting here; the ones already recorded are posted once by a command. A `ledger:check` command proves the books balance and that each control account equals its subledger.
+The double-entry ledger that every later money module posts to. The default chart of accounts in D18 (accounts common to construction companies; Finance adds more), with each cost category mapped to a project cost account. Chart of accounts and money account screens, designed from the existing design (D18). Money accounts (bank, cash, mobile money) with opening balances and transfers. Financial years and monthly periods. One `PostingService` writes balanced journal entries inside the caller's transaction, refuses closed periods and keeps control accounts for their subledgers. Supplier invoices and credit notes (module 3) start posting here; the ones already recorded are posted once by a command. A `ledger:check` command proves the books balance and that each control account equals its subledger.
 **Why now:** payments (module 7) must name the money account they came from and post as they are recorded.
 **Done when:** a supplier invoice and a credit note post the right entries; an unbalanced entry or one in a closed period is refused; accounts payable equals what `SupplierPosition` says is owed; another company's ledger can't be reached.
 
@@ -92,7 +92,7 @@ Client certificates and receipts, variations, and progress updates, as designed 
 
 ### 15. Financial statements and period close (D18)
 Trial balance, income statement (company and per project), balance sheet, general ledger, cash book per money account, aged payables and receivables, withholding tax and VAT summaries (PRD §5.16). Manual journals, prepared and posted under different permissions, never to a control account. Period close, and year-end close to retained earnings. Bank reconciliation.
-**Needs first:** screens. The design bundle has none for accounting, so they are designed in the style of `Reports` before this module is built.
+Screens are designed from the existing design, with the statements following the `Reports` layout (D18).
 **Done when:** PRD Scenario 8 holds, the trial balance and balance sheet balance on the demo data, and every statement figure opens the entries behind it.
 
 ## Later phases
@@ -103,7 +103,4 @@ Trial balance, income statement (company and per project), balance sheet, genera
 ## Open questions
 
 - **New Project form:** should it include the design's original budget by category and submit it as Rev 0, or stay as it is with the budget entered on the Budget tab?
-- **Supplier invoices and the expense register (D17):** proposed in D18: an invoice is a project cost when it is recorded (accrual), so it writes its expense register row and ledger entry then, and paying it writes neither. Confirm before module 7.
-- **Accounting screens (D18):** the design has none for the chart of accounts, money accounts, journals or the statements. They need designing before modules 6 and 15.
-- **Default chart of accounts (D18):** confirm the account list and codes with the company's accountant before module 6 seeds it.
 - **Budget approver:** fixed to the Director for now; `ApprovalRules` shows it as a setting (module 4).

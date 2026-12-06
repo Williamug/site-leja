@@ -392,6 +392,8 @@ Each figure is one grouped query per table. The service gives back strings at sc
 The double-entry books behind every money record (PRD §5.16). Built in module 6, read by the statements in module 15. Amounts are DECIMAL(18,2) in UGX.
 
 ### `accounts`
+Seeded per company with the default chart in D18; Finance adds more.
+
 `id`, `company_id`, `code` (e.g. `1110`, unique per company), `name`, `type` (asset, liability, equity, income, expense), `group` (current assets, project costs, overheads …), `parent_id` (nullable), `control` (nullable: `payables`, `receivables`, `staff_advances`, `retention_receivable`, `retention_payable`, `wht_payable`, `wht_recoverable`, `vat_payable`, `vat_recoverable`), `is_system` (seeded, can't be switched off), `is_active`, timestamps. Unique (`company_id`, `code`).
 The normal balance comes from `type`, never stored. Only accounts without children take entries. An account with entries is switched off, never deleted. A control account takes entries only from its own records.
 
