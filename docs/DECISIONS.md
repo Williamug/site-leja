@@ -238,6 +238,8 @@ The project cost accounts (51xx) match the default cost categories one for one. 
 - Deny by default. Every signed-in route names a catalogue ability or is a listed exemption, and the catalogue lists only abilities something checks. Tests hold both directions, so a new page or a stray ability fails the build.
 - What the system refuses, whoever asks: losing the last active Director, switching yourself off, giving more than you hold, and handing out another company's roles, projects or sites. People are switched off, never deleted.
 - The screen offers only what the person may do. Hiding is honesty, not security: every action is still authorised on the server.
+- **Roles are editable (decided 06 Dec 2026).** The Users & roles screen keeps the design's summary of what each role can do, and adds a role editor: tick abilities per role, and add the company's own roles (such as Site Supervisor or Finance · Accountant). System roles keep their names and can't be deleted; a role someone holds can't be deleted.
+- **Invitations are by email only for now (decided 06 Dec 2026).** An invited person gets an emailed link, chooses a password and signs in with email and password. The design's "email or Ugandan mobile number" invitation and phone sign-in wait for an SMS provider; until then a phone number is a contact detail only.
 
 **Audit (williamug/audited):**
 - Every model uses `Auditable`, or carries a documented reason it doesn't. The usual reason is an append-only record that writes its own `AuditTrail` entry. A coverage test enforces this, as `CompanyScopeCoverageTest` does for tenancy.

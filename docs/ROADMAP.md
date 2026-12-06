@@ -55,7 +55,7 @@ Company amount bands and their ordered approval steps (design: `ApprovalRules`),
 **Done when:** a Director can change the bands and steps, and invalid bands are refused.
 
 ### 5. Users, roles and permissions · next
-The `UsersRoles` design. Invite people and resend or cancel an invitation; give each a role and the projects and sites they work on; switch them off and back on, never delete them. Roles: the six system roles plus any the company makes, each edited through a permission matrix; the Director role always holds every ability, including ones added later; a role someone holds can't be deleted. The user menu shows each person's role.
+The `UsersRoles` design. Invite people by email (phone invitations wait for an SMS provider, D19) and resend or cancel an invitation; give each a role and the projects and sites they work on; switch them off and back on, never delete them. Roles: the six system roles plus any the company makes, each edited through a permission matrix; the Director role always holds every ability, including ones added later; a role someone holds can't be deleted. The user menu shows each person's role.
 Guards borrowed from leja-suite and rentium, held in services and tests:
 - The company can't lose its last active Director. Nobody switches themselves off.
 - Nobody gives more than they hold: a role, or an ability on a role, that their own role lacks.
