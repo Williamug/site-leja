@@ -109,7 +109,7 @@ Accepted expenses can never exceed the amount issued. Money an employee spent be
 ## D13. Phase 1 scope boundaries
 
 - Expenses are only created by workflows (accepted accountability lines, direct payments, approved write-offs). There is no manual expense entry.
-- Supplier balances (invoices − payments) arrive with supplier invoices in Phase 2. Phase 1 supplier profiles show payments and expenses.
+- Supplier balances (invoices − payments) arrive with supplier invoices in Phase 2. Phase 1 supplier profiles show payments and expenses. *Superseded in part by D17: supplier invoices and credit notes were brought forward.*
 - Basic reports are on screen with Excel export via `maatwebsite/excel` (v4, approved dependency). PDF export comes later.
 
 ## D14. Audit trail
@@ -153,3 +153,15 @@ Audit log entries can never be edited or deleted, by anyone or any path:
 - **Guarantees are never deleted.** A returned or expired guarantee gets a release date. Guarantees still held and expiring within 30 days are flagged (`ProjectGuarantee::needingAttention()`). Notifications and the dashboard worklist will use the same scope.
 - **The end of the defects liability period is derived** from the handover date plus the period. It is not stored.
 - **The contract value is the original contract sum.** Once variations exist (C), the current value is the original plus approved variations, worked out like budget positions. The original stays editable until the first variation is approved, then locks.
+
+## D17. Supplier invoices and credit notes brought forward
+
+Decided 06 Dec 2026: supplier invoices and credit notes are built with the Suppliers module rather than in Phase 2, so the supplier list and profile show real balances, overdue amounts, statements and open invoices (designs: `Suppliers`, `SupplierProfile`). Purchase orders and goods received stay in Phase 2.
+
+**Rules:**
+- **Balances are derived, never typed:** owed on an invoice = amount − credit notes against it − payments against it. `SupplierPosition` is the one place this is worked out.
+- **Append-only.** Invoices and credit notes are never edited or deleted. A wrong invoice is corrected with a credit note against it, up to what is still owed (checked under a row lock).
+- An invoice is charged to a project the recorder can see, optionally a site of it, and a cost category. Invoice and credit note numbers are the supplier's own, unique per supplier.
+- Overdue = still owed after the due date. Due soon = due within the next 14 days.
+- New abilities: `suppliers.record-invoice` and `suppliers.record-credit` (Director and Finance Manager). A switched-off supplier takes no new invoices, but its invoices can still be credited.
+- **Not yet:** payments against invoices arrive with module 6, so "Paid" shows "—" and seeded invoices are the unpaid ones. Recording an invoice does not write an expense register row; how invoices, payments and the expense register fit together (so a cost is not counted twice) is decided with module 6.

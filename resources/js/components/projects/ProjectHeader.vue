@@ -60,7 +60,7 @@ const tabs = computed<TabItem[]>(() => [
         title: 'Suppliers',
         href: '#',
         disabled: true,
-        hint: comingWith('Suppliers'),
+        hint: comingWith('Payments'),
     },
     {
         title: 'Sites',

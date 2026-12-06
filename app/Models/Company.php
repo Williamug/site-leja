@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -73,6 +75,28 @@ class Company extends Model
     public function roles(): HasMany
     {
         return $this->hasMany(Role::class);
+    }
+
+    /**
+     * The financial year containing a date (today by default), from the
+     * company's start month: July in Uganda, so 6 Dec 2026 falls in
+     * FY 2026/27 (1 Jul 2026 – 30 Jun 2027).
+     *
+     * @return array{start: CarbonImmutable, end: CarbonImmutable, label: string}
+     */
+    public function fiscalYear(?CarbonInterface $date = null): array
+    {
+        $date = CarbonImmutable::parse($date ?? today());
+        $startMonth = $this->fiscal_year_start_month ?: 1;
+        $startYear = $date->month >= $startMonth ? $date->year : $date->year - 1;
+        $start = CarbonImmutable::create($startYear, $startMonth, 1)->startOfDay();
+        $end = $start->addYear()->subDay();
+
+        return [
+            'start' => $start,
+            'end' => $end,
+            'label' => $startMonth === 1 ? "FY {$startYear}" : sprintf('FY %d/%02d', $startYear, ($startYear + 1) % 100),
+        ];
     }
 
     public function auditLabel(): string
